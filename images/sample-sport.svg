@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-label="Športna vzorčna kartica">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2ecc71"/>
+      <stop offset="1" stop-color="#1f8fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="420" rx="18" fill="url(#sg)"/>
+  <rect x="16" y="16" width="268" height="388" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3"/>
+  <circle cx="150" cy="165" r="62" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M150 108 l18 34 38 4 -28 26 8 38 -36 -20 -36 20 8 -38 -28 -26 38 -4z" fill="#1f8fff"/>
+  <text x="150" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#0b3d2e">Šport</text>
+  <text x="150" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0b3d2e" fill-opacity="0.85">vzorčna kartica</text>
+</svg>
