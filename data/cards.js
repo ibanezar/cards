@@ -13,6 +13,30 @@
  */
 window.CARDS = [
   {
+    id: "charizard-ex-151-006",
+    name: "Charizard ex",
+    category: "pokemon",
+    value: 10.0,
+    image: "images/charizard-ex-006-165-151.jpg",
+    year: 2023,
+    set: "Pokémon 151 · MEW (006/165)",
+    condition: "NM",
+    notes: "Double Rare (RR), angleška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "wugtrio-ir-paf-224",
+    name: "Wugtrio (Illustration Rare)",
+    category: "pokemon",
+    value: 2.5,
+    image: "images/wugtrio-224-091-paldean-fates.jpg",
+    year: 2024,
+    set: "Paldean Fates · PAF (224/091)",
+    condition: "NM",
+    notes: "Illustration Rare (AR), angleška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
     id: "mega-gardevoir-ex-m1s-042",
     name: "Mega Gardevoir ex",
     category: "pokemon",
@@ -22,6 +46,30 @@ window.CARDS = [
     set: "Mega Symphonia · M1S (042/063)",
     condition: "NM",
     notes: "Double Rare (RR), japonska izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "hisuian-zoroark-v-lor-146",
+    name: "Hisuian Zoroark V",
+    category: "pokemon",
+    value: 2.0,
+    image: "images/hisuian-zoroark-v-146-196-lost-origin.jpg",
+    year: 2022,
+    set: "Lost Origin · LOR (146/196)",
+    condition: "NM",
+    notes: "Full Art V, španska izdaja. Vrednost je ocena – pošlji zadnjo ceno, če jo želiš točneje.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "noivern-ex-paf-069",
+    name: "Noivern ex",
+    category: "pokemon",
+    value: 0.5,
+    image: "images/noivern-ex-069-091-paldean-fates.jpg",
+    year: 2024,
+    set: "Paldean Fates · PAF (069/091)",
+    condition: "NM",
+    notes: "Double Rare (RR), angleška izdaja.",
     addedAt: "2026-07-12"
   },
   {
@@ -37,6 +85,54 @@ window.CARDS = [
     addedAt: "2026-07-12"
   },
   {
+    id: "luxray-luxtra-por-028",
+    name: "Luxray (Luxtra)",
+    category: "pokemon",
+    value: 0.4,
+    image: "images/luxray-luxtra-028-088-perfect-order.jpg",
+    year: 2026,
+    set: "Perfect Order · POR (028/088)",
+    condition: "NM",
+    notes: "Stage 2, Holo Rare, nemška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "grimmsnarl-scr-096",
+    name: "Grimmsnarl",
+    category: "pokemon",
+    value: 0.3,
+    image: "images/grimmsnarl-096-142-stellar-crown.jpg",
+    year: 2024,
+    set: "Stellar Crown · SCR (096/142)",
+    condition: "NM",
+    notes: "Stage 2, Holo Rare, angleška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "rhyperior-scr-076",
+    name: "Rhyperior",
+    category: "pokemon",
+    value: 0.3,
+    image: "images/rhyperior-076-142-stellar-crown.jpg",
+    year: 2024,
+    set: "Stellar Crown · SCR (076/142)",
+    condition: "NM",
+    notes: "Stage 2, Holo Rare, angleška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "beartic-blk-026",
+    name: "Beartic",
+    category: "pokemon",
+    value: 0.3,
+    image: "images/beartic-026-086-black-bolt.jpg",
+    year: 2025,
+    set: "Black Bolt · BLK (026/086)",
+    condition: "NM",
+    notes: "Stage 1, Holo Rare, angleška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
     id: "emboar-white-flare-013",
     name: "Emboar",
     category: "pokemon",
@@ -46,6 +142,18 @@ window.CARDS = [
     set: "White Flare · WHT (013/086)",
     condition: "NM",
     notes: "Stage 2, Rare, angleška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "drednaw-scr-044",
+    name: "Drednaw",
+    category: "pokemon",
+    value: 0.25,
+    image: "images/drednaw-044-142-stellar-crown.jpg",
+    year: 2024,
+    set: "Stellar Crown · SCR (044/142)",
+    condition: "NM",
+    notes: "Stage 1, Holo Rare, angleška izdaja.",
     addedAt: "2026-07-12"
   }
 ];
