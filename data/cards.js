@@ -37,6 +37,42 @@ window.CARDS = [
     addedAt: "2026-07-12"
   },
   {
+    id: "valverde-panini-wc2026-extra",
+    name: "Federico Valverde — Extra",
+    category: "sport",
+    value: 2.0,
+    image: "images/valverde-panini-wc2026-extra.jpg",
+    year: 2026,
+    set: "Panini FIFA World Cup 2026 · Extra Sticker (zlata)",
+    condition: "NM",
+    notes: "Urugvaj. Zlata Extra nalepka – vrednost je ocena.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "bellingham-panini-wc2026-extra",
+    name: "Jude Bellingham — Extra",
+    category: "sport",
+    value: 2.0,
+    image: "images/bellingham-panini-wc2026-extra.jpg",
+    year: 2026,
+    set: "Panini FIFA World Cup 2026 · Extra Sticker (zlata)",
+    condition: "NM",
+    notes: "Anglija. Zlata Extra nalepka – vrednost je ocena.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "messi-panini-wc2026",
+    name: "Lionel Messi",
+    category: "sport",
+    value: 1.5,
+    image: "images/messi-panini-wc2026.jpg",
+    year: 2026,
+    set: "Panini FIFA World Cup 2026 (osnovna)",
+    condition: "NM",
+    notes: "Argentina / Inter Miami. Vrednost je ocena.",
+    addedAt: "2026-07-12"
+  },
+  {
     id: "wugtrio-ir-paf-224",
     name: "Wugtrio (Illustration Rare)",
     category: "pokemon",
