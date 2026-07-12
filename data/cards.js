@@ -25,6 +25,18 @@ window.CARDS = [
     addedAt: "2026-07-12"
   },
   {
+    id: "messi-supreme-hero-ucl-30",
+    name: "Lionel Messi — Supreme Hero",
+    category: "sport",
+    value: 4.0,
+    image: "images/messi-supreme-hero-topps-ucl-30.jpg",
+    year: 2025,
+    set: "Topps UCL 2025/26 · Supreme Hero (#30)",
+    condition: "NM",
+    notes: "Foil nalepka, FC Barcelona. Vrednost je ocena.",
+    addedAt: "2026-07-12"
+  },
+  {
     id: "wugtrio-ir-paf-224",
     name: "Wugtrio (Illustration Rare)",
     category: "pokemon",
@@ -82,6 +94,30 @@ window.CARDS = [
     set: "Perfect Order · POR (045/088)",
     condition: "NM",
     notes: "Stage 2, Holo Rare, nemška izdaja.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "sesko-best-of-football",
+    name: "Benjamin Šeško",
+    category: "sport",
+    value: 0.5,
+    image: "images/sesko-best-of-football-sticker.jpg",
+    year: 2023,
+    set: "Best of Football (nalepka)",
+    condition: "NM",
+    notes: "RB Leipzig. Regionalna nalepka – vrednost je groba ocena.",
+    addedAt: "2026-07-12"
+  },
+  {
+    id: "haaland-best-of-football",
+    name: "Erling Haaland",
+    category: "sport",
+    value: 0.5,
+    image: "images/haaland-best-of-football-sticker.jpg",
+    year: 2024,
+    set: "Best of Football (nalepka)",
+    condition: "NM",
+    notes: "Manchester City. Regionalna nalepka – vrednost je groba ocena.",
     addedAt: "2026-07-12"
   },
   {
