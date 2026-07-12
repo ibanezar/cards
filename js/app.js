@@ -153,6 +153,7 @@ function openDetail(card) {
   ].filter(Boolean);
 
   $("#detailContent").innerHTML = `
+    <div class="detail-topbar"><button class="detail-close" data-close-detail aria-label="Zapri">✕</button></div>
     <img class="detail-img" src="${imgSrc(card)}" alt="${escapeHtml(card.name || "")}" />
     <div class="detail-body">
       <h2 class="detail-title">${escapeHtml(card.name || "Neimenovana")}
@@ -168,6 +169,9 @@ function openDetail(card) {
       </div>
     </div>`;
   $("#detailModal").classList.remove("hidden");
+  $("#detailContent").scrollTop = 0;
+  // neposredno poveži gumbe za zapiranje (poleg delegacije), da vedno delujejo
+  $$("#detailContent [data-close-detail]").forEach((b) => b.addEventListener("click", closeDetail));
   $("#detailEdit").addEventListener("click", () => {
     closeDetail();
     openForm(card);
