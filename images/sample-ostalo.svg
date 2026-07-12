@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-label="Ostalo vzorčna kartica">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a06bff"/>
+      <stop offset="1" stop-color="#6b7cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="420" rx="18" fill="url(#og)"/>
+  <rect x="16" y="16" width="268" height="388" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3"/>
+  <g transform="translate(150 165)">
+    <rect x="-46" y="-58" width="70" height="96" rx="8" fill="#ffffff" fill-opacity="0.95" transform="rotate(-12)"/>
+    <rect x="-24" y="-58" width="70" height="96" rx="8" fill="#ffffff" transform="rotate(10)"/>
+  </g>
+  <text x="150" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#2c1a5e">Ostalo</text>
+  <text x="150" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#2c1a5e" fill-opacity="0.85">vzorčna kartica</text>
+</svg>

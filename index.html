@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Moja zbirka kartic</title>
+  <meta name="description" content="Zbirka trading kartic in nalepk – skupna vrednost in kategorije." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">🃏</span>
+          <h1>Moja zbirka</h1>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Temni/svetli način" aria-label="Preklopi način">🌓</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Dashboard -->
+      <section class="hero" aria-label="Skupna vrednost">
+        <p class="hero-label">Skupna vrednost zbirke</p>
+        <p class="hero-value" id="totalValue">—</p>
+        <p class="hero-sub"><span id="totalCount">0</span> kartic</p>
+      </section>
+
+      <section class="categories" aria-label="Kategorije">
+        <button class="cat-card" data-cat="sport">
+          <span class="cat-emoji">⚽</span>
+          <span class="cat-name">Šport</span>
+          <span class="cat-value" data-catvalue="sport">—</span>
+          <span class="cat-count" data-catcount="sport">0 kartic</span>
+        </button>
+        <button class="cat-card" data-cat="pokemon">
+          <span class="cat-emoji">⚡</span>
+          <span class="cat-name">Pokémon</span>
+          <span class="cat-value" data-catvalue="pokemon">—</span>
+          <span class="cat-count" data-catcount="pokemon">0 kartic</span>
+        </button>
+        <button class="cat-card" data-cat="ostalo">
+          <span class="cat-emoji">✨</span>
+          <span class="cat-name">Ostalo</span>
+          <span class="cat-value" data-catvalue="ostalo">—</span>
+          <span class="cat-count" data-catcount="ostalo">0 kartic</span>
+        </button>
+      </section>
+
+      <!-- Filter + search -->
+      <section class="controls">
+        <div class="tabs" id="filterTabs" role="tablist">
+          <button class="tab active" data-filter="all">Vse</button>
+          <button class="tab" data-filter="sport">Šport</button>
+          <button class="tab" data-filter="pokemon">Pokémon</button>
+          <button class="tab" data-filter="ostalo">Ostalo</button>
+        </div>
+        <div class="controls-row">
+          <input type="search" id="searchInput" class="search" placeholder="Išči po imenu…" aria-label="Iskanje" />
+          <select id="sortSelect" class="sort" aria-label="Razvrsti">
+            <option value="added">Najnovejše</option>
+            <option value="value-desc">Vrednost ↓</option>
+            <option value="value-asc">Vrednost ↑</option>
+            <option value="name">Ime A–Ž</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Grid -->
+      <section id="grid" class="grid" aria-live="polite"></section>
+
+      <div id="emptyState" class="empty hidden">
+        <p class="empty-emoji">🃏</p>
+        <p class="empty-title">Ni kartic v tem pogledu</p>
+        <p class="empty-text">Dodaj svojo prvo kartico z gumbom <strong>+</strong> ali mi pošlji sliko v klepetu.</p>
+      </div>
+    </main>
+
+    <button id="addBtn" class="fab" aria-label="Dodaj kartico">+</button>
+  </div>
+
+  <!-- Add/Edit modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">Dodaj kartico</h2>
+        <button class="icon-btn" data-close aria-label="Zapri">✕</button>
+      </div>
+      <form id="cardForm" class="form">
+        <input type="hidden" id="fieldId" />
+        <label class="photo-picker">
+          <input type="file" id="fieldPhoto" accept="image/*" capture="environment" hidden />
+          <div class="photo-preview" id="photoPreview">
+            <span>📷 Dodaj / poslikaj</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Ime kartice *</span>
+          <input type="text" id="fieldName" required placeholder="npr. Charizard" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Kategorija *</span>
+            <select id="fieldCategory" required>
+              <option value="sport">Šport</option>
+              <option value="pokemon">Pokémon</option>
+              <option value="ostalo">Ostalo</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Vrednost (€) *</span>
+            <input type="number" id="fieldValue" required min="0" step="0.01" placeholder="0.00" inputmode="decimal" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Leto</span>
+            <input type="number" id="fieldYear" min="1900" max="2100" placeholder="npr. 1999" />
+          </label>
+          <label class="field">
+            <span>Stanje</span>
+            <input type="text" id="fieldCondition" placeholder="npr. NM, PSA 9" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Set / serija</span>
+          <input type="text" id="fieldSet" placeholder="npr. Base Set" />
+        </label>
+
+        <label class="field">
+          <span>Opombe</span>
+          <textarea id="fieldNotes" rows="2" placeholder="Neobvezno"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" id="deleteBtn" class="btn btn-danger hidden">Izbriši</button>
+          <button type="submit" class="btn btn-primary">Shrani</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail modal -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-detail></div>
+    <div class="modal-card detail-card" id="detailContent"></div>
+  </div>
+
+  <script src="data/cards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

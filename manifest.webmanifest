@@ -1,0 +1,14 @@
+{
+  "name": "Moja zbirka kartic",
+  "short_name": "Kartice",
+  "description": "Trading kartice in nalepke – skupna vrednost in kategorije.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
