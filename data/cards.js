@@ -25,6 +25,18 @@ window.CARDS = [
     addedAt: "2026-07-12"
   },
   {
+    id: "gyokeres-adrenalyn-wc2026-le",
+    name: "Viktor Gyökeres — Limited Edition",
+    category: "sport",
+    value: 5.0,
+    image: "images/gyokeres-adrenalyn-xl-wc2026-limited.jpg",
+    year: 2026,
+    set: "Panini Adrenalyn XL WC 2026 · Limited Edition",
+    condition: "NM",
+    notes: "Švedska. Chase kartica (ena od dveh LE v setu). Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
     id: "messi-supreme-hero-ucl-30",
     name: "Lionel Messi — Supreme Hero",
     category: "sport",
