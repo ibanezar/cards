@@ -73,6 +73,54 @@ window.CARDS = [
     addedAt: "2026-07-16"
   },
   {
+    id: "doue-adrenalyn-fifa365-rtwc",
+    name: "Désiré Doué — Road to WC 26",
+    category: "sport",
+    value: 3.0,
+    image: "images/doue-adrenalyn-fifa365-road-to-wc.jpg",
+    year: 2025,
+    set: "Panini Adrenalyn XL FIFA 365 · Road to World Cup 26",
+    condition: "NM",
+    notes: "Francija. Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
+    id: "shearer-adrenalyn-fifa365-legend",
+    name: "Alan Shearer — Legend",
+    category: "sport",
+    value: 2.5,
+    image: "images/shearer-adrenalyn-fifa365-legend.jpg",
+    year: 2025,
+    set: "Panini Adrenalyn XL FIFA 365 · Fans' Favourite / Legend",
+    condition: "NM",
+    notes: "Anglija (legenda). Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
+    id: "dzeko-adrenalyn-wc2026-icon",
+    name: "Edin Džeko — Icon",
+    category: "sport",
+    value: 2.0,
+    image: "images/dzeko-adrenalyn-wc2026-icon.jpg",
+    year: 2026,
+    set: "Panini Adrenalyn XL WC 2026 · Icon",
+    condition: "NM",
+    notes: "Bosna in Hercegovina. Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
+    id: "dzeko-adrenalyn-wc2026-goal-machine",
+    name: "Edin Džeko — Goal Machine",
+    category: "sport",
+    value: 1.5,
+    image: "images/dzeko-adrenalyn-wc2026-goal-machine.jpg",
+    year: 2026,
+    set: "Panini Adrenalyn XL WC 2026 · Power-Up / Goal Machine",
+    condition: "NM",
+    notes: "Bosna in Hercegovina. Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
     id: "messi-supreme-hero-ucl-30",
     name: "Lionel Messi — Supreme Hero",
     category: "sport",
