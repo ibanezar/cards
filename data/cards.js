@@ -37,6 +37,42 @@ window.CARDS = [
     addedAt: "2026-07-16"
   },
   {
+    id: "arda-guler-adrenalyn-wc2026-le",
+    name: "Arda Güler — Limited Edition",
+    category: "sport",
+    value: 5.0,
+    image: "images/arda-guler-adrenalyn-wc2026-limited.jpg",
+    year: 2026,
+    set: "Panini Adrenalyn XL WC 2026 · Limited Edition",
+    condition: "NM",
+    notes: "Turčija. Druga LE kartica v setu (poleg Gyökeresa). Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
+    id: "vitinha-adrenalyn-fifa365-ff",
+    name: "Vitinha — Fans' Favourite",
+    category: "sport",
+    value: 1.5,
+    image: "images/vitinha-adrenalyn-fifa365-fans-favourite.jpg",
+    year: 2025,
+    set: "Panini Adrenalyn XL FIFA 365 · Fans' Favourite",
+    condition: "NM",
+    notes: "PSG / Portugalska. Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
+    id: "mohanad-ali-adrenalyn-wc2026-ff",
+    name: "Mohanad Ali — Fan Favourite",
+    category: "sport",
+    value: 1.0,
+    image: "images/mohanad-ali-adrenalyn-wc2026-fan-favourite.jpg",
+    year: 2026,
+    set: "Panini Adrenalyn XL WC 2026 · Fan Favourite",
+    condition: "NM",
+    notes: "Irak. Vrednost je ocena.",
+    addedAt: "2026-07-16"
+  },
+  {
     id: "messi-supreme-hero-ucl-30",
     name: "Lionel Messi — Supreme Hero",
     category: "sport",
