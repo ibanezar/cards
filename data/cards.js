@@ -265,6 +265,18 @@ window.CARDS = [
     addedAt: "2026-07-12"
   },
   {
+    id: "raging-bolt-scr-111",
+    name: "Raging Bolt",
+    category: "pokemon",
+    value: 0.3,
+    image: "images/raging-bolt-111-142-stellar-crown.jpg",
+    year: 2024,
+    set: "Stellar Crown · SCR (111/142)",
+    condition: "NM",
+    notes: "Basic, Ancient/Paradox, Rare (navadni, ne ex), angleška izdaja.",
+    addedAt: "2026-07-16"
+  },
+  {
     id: "grimmsnarl-scr-096",
     name: "Grimmsnarl",
     category: "pokemon",
