@@ -181,6 +181,18 @@ window.CARDS = [
     addedAt: "2026-07-12"
   },
   {
+    id: "luftballon-meg-166",
+    name: "Luftballon (Air Balloon)",
+    category: "pokemon",
+    value: 2.5,
+    image: "images/luftballon-air-balloon-166-132-mega-evolution.jpg",
+    year: 2025,
+    set: "Mega-Entwicklung · MEG (166/132)",
+    condition: "NM",
+    notes: "Ultra Rare (full art), Pokémon-Ausrüstung (Trainer), nemška izdaja.",
+    addedAt: "2026-07-30"
+  },
+  {
     id: "mega-gardevoir-ex-m1s-042",
     name: "Mega Gardevoir ex",
     category: "pokemon",
