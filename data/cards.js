@@ -13,6 +13,18 @@
  */
 window.CARDS = [
   {
+    id: "core-memory-por-070",
+    name: "Core Memory",
+    category: "pokemon",
+    value: 0.1,
+    image: "images/core-memory-070-088-perfect-order.jpg",
+    year: 2026,
+    set: "Perfect Order · POR (070/088)",
+    condition: "NM",
+    notes: "Trainer – Pokémon Tool (Uncommon), za Mega Zygarde ex. Nemška izdaja ('Datenkern').",
+    addedAt: "2026-08-05"
+  },
+  {
     id: "charizard-ex-151-006",
     name: "Charizard ex",
     category: "pokemon",
