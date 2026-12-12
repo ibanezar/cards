@@ -429,13 +429,68 @@ function bind() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeForm(); closeDetail(); }
+    if (e.key === "Escape") { closeForm(); closeDetail(); closeInstallHelp(); }
   });
+}
+
+/* ---------- dodaj na domači zaslon ---------- */
+let deferredInstall = null;
+function isStandalone() {
+  return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+}
+function installSteps() {
+  const ua = navigator.userAgent;
+  const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (iOS) {
+    return [
+      "Odpri stran v brskalniku <strong>Safari</strong> (v drugih brskalnikih na iPhonu ni mogoče).",
+      "Tapni gumb <strong>Deli</strong> (kvadrat s puščico navzgor) spodaj na sredini.",
+      "Pomakni se navzdol in izberi <strong>Dodaj na začetni zaslon</strong>.",
+      "Tapni <strong>Dodaj</strong> in ikona se pojavi med aplikacijami.",
+    ];
+  }
+  if (/Android/.test(ua)) {
+    return [
+      "Tapni meni <strong>⋮</strong> (tri pike) zgoraj desno v brskalniku Chrome.",
+      "Izberi <strong>Namesti aplikacijo</strong> ali <strong>Dodaj na začetni zaslon</strong>.",
+      "Potrdi z <strong>Namesti</strong> in ikona se pojavi med aplikacijami.",
+    ];
+  }
+  return [
+    "V brskalniku Chrome ali Edge poišči ikono <strong>Namesti</strong> v naslovni vrstici (desno).",
+    "Ali odpri meni <strong>⋮</strong> in izberi <strong>Namesti aplikacijo</strong>.",
+  ];
+}
+function openInstallHelp() {
+  $("#installSteps").innerHTML = installSteps().map((t) => `<li>${t}</li>`).join("");
+  $("#installModal").classList.remove("hidden");
+}
+function closeInstallHelp() { $("#installModal").classList.add("hidden"); }
+function initInstall() {
+  const btn = $("#installBtn");
+  if (!btn || isStandalone()) return; // že nameščeno: gumba ni
+  btn.classList.remove("hidden");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+  });
+  window.addEventListener("appinstalled", () => { deferredInstall = null; btn.classList.add("hidden"); });
+  btn.addEventListener("click", async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      try { await deferredInstall.userChoice; } catch {}
+      deferredInstall = null;
+    } else {
+      openInstallHelp();
+    }
+  });
+  $$("[data-close-install]").forEach((b) => b.addEventListener("click", closeInstallHelp));
 }
 
 /* ---------- zagon ---------- */
 initTheme();
 bind();
+initInstall();
 render();
 
 // PWA – deluje brez povezave (samo prek https/localhost)

@@ -7,8 +7,14 @@
   <title>Moja zbirka kartic</title>
   <meta name="description" content="Zbirka trading kartic in nalepk – skupna vrednost in kategorije." />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kartice" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -16,10 +22,13 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">🃏</span>
+          <img class="brand-logo" src="icons/favicon.svg" alt="" width="42" height="42" />
           <h1>Moja zbirka</h1>
         </div>
+        <div class="topbar-actions">
+        <button id="installBtn" class="install-btn hidden" type="button" aria-label="Dodaj na domači zaslon">📲 Namesti</button>
         <button id="themeToggle" class="icon-btn" title="Temni/svetli način" aria-label="Preklopi način">🌓</button>
+        </div>
       </div>
     </header>
 
@@ -166,6 +175,19 @@
   <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close-detail></div>
     <div class="modal-card detail-card" id="detailContent"></div>
+  </div>
+
+  <!-- Navodila za dodajanje na domači zaslon -->
+  <div id="installModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-backdrop" data-close-install></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="installTitle">Na domači zaslon</h2>
+        <button class="icon-btn" data-close-install aria-label="Zapri">✕</button>
+      </div>
+      <ol class="install-steps" id="installSteps"></ol>
+      <button type="button" class="btn btn-primary" data-close-install>Razumem</button>
+    </div>
   </div>
 
   <script src="data/cards.js"></script>

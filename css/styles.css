@@ -578,3 +578,30 @@ body {
 @media (min-width: 700px) { .categories { grid-template-columns: repeat(4, 1fr); } }
 .price-info { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 4px 4px; color: var(--muted); border-bottom: 2px dotted color-mix(in srgb, var(--muted) 40%, transparent); }
 .price-info a { color: inherit; }
+
+/* ---------- dodaj na domači zaslon ---------- */
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.install-btn {
+  background: var(--pink);
+  color: #fff;
+  border: var(--bw) solid var(--ink);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 42px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  white-space: nowrap;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.install-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.install-btn.hidden { display: none; }
+.install-steps { margin: 0 0 16px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.35; }
+.install-steps li::marker { color: var(--yellow); font-weight: 900; }
+:root[data-theme="light"] .install-steps li::marker { color: var(--primary); }
+.brand-logo { width: 42px; height: 42px; border-radius: 12px; border: var(--bw) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-6deg); display: block; }
+.brand h1 { white-space: nowrap; }
+@media (max-width: 420px) { .brand h1 { font-size: 17px; } .install-btn { padding: 0 9px; font-size: 13px; } .topbar-actions { gap: 8px; } .brand { gap: 8px; } }

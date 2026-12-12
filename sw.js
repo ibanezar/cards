@@ -1,5 +1,5 @@
 /* Service worker – omogoča delovanje aplikacije brez povezave. */
-const CACHE = "kartice-v4";
+const CACHE = "kartice-v5";
 const ASSETS = [
   "./",
   "index.html",
@@ -8,6 +8,10 @@ const ASSETS = [
   "data/cards.js",
   "manifest.webmanifest",
   "icons/icon.svg",
+  "icons/favicon.svg",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/apple-touch-icon.png",
   "images/sample-pokemon.svg",
   "images/sample-sport.svg",
   "images/sample-yugioh.svg",
