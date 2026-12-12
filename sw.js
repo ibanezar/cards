@@ -1,5 +1,5 @@
 /* Service worker – omogoča delovanje aplikacije brez povezave. */
-const CACHE = "kartice-v6";
+const CACHE = "kartice-v7";
 const ASSETS = [
   "./",
   "index.html",
@@ -8,6 +8,21 @@ const ASSETS = [
   "data/cards.js",
   "data/prices.js",
   "manifest.webmanifest",
+  "memory.html",
+  "css/memory.css",
+  "js/memory.js",
+  "images/memory/bulbasaur.png",
+  "images/memory/charizard.png",
+  "images/memory/eevee.png",
+  "images/memory/gengar.png",
+  "images/memory/gyarados.png",
+  "images/memory/jigglypuff.png",
+  "images/memory/lucario.png",
+  "images/memory/mew.png",
+  "images/memory/mewtwo.png",
+  "images/memory/pikachu.png",
+  "images/memory/snorlax.png",
+  "images/memory/squirtle.png",
   "icons/icon.svg",
   "icons/favicon.svg",
   "icons/icon-192.png",

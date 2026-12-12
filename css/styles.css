@@ -708,3 +708,5 @@ body {
 :root[data-theme="light"] .ch-seg { stroke: var(--primary); }
 .ch-seg.est { stroke-dasharray: 2 11; }
 .ch-dot.est { fill: var(--surface); }
+
+.game-link { display: grid; place-items: center; text-decoration: none; background: var(--cyan); }
