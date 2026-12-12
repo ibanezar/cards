@@ -1202,5 +1202,93 @@ window.CARDS = [
       "pc": "pokemon-black-bolt/beartic-26"
     },
     "addedAt": "2026-12-12"
+  },
+  {
+    "id": "professors-research-sv10.5b-085",
+    "name": "Professor's Research (Professor Juniper)",
+    "category": "pokemon",
+    "image": "images/cards/professors-research-sv10.5b-085.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/qbmmcth64mofot2b/1600.jpg",
+    "set": "Black Bolt",
+    "number": "085/086",
+    "rarity": "Uncommon",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Supporter (trener), reverse holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5b-085"
+      ],
+      "pc": "pokemon-black-bolt/professor%27s-research-professor-juniper-reverse-85"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "stunfisk-sv08-064",
+    "name": "Flunschlik (Stunfisk)",
+    "category": "pokemon",
+    "image": "images/cards/stunfisk-sv08-064.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/5bjg6euxzqgwe63k/1600.jpg",
+    "set": "Surging Sparks",
+    "number": "064/191",
+    "rarity": "Common",
+    "lang": "DE",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Basic, strela, reverse holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv08-064"
+      ],
+      "pc": "pokemon-surging-sparks/stunfisk-reverse-holo-64"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "oddish-me02-001",
+    "name": "Myrapla (Oddish)",
+    "category": "pokemon",
+    "image": "images/cards/oddish-me02-001.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dtzgyvhbd67te5y4/1600.jpg",
+    "set": "Phantasmal Flames",
+    "number": "001/094",
+    "rarity": "Common",
+    "lang": "DE",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, trava.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "me02-001"
+      ],
+      "pc": "pokemon-phantasmal-flames/oddish-1"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "dipplin-sv07-013",
+    "name": "Dipplin",
+    "category": "pokemon",
+    "image": "images/cards/dipplin-sv07-013.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrixjztatry5iemkr2/1600.jpg",
+    "set": "Stellar Crown",
+    "number": "013/142",
+    "rarity": "Common",
+    "lang": "EN",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Stage 1, trava, reverse holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv07-013"
+      ],
+      "pc": "pokemon-stellar-crown/dipplin-reverse-holo-13"
+    },
+    "addedAt": "2026-12-12"
   }
 ];
