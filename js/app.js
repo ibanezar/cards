@@ -105,8 +105,16 @@ function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + eur.format(Math
 
 /* ---------- zgodovina ---------- */
 function histPair() {
+  // zadnja meritev proti točki ~30 dni prej (najmanj 7 dni), sicer proti prejšnji
   if (HISTORY.length < 2) return null;
-  return [HISTORY[HISTORY.length - 2], HISTORY[HISTORY.length - 1]];
+  const last = HISTORY[HISTORY.length - 1];
+  const day = (iso) => Date.parse(iso + "T00:00:00Z") / 86400000;
+  let best = null;
+  for (const h of HISTORY.slice(0, -1)) {
+    const age = day(last.d) - day(h.d);
+    if (age >= 7 && (!best || Math.abs(age - 30) < Math.abs(day(last.d) - day(best.d) - 30))) best = h;
+  }
+  return [best || HISTORY[HISTORY.length - 2], last];
 }
 function cardDelta(id) {
   const pair = histPair();
@@ -138,14 +146,21 @@ function renderHistory() {
   const pts = HISTORY.map((h, i) => [x(i), y(h.t)]);
   const line = pts.map((p) => p.join(",")).join(" ");
   const area = `${L},${H - B} ${line} ${x(HISTORY.length - 1)},${H - B}`;
-  const dots = pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 7 : 5}" class="ch-dot${i === pts.length - 1 ? " last" : ""}"><title>${fmtDateLong(HISTORY[i].d)}: ${eur.format(HISTORY[i].t)}</title></circle>`).join("");
+  // odseki, ki segajo v ocenjene točke, so črtkani
+  const segs = pts.slice(1).map((p, i) => {
+    const est = HISTORY[i].est || HISTORY[i + 1].est;
+    return `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${p[0]}" y2="${p[1]}" class="ch-seg${est ? " est" : ""}"/>`;
+  }).join("");
+  const dots = pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 7 : 5}" class="ch-dot${i === pts.length - 1 ? " last" : ""}${HISTORY[i].est ? " est" : ""}"><title>${fmtDateLong(HISTORY[i].d)}: ${eur.format(HISTORY[i].t)}${HISTORY[i].est ? " (ocena)" : ""}</title></circle>`).join("");
   const labels = [0, HISTORY.length - 1].map((i) =>
     `<text x="${x(i)}" y="${H - 10}" text-anchor="${i === 0 ? "start" : "end"}" class="ch-lbl">${fmtDate(HISTORY[i].d)}</text>`).join("");
   const lastLbl = `<text x="${pts[pts.length - 1][0]}" y="${Math.max(14, pts[pts.length - 1][1] - 14)}" text-anchor="end" class="ch-val">${eur.format(last.t)}</text>`;
   chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Vrednost zbirke skozi čas">
-    <polygon points="${area}" class="ch-area"/><polyline points="${line}" class="ch-line"/>${dots}${labels}${lastLbl}</svg>`;
+    <polygon points="${area}" class="ch-area"/>${segs}${dots}${labels}${lastLbl}</svg>`;
   const first = HISTORY[0];
-  note.textContent = `Od ${fmtDateLong(first.d)}: ${signed(last.t - first.t)} (${HISTORY.length} meritev, osvežitev vsak ponedeljek).`;
+  const nEst = HISTORY.filter((h) => h.est).length;
+  note.textContent = `Od ${fmtDateLong(first.d)}: ${signed(last.t - first.t)} (${HISTORY.length} točk, osvežitev vsak ponedeljek).` +
+    (nEst ? ` Črtkane točke so OCENA: današnje cene, preračunane z mesečno zgodovino PriceCharting (druga dva vira zgodovine nimata).` : "");
 
   // največje spremembe od prejšnje osvežitve
   const pair = histPair();
@@ -156,7 +171,7 @@ function renderHistory() {
     .sort((a, b) => Math.abs(b.d.diff) - Math.abs(a.d.diff))
     .slice(0, 3);
   movers.innerHTML = ch.length
-    ? `<li class="movers-h">Največje spremembe od ${fmtDate(pair[0].d)}</li>` +
+    ? `<li class="movers-h">Največje spremembe od ${fmtDate(pair[0].d)}${pair[0].est ? " (ocena)" : ""}</li>` +
       ch.map((o) => `<li><span>${o.d.diff > 0 ? "▲" : "▼"} ${escapeHtml(names[o.id])}</span><b class="${o.d.diff > 0 ? "up" : "down"}">${signed(o.d.diff)}</b></li>`).join("")
     : "";
 }
@@ -185,7 +200,7 @@ function render() {
   if (pair) {
     const d = pair[1].t - pair[0].t;
     const pct = pair[0].t ? (d / pair[0].t) * 100 : 0;
-    $("#statDeltaK").textContent = `${d >= 0 ? "📈" : "📉"} Od ${fmtDate(pair[0].d)}`;
+    $("#statDeltaK").textContent = `${d >= 0 ? "📈" : "📉"} Od ${fmtDate(pair[0].d)}${pair[0].est ? " (ocena)" : ""}`;
     $("#statDeltaV").innerHTML = `<span class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${signed(d)} (${d >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1).replace(".", ",")} %)</span>`;
   }
   const pd = $("#priceDate");

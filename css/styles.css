@@ -630,7 +630,7 @@ body {
 
 .chart { width: 100%; height: auto; display: block; overflow: visible; }
 .ch-area { fill: color-mix(in srgb, var(--cyan) 35%, transparent); }
-.ch-line { fill: none; stroke: var(--cyan); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.ch-line { display: none; fill: none; stroke: var(--cyan); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
 :root[data-theme="light"] .ch-line { stroke: var(--primary); }
 :root[data-theme="light"] .ch-area { fill: color-mix(in srgb, var(--primary) 22%, transparent); }
 .ch-dot { fill: var(--yellow); stroke: var(--ink); stroke-width: 3; }
@@ -702,3 +702,9 @@ body {
 .tools { margin-top: 26px; margin-bottom: 90px; }
 .tools-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .tools-note { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+
+/* ---------- ocenjena zgodovina ---------- */
+.ch-seg { stroke: var(--cyan); stroke-width: 5; stroke-linecap: round; }
+:root[data-theme="light"] .ch-seg { stroke: var(--primary); }
+.ch-seg.est { stroke-dasharray: 2 11; }
+.ch-dot.est { fill: var(--surface); }
