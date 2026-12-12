@@ -39,9 +39,19 @@
         <p class="hero-value" id="totalValue">—</p>
         <p class="hero-sub"><span id="totalCount">0</span> kartic</p>
         <div class="hero-stats">
+          <div class="hero-stat hidden" id="statDelta"><span class="s-k" id="statDeltaK">📈 Sprememba</span><span class="s-v" id="statDeltaV">—</span></div>
           <div class="hero-stat hidden" id="statTop"><span class="s-k">🏆 Najdražja</span><span class="s-v" id="statTopV">—</span></div>
           <div class="hero-stat hidden" id="statAvg"><span class="s-k">📊 Povprečje na kartico</span><span class="s-v" id="statAvgV">—</span></div>
         </div>
+        <p class="hero-date" id="priceDate"></p>
+      </section>
+
+      <!-- Graf vrednosti skozi čas -->
+      <section class="panel hidden" id="historyPanel" aria-label="Vrednost zbirke skozi čas">
+        <h2 class="panel-title">📈 Vrednost skozi čas</h2>
+        <div id="historyChart"></div>
+        <p class="panel-note" id="historyNote"></p>
+        <ul class="movers" id="movers"></ul>
       </section>
 
       <section class="categories" aria-label="Kategorije">
@@ -71,6 +81,12 @@
         </button>
       </section>
 
+      <!-- Najdražjih 5 -->
+      <section class="panel hidden" id="topPanel" aria-label="Najdražje kartice">
+        <h2 class="panel-title">🏆 Najdražjih 5</h2>
+        <ol class="top-list" id="topList"></ol>
+      </section>
+
       <!-- Filter + search -->
       <section class="controls">
         <div class="tabs" id="filterTabs" role="tablist">
@@ -79,6 +95,7 @@
           <button class="tab" data-filter="pokemon">Pokémon</button>
           <button class="tab" data-filter="yugioh">Yu-Gi-Oh!</button>
           <button class="tab" data-filter="ostalo">Ostalo</button>
+          <button class="tab" data-filter="wish">❤ Želje <span id="wishCount"></span></button>
         </div>
         <div class="controls-row">
           <input type="search" id="searchInput" class="search" placeholder="Išči po imenu…" aria-label="Iskanje" />
@@ -87,8 +104,18 @@
             <option value="value-desc">Vrednost ↓</option>
             <option value="value-asc">Vrednost ↑</option>
             <option value="name">Ime A–Ž</option>
+            <option value="set">Set</option>
           </select>
         </div>
+        <details class="filters" id="filters">
+          <summary id="filtersSummary">Filtri</summary>
+          <div class="filters-row">
+            <select id="fSet" aria-label="Set"></select>
+            <select id="fRarity" aria-label="Redkost"></select>
+            <select id="fLang" aria-label="Jezik"></select>
+            <button type="button" class="btn btn-ghost btn-small" id="fReset">Počisti</button>
+          </div>
+        </details>
       </section>
 
       <!-- Grid -->
@@ -99,6 +126,18 @@
         <p class="empty-title">Ni kartic v tem pogledu</p>
         <p class="empty-text">Dodaj svojo prvo kartico z gumbom <strong>+</strong> ali mi pošlji sliko v klepetu.</p>
       </div>
+
+      <footer class="tools" id="tools">
+        <h2 class="panel-title">🧰 Orodja</h2>
+        <div class="tools-row">
+          <button type="button" class="btn btn-ghost btn-small" id="exportJson">⬇ Varnostna kopija (JSON)</button>
+          <button type="button" class="btn btn-ghost btn-small" id="exportCsv">⬇ Tabela (CSV)</button>
+          <button type="button" class="btn btn-ghost btn-small" id="importBtn">⬆ Uvozi kopijo</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div>
+        <p class="tools-note">Kartice, ki jih dodaš sama v aplikaciji, so shranjene samo v tem brskalniku — varnostna kopija jih obvaruje.
+          Cene se osvežijo vsak ponedeljek (Cardmarket, TCGplayer, PriceCharting; tečaj ECB). Slike: PriceCharting.</p>
+      </footer>
     </main>
 
     <button id="addBtn" class="fab" aria-label="Dodaj kartico">+</button>
@@ -137,25 +176,62 @@
             </select>
           </label>
           <label class="field">
-            <span>Vrednost (€) *</span>
+            <span>Vrednost na kos (€) *</span>
             <input type="number" id="fieldValue" required min="0" step="0.01" placeholder="0.00" inputmode="decimal" />
           </label>
         </div>
 
         <div class="field-row">
           <label class="field">
-            <span>Leto</span>
-            <input type="number" id="fieldYear" min="1900" max="2100" placeholder="npr. 1999" />
+            <span>Količina</span>
+            <input type="number" id="fieldQty" min="1" step="1" value="1" inputmode="numeric" />
           </label>
           <label class="field">
             <span>Stanje</span>
-            <input type="text" id="fieldCondition" placeholder="npr. NM, PSA 9" />
+            <select id="fieldCondition">
+              <option value="">— (kot NM)</option>
+              <option value="NM">NM · skoraj novo</option>
+              <option value="LP">LP · rahlo uporabljeno (−15 %)</option>
+              <option value="MP">MP · srednje (−30 %)</option>
+              <option value="HP">HP · močno (−50 %)</option>
+              <option value="DMG">DMG · poškodovano (−65 %)</option>
+            </select>
           </label>
         </div>
 
-        <label class="field">
-          <span>Set / serija</span>
-          <input type="text" id="fieldSet" placeholder="npr. Base Set" />
+        <div class="field-row">
+          <label class="field">
+            <span>Set / serija</span>
+            <input type="text" id="fieldSet" placeholder="npr. Base Set" />
+          </label>
+          <label class="field">
+            <span>Številka</span>
+            <input type="text" id="fieldNumber" placeholder="npr. 006/165" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Redkost</span>
+            <input type="text" id="fieldRarity" placeholder="npr. Double Rare" />
+          </label>
+          <label class="field">
+            <span>Jezik</span>
+            <select id="fieldLang">
+              <option value="">—</option>
+              <option>EN</option><option>DE</option><option>JA</option><option>FR</option>
+              <option>IT</option><option>ES</option><option>KO</option><option>ZH</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Leto</span>
+            <input type="number" id="fieldYear" min="1900" max="2100" placeholder="2023" />
+          </label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="fieldWish" />
+          <span>❤ Na seznamu želja (ne šteje v zbirko)</span>
         </label>
 
         <label class="field">
@@ -190,7 +266,13 @@
     </div>
   </div>
 
+  <!-- Povečana slika -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Povečana slika">
+    <img id="lightboxImg" alt="" />
+  </div>
+
   <script src="data/cards.js"></script>
+  <script src="data/prices.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

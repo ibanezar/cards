@@ -13,7 +13,7 @@ Na dva načina:
 1. Poslikaj kartico s telefonom.
 2. Pošlji mi sliko v klepetu.
 3. Jaz prepoznam kartico, poiščem njeno tržno vrednost, shranim sliko in jo dodam v
-   zbirko (`data/cards.js`). Po objavi se pojavi v aplikaciji.
+   zbirko (`data/cards.js`). Cene in slike se ob dodajanju prenesejo v repozitorij. Po objavi se pojavi v aplikaciji.
 
 ### 2) Sam v aplikaciji
 1. Tapni gumb **+** spodaj desno.
@@ -52,35 +52,40 @@ python3 -m http.server 8000
 ## Struktura
 
 ```
-index.html               – zgradba strani
-css/styles.css           – oblikovanje (temni/svetli način)
-js/app.js                – logika (vrednosti, filtri, dodajanje)
-data/cards.js            – zbirka kartic (ureja Claude)
-images/                  – slike kartic
-icons/ + manifest + sw.js – PWA (namestitev, delovanje brez povezave)
+index.html                 – zgradba strani
+css/styles.css             – oblikovanje (temni/svetli način)
+js/app.js                  – logika (vrednosti, filtri, graf, izvoz/uvoz)
+data/cards.js              – zbirka kartic (ureja Claude): podatki in `refs` do virov cen
+data/prices.js             – CENE, tečaj in ZGODOVINA (ustvari samodejno tools/refresh_prices.py)
+images/cards/<id>.jpg      – lokalne slike kartic (prenesene z neta, zmanjšane)
+tools/refresh_prices.py    – osveži cene (tcgdex, YGOPRODeck, PriceCharting) + tečaj ECB
+tools/fetch_images.py      – prenese slike z neta v images/cards/
+.github/workflows/         – pages.yml (objava) in refresh-prices.yml (cene vsak ponedeljek)
+icons/ + manifest + sw.js  – PWA (namestitev, delovanje brez povezave)
 ```
 
+## Cene: povprečje več virov (samodejno)
 
-## Cene: povprečje več virov
-
-Kartica v `data/cards.js` ima lahko seznam virov cen. Vrednost kartice je **povprečje vseh virov**
-(v podrobnostih so vidni posamezni viri, povprečje in razpon):
+Vsaka kartica v `data/cards.js` ima `refs` (kje iskati ceno), cene pa so v `data/prices.js`:
 
 ```js
 {
-  id: "charizard-ex-151-006",
-  name: "Charizard ex",
-  category: "pokemon",
-  image: "https://…",            // slika z neta (ne moja fotografija)
-  prices: [
-    { source: "Cardmarket",   value: 11.5, url: "https://…" },
-    { source: "TCGplayer",    value: 9.8,  url: "https://…" },
-    { source: "eBay (prodano)", value: 12.4 }
-  ]
+  id: "charizard-ex-151-006", name: "Charizard ex", category: "pokemon",
+  image: "images/cards/charizard-ex-151-006.jpg",
+  qty: 1,                                   // število kosov
+  condition: "NM",                          // neobvezno: NM, LP, MP, HP, DMG (faktor cene v COND_FACTOR)
+  refs: { tcgdex: ["en", "sv03.5-006"], pc: "/game/pokemon-scarlet-&-violet-151/charizard-ex-6" }
 }
 ```
 
-Brez `prices` velja ročno vpisan `value`. Če kartico v aplikaciji ročno spremeniš vrednost, ta preglasi povprečje.
+- **Vrednost kartice** = povprečje virov (Cardmarket trend, TCGplayer market, PriceCharting negradirana) × faktor stanja × količina.
+- Vir z `info: true` je viden, v povprečje pa ne šteje (ponudbene cene eBay/Amazon ali cena najcenejše izdaje).
+- **USD → EUR** po dnevnem tečaju ECB (zapisan v `data/prices.js`).
+- **Osvežitev** vsak ponedeljek (workflow *Osveži cene kartic*; lahko tudi ročno v zavihku Actions). Zgodovina vrednosti se doda v `HISTORY`, graf se izriše od druge meritve naprej.
+- Brez `refs` velja ročno vpisan `value`. Če v aplikaciji ročno spremeniš vrednost, ta preglasi povprečje.
+- Športne kartice: dovolj je `refs.pc` (pot na PriceCharting).
 
-Vir z `info: true` je v podrobnostih prikazan, v povprečje pa ne šteje (npr. ponudbene cene eBay, Amazon, CoolStuffInc
-ali cena najcenejše izdaje, kadar ima kartica redkejšo).
+## Orodja v aplikaciji
+
+Filtri (set, redkost, jezik), najdražjih 5, seznam želja (❤), listanje med karticami (puščice ali poteg),
+povečava slike (tap), izvoz **JSON** (varnostna kopija lastnih vnosov), **CSV** (tabela) in uvoz kopije.

@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Osveži cene vseh kartic in zapiše data/prices.js (cene, tečaj, zgodovina vrednosti).
+
+Viri (po poljih  refs  v data/cards.js):
+  tcgdex  – Pokémon: Cardmarket (trend, EUR) + TCGplayer (market, USD)      api.tcgdex.net
+  ygo     – Yu-Gi-Oh!: Cardmarket, TCGplayer + ponudbe eBay/Amazon/CoolStuffInc  db.ygoprodeck.com
+  pc      – PriceCharting (negradirana, USD), po izdaji                      www.pricecharting.com
+Tečaj dolar–evro: ECB (www.ecb.europa.eu). Brez tečaja ostane prejšnji.
+
+Če vir ne odgovori, ostane prejšnja cena tistega vira (ne izgine).
+Uporaba:  python3 tools/refresh_prices.py [--dry]
+Potrebuje node (za branje cards.js); drugih paketov ne.
+"""
+import json, re, subprocess, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PRICES_JS = ROOT / "data" / "prices.js"
+UA = {"User-Agent": "Mozilla/5.0 (cards-app price refresh)"}
+DRY = "--dry" in sys.argv
+FALLBACK_FX = 0.85
+
+
+def get(url, tries=3):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            return urllib.request.urlopen(req, timeout=45).read().decode("utf-8", "ignore")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 + 3 * i)
+    raise last
+
+
+def load_cards():
+    dump = subprocess.check_output(
+        ["node", "-e",
+         "global.window={};require('./data/cards.js');"
+         "console.log(JSON.stringify({cards:window.CARDS,cond:window.COND_FACTOR}))"], cwd=ROOT)
+    d = json.loads(dump)
+    return d["cards"], d["cond"]
+
+
+def load_prev():
+    out = {}
+    if PRICES_JS.exists():
+        for line in PRICES_JS.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"window\.(\w+) = (.*);$", line)
+            if m:
+                out[m.group(1)] = json.loads(m.group(2))
+    return out
+
+
+def fetch_fx(prev):
+    try:
+        xml = get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml")
+        usd = float(re.search(r"currency=['\"]USD['\"]\s+rate=['\"]([\d.]+)['\"]", xml).group(1))
+        day = re.search(r"time=['\"](\d{4}-\d{2}-\d{2})['\"]", xml).group(1)
+        return {"usdEur": round(1 / usd, 4), "date": day, "source": "ECB"}
+    except Exception as e:  # noqa: BLE001
+        print("!! tečaj ECB ni dosegljiv:", e, file=sys.stderr)
+        return prev or {"usdEur": FALLBACK_FX, "date": None, "source": "ocena"}
+
+
+def money(x):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if v > 0 else None
+
+
+def from_tcgdex(lang, cid):
+    d = json.loads(get(f"https://api.tcgdex.net/v2/{lang}/cards/{cid}"))
+    v = (d.get("variants_detailed") or [{}])[0]
+    third, pr = v.get("thirdParty") or {}, v.get("pricing") or {}
+    out = []
+    cm = pr.get("cardmarket") or {}
+    val = money(cm.get("trend")) or money(cm.get("avg"))
+    if val:
+        pid = third.get("cardmarket")
+        out.append({"key": "cardmarket", "source": "Cardmarket · trend", "value": val, "cur": "EUR",
+                    "url": f"https://www.cardmarket.com/en/Pokemon/Products?idProduct={pid}" if pid else None})
+    tp = pr.get("tcgplayer") or {}
+    h = next((x for x in tp.values() if isinstance(x, dict) and money(x.get("marketPrice"))), None)
+    if h:
+        out.append({"key": "tcgplayer", "source": "TCGplayer · market", "value": money(h["marketPrice"]), "cur": "USD",
+                    "url": f"https://www.tcgplayer.com/product/{h.get('productId')}"})
+    return out
+
+
+def from_ygo(name, card_level_info):
+    u = "https://db.ygoprodeck.com/api/v7/cardinfo.php?name=" + urllib.parse.quote(name)
+    cp = json.loads(get(u))["data"][0]["card_prices"][0]
+    q = urllib.parse.quote(name)
+    rows = [
+        ("cardmarket", "Cardmarket · najcenejša izdaja karte", "cardmarket_price", "EUR",
+         f"https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString={q}", card_level_info),
+        ("tcgplayer", "TCGplayer · najcenejša izdaja karte", "tcgplayer_price", "USD",
+         f"https://www.tcgplayer.com/search/yugioh/product?q={q}", card_level_info),
+        ("ebay", "eBay · ponudbe, karta", "ebay_price", "USD", None, True),
+        ("amazon", "Amazon · ponudbe, karta", "amazon_price", "USD", None, True),
+        ("coolstuffinc", "CoolStuffInc · ponudbe, karta", "coolstuffinc_price", "USD", None, True),
+    ]
+    out = []
+    for key, src, f, cur, url, info in rows:
+        v = money(cp.get(f))
+        if v:
+            e = {"key": key, "source": src, "value": v, "cur": cur, "url": url}
+            if info:
+                e["info"] = True
+            out.append(e)
+    return out
+
+
+def from_pc(path):
+    url = "https://www.pricecharting.com/game/" + path
+    s = get(url)
+    m = re.search(r'id="used_price".*?price js-price">\s*\$?([\d,]+\.\d+)', s, flags=re.S)
+    if not m:
+        return []
+    return [{"key": "pricecharting", "source": "PriceCharting · negradirana", "value": money(m.group(1).replace(",", "")),
+             "cur": "USD", "url": url}]
+
+
+def refresh_card(c, prev_list):
+    refs = c.get("refs") or {}
+    fresh, errors = [], []
+    for name, fn in (("tcgdex", lambda: from_tcgdex(*refs["tcgdex"])),
+                     ("ygo", lambda: from_ygo(refs["ygo"], refs.get("cardLevelInfo", False))),
+                     ("pc", lambda: from_pc(refs["pc"]))):
+        if name not in refs:
+            continue
+        try:
+            fresh += fn()
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{name}: {e}")
+        time.sleep(0.4)
+    got = {p["key"] for p in fresh}
+    # vir, ki tokrat ni odgovoril, obdrži prejšnjo ceno
+    for p in prev_list or []:
+        if errors and p["key"] not in got:
+            fresh.append(p)
+    return fresh, errors
+
+
+def eur(p, fx):
+    return p["value"] * fx["usdEur"] if p.get("cur") == "USD" else p["value"]
+
+
+def unit_value(card, plist, fx, cond):
+    counted = [eur(p, fx) for p in plist if not p.get("info")]
+    base = sum(counted) / len(counted) if counted else float(card.get("value") or 0)
+    return base * cond.get(card.get("condition") or "NM", 1)
+
+
+def main():
+    cards, cond = load_cards()
+    prev = load_prev()
+    meta_prev = prev.get("PRICEMETA", {})
+    fx = fetch_fx(meta_prev.get("fx"))
+    prices_prev = prev.get("PRICES", {})
+    prices, problems = {}, 0
+    for c in cards:
+        if not c.get("refs"):
+            continue
+        plist, errs = refresh_card(c, prices_prev.get(c["id"]))
+        for e in errs:
+            problems += 1
+            print(f"!! {c['id']}: {e}", file=sys.stderr)
+        if plist:
+            prices[c["id"]] = plist
+        print(f"{c['id']}: {', '.join(p['key'] + ' ' + str(p['value']) for p in plist)}")
+    today = datetime.now(timezone.utc).date().isoformat()
+    total, per = 0.0, {}
+    for c in cards:
+        if c.get("wish"):
+            continue
+        u = unit_value(c, prices.get(c["id"], []), fx, cond)
+        per[c["id"]] = round(u, 2)
+        total += u * int(c.get("qty") or 1)
+    hist = [h for h in prev.get("HISTORY", []) if h["d"] != today]
+    hist.append({"d": today, "t": round(total, 2), "n": len(per), "c": per})
+    hist.sort(key=lambda h: h["d"])
+    meta = {"updated": today, "fx": fx}
+    out = "\n".join([
+        "/* Ustvari tools/refresh_prices.py. Ne urejaj ročno. */",
+        "window.PRICEMETA = " + json.dumps(meta, ensure_ascii=False) + ";",
+        "window.PRICES = " + json.dumps(prices, ensure_ascii=False, separators=(",", ":")) + ";",
+        "window.HISTORY = " + json.dumps(hist, ensure_ascii=False, separators=(",", ":")) + ";",
+        "",
+    ])
+    print(f"skupaj {total:.2f} €, tečaj {fx['usdEur']} ({fx['source']}), napake: {problems}")
+    if not DRY:
+        PRICES_JS.write_text(out, encoding="utf-8")
+    # če je padlo več kot polovica virov, naj workflow javi napako (podatki so ohranjeni)
+    return 1 if problems > len(cards) // 2 else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

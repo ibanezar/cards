@@ -1,7 +1,8 @@
 /* ===========================================================
    Moja zbirka kartic — logika aplikacije
-   - Osnovna zbirka:   window.CARDS (data/cards.js, ureja Claude)
-   - Lokalni dodatki:  localStorage (dodaš jih v aplikaciji na telefonu)
+   - Osnovna zbirka:  window.CARDS   (data/cards.js, ureja Claude)
+   - Cene + zgodovina: window.PRICES / PRICEMETA / HISTORY (data/prices.js, ustvari tools/refresh_prices.py)
+   - Lokalni dodatki: localStorage (kar dodaš v aplikaciji na telefonu)
    =========================================================== */
 
 const CATEGORIES = {
@@ -12,42 +13,22 @@ const CATEGORIES = {
 };
 
 const LS = {
-  local: "cards_local",       // uporabnikovi vnosi
-  hidden: "cards_hidden",     // skriti/izbrisani osnovni vnosi (id-ji)
+  local: "cards_local",         // uporabnikovi vnosi
+  hidden: "cards_hidden",       // skriti/izbrisani osnovni vnosi (id-ji)
   overrides: "cards_overrides", // urejeni osnovni vnosi (id -> polja)
   theme: "cards_theme",
 };
 
-const eur = new Intl.NumberFormat("sl-SI", {
-  style: "currency",
-  currency: "EUR",
-  maximumFractionDigits: 2,
-});
+const COND_FACTOR = window.COND_FACTOR || { NM: 1, LP: 0.85, MP: 0.7, HP: 0.5, DMG: 0.35 };
+const PRICES = window.PRICES || {};
+const HISTORY = window.HISTORY || [];
+const META = window.PRICEMETA || {};
+const USD_EUR = (META.fx && META.fx.usdEur) || 0.85;
 
+const eur = new Intl.NumberFormat("sl-SI", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
+const usd = new Intl.NumberFormat("sl-SI", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-/* ---------- cene: povprečje čim več virov ----------
-   Kartica ima lahko  prices: [{ source, value, url?, date? }, ...]
-   Vrednost kartice = povprečje vseh virov. Brez virov velja ročni  value.   */
-function priceList(card) {
-  return (Array.isArray(card.prices) ? card.prices : [])
-    .map((p) => ({ ...p, value: Number(p.value) }))
-    .filter((p) => Number.isFinite(p.value) && p.value >= 0);
-}
-// viri z info:true so samo prikazani (npr. prodajne cene), v povprečje ne štejejo
-function countedPrices(card) { return priceList(card).filter((p) => !p.info); }
-function priceStats(card) {
-  const list = countedPrices(card);
-  if (!list.length) return null;
-  const vals = list.map((p) => p.value);
-  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-  return { list, avg: Math.round(avg * 100) / 100, min: Math.min(...vals), max: Math.max(...vals) };
-}
-function effValue(card) {
-  const st = priceStats(card);
-  return st ? st.avg : Number(card.value) || 0;
-}
 
 /* ---------- shramba ---------- */
 function loadJSON(key, fallback) {
@@ -66,100 +47,257 @@ function saveJSON(key, value) {
   }
 }
 
+/* ---------- cene: povprečje čim več virov ----------
+   prices: [{ key, source, value, cur: "EUR"|"USD", url?, info? }]
+   Vrednost kartice = povprečje virov (info:true so samo prikazani) × faktor stanja.
+   Brez virov velja ročno vpisan value.                                              */
+function toEur(p) { return p.cur === "USD" ? p.value * USD_EUR : p.value; }
+function priceList(card) {
+  return (Array.isArray(card.prices) ? card.prices : [])
+    .map((p) => ({ ...p, value: Number(p.value) }))
+    .filter((p) => Number.isFinite(p.value) && p.value >= 0)
+    .map((p) => ({ ...p, eur: toEur(p) }));
+}
+function priceStats(card) {
+  const all = priceList(card);
+  const list = all.filter((p) => !p.info);
+  if (!list.length) return null;
+  const vals = list.map((p) => p.eur);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return { list, all, avg, min: Math.min(...vals), max: Math.max(...vals) };
+}
+function baseUnit(card) { // cena na kos, brez stanja
+  const st = priceStats(card);
+  return st ? st.avg : Number(card.value) || 0;
+}
+function factorOf(card) { return COND_FACTOR[card.condition] ?? 1; }
+function unitValue(card) { return baseUnit(card) * factorOf(card); }
+function qtyOf(card) { return Math.max(1, parseInt(card.qty, 10) || 1); }
+function lineValue(card) { return unitValue(card) * qtyOf(card); }
+
 /* ---------- združena zbirka ---------- */
 function getCollection() {
-  const base = (window.CARDS || []).map((c) => ({ ...c, _source: "base" }));
+  const base = (window.CARDS || []).map((c) => ({ ...c, prices: PRICES[c.id] ?? c.prices, _source: "base" }));
   const hidden = new Set(loadJSON(LS.hidden, []));
   const overrides = loadJSON(LS.overrides, {});
   const local = loadJSON(LS.local, []).map((c) => ({ ...c, _source: "local" }));
-
   const fromBase = base
     .filter((c) => !hidden.has(c.id))
     .map((c) => (overrides[c.id] ? { ...c, ...overrides[c.id] } : c));
-
   return [...fromBase, ...local];
 }
 
 /* ---------- stanje prikaza ---------- */
-const state = { filter: "all", search: "", sort: "added" };
+const state = { filter: "all", search: "", sort: "added", f: { set: "", rarity: "", lang: "" }, visible: [] };
 
-/* ---------- izris ---------- */
-function normalizeCat(cat) {
-  return CATEGORIES[cat] ? cat : "ostalo";
+function normalizeCat(cat) { return CATEGORIES[cat] ? cat : "ostalo"; }
+function fmtDate(iso) {
+  if (!iso) return "";
+  const [, m, d] = iso.split("-").map(Number);
+  return `${d}. ${m}.`;
+}
+function fmtDateLong(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d}. ${m}. ${y}`;
+}
+function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + eur.format(Math.abs(n)); }
+
+/* ---------- zgodovina ---------- */
+function histPair() {
+  if (HISTORY.length < 2) return null;
+  return [HISTORY[HISTORY.length - 2], HISTORY[HISTORY.length - 1]];
+}
+function cardDelta(id) {
+  const pair = histPair();
+  if (!pair) return null;
+  const a = pair[0].c && pair[0].c[id], b = pair[1].c && pair[1].c[id];
+  if (a == null || b == null) return null;
+  return { diff: b - a, from: pair[0].d };
 }
 
+function renderHistory() {
+  const panel = $("#historyPanel");
+  if (!HISTORY.length) { panel.classList.add("hidden"); return; }
+  panel.classList.remove("hidden");
+  const last = HISTORY[HISTORY.length - 1];
+  const chart = $("#historyChart"), note = $("#historyNote"), movers = $("#movers");
+  movers.innerHTML = "";
+  if (HISTORY.length < 2) {
+    chart.innerHTML = "";
+    note.textContent = `Zgodovina se je začela ${fmtDateLong(last.d)} (${eur.format(last.t)}). Graf se izriše po naslednji tedenski osvežitvi cen.`;
+    return;
+  }
+  const W = 600, H = 220, L = 12, R = 12, T = 22, B = 36;
+  const vals = HISTORY.map((h) => h.t);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 0.5) { const mid = (hi + lo) / 2; lo = mid - 0.5; hi = mid + 0.5; }
+  const pad = (hi - lo) * 0.2; lo -= pad; hi += pad;
+  const x = (i) => L + (i * (W - L - R)) / (HISTORY.length - 1);
+  const y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B);
+  const pts = HISTORY.map((h, i) => [x(i), y(h.t)]);
+  const line = pts.map((p) => p.join(",")).join(" ");
+  const area = `${L},${H - B} ${line} ${x(HISTORY.length - 1)},${H - B}`;
+  const dots = pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 7 : 5}" class="ch-dot${i === pts.length - 1 ? " last" : ""}"><title>${fmtDateLong(HISTORY[i].d)}: ${eur.format(HISTORY[i].t)}</title></circle>`).join("");
+  const labels = [0, HISTORY.length - 1].map((i) =>
+    `<text x="${x(i)}" y="${H - 10}" text-anchor="${i === 0 ? "start" : "end"}" class="ch-lbl">${fmtDate(HISTORY[i].d)}</text>`).join("");
+  const lastLbl = `<text x="${pts[pts.length - 1][0]}" y="${Math.max(14, pts[pts.length - 1][1] - 14)}" text-anchor="end" class="ch-val">${eur.format(last.t)}</text>`;
+  chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Vrednost zbirke skozi čas">
+    <polygon points="${area}" class="ch-area"/><polyline points="${line}" class="ch-line"/>${dots}${labels}${lastLbl}</svg>`;
+  const first = HISTORY[0];
+  note.textContent = `Od ${fmtDateLong(first.d)}: ${signed(last.t - first.t)} (${HISTORY.length} meritev, osvežitev vsak ponedeljek).`;
+
+  // največje spremembe od prejšnje osvežitve
+  const pair = histPair();
+  const names = Object.fromEntries(getCollection().map((c) => [c.id, c.name]));
+  const ch = Object.keys(pair[1].c || {})
+    .map((id) => ({ id, d: cardDelta(id) }))
+    .filter((o) => o.d && Math.abs(o.d.diff) >= 0.005 && names[o.id])
+    .sort((a, b) => Math.abs(b.d.diff) - Math.abs(a.d.diff))
+    .slice(0, 3);
+  movers.innerHTML = ch.length
+    ? `<li class="movers-h">Največje spremembe od ${fmtDate(pair[0].d)}</li>` +
+      ch.map((o) => `<li><span>${o.d.diff > 0 ? "▲" : "▼"} ${escapeHtml(names[o.id])}</span><b class="${o.d.diff > 0 ? "up" : "down"}">${signed(o.d.diff)}</b></li>`).join("")
+    : "";
+}
+
+/* ---------- izris ---------- */
 function render() {
   const all = getCollection();
+  const owned = all.filter((c) => !c.wish);
+  const wishes = all.filter((c) => c.wish);
 
-  // Dashboard – skupna vrednost
-  const total = all.reduce((s, c) => s + effValue(c), 0);
+  // Dashboard
+  const total = owned.reduce((s, c) => s + lineValue(c), 0);
+  const pieces = owned.reduce((s, c) => s + qtyOf(c), 0);
   $("#totalValue").textContent = eur.format(total);
-  $("#totalCount").textContent = all.length;
+  $("#totalCount").textContent = pieces === owned.length ? pieces : `${pieces} (${owned.length} različnih)`;
 
-  // Statistika: najdražja kartica + povprečje na kartico
-  const top = all.slice().sort((a, b) => effValue(b) - effValue(a))[0];
+  const top = owned.slice().sort((a, b) => unitValue(b) - unitValue(a))[0];
   $("#statTop").classList.toggle("hidden", !top);
   $("#statAvg").classList.toggle("hidden", !top);
   if (top) {
-    $("#statTopV").textContent = `${top.name || "?"} · ${eur.format(effValue(top))}`;
-    $("#statAvgV").textContent = eur.format(total / all.length);
+    $("#statTopV").textContent = `${top.name || "?"} · ${eur.format(unitValue(top))}`;
+    $("#statAvgV").textContent = eur.format(pieces ? total / pieces : 0);
   }
+  const pair = histPair();
+  $("#statDelta").classList.toggle("hidden", !pair);
+  if (pair) {
+    const d = pair[1].t - pair[0].t;
+    const pct = pair[0].t ? (d / pair[0].t) * 100 : 0;
+    $("#statDeltaK").textContent = `${d >= 0 ? "📈" : "📉"} Od ${fmtDate(pair[0].d)}`;
+    $("#statDeltaV").innerHTML = `<span class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${signed(d)} (${d >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1).replace(".", ",")} %)</span>`;
+  }
+  const pd = $("#priceDate");
+  pd.textContent = META.updated
+    ? `Cene osvežene ${fmtDateLong(META.updated)} · 1 $ = ${USD_EUR.toFixed(4).replace(".", ",")} € (${(META.fx && META.fx.source) || "ocena"})`
+    : "";
 
   // Kategorije
   for (const cat of Object.keys(CATEGORIES)) {
-    const items = all.filter((c) => normalizeCat(c.category) === cat);
-    const sum = items.reduce((s, c) => s + effValue(c), 0);
+    const items = owned.filter((c) => normalizeCat(c.category) === cat);
+    const sum = items.reduce((s, c) => s + lineValue(c), 0);
+    const n = items.reduce((s, c) => s + qtyOf(c), 0);
     $(`[data-catvalue="${cat}"]`).textContent = eur.format(sum);
-    $(`[data-catcount="${cat}"]`).textContent =
-      `${items.length} ${items.length === 1 ? "kartica" : "kartic"}`;
+    $(`[data-catcount="${cat}"]`).textContent = `${n} ${n === 1 ? "kartica" : n === 2 ? "kartici" : "kartic"}`;
   }
+  $("#wishCount").textContent = wishes.length ? `(${wishes.length})` : "";
 
-  // Filtriranje + iskanje
-  let list = all.slice();
-  if (state.filter !== "all") {
-    list = list.filter((c) => normalizeCat(c.category) === state.filter);
-  }
+  renderHistory();
+  renderTop(owned);
+
+  // Bazen za izbrani zavihek
+  const pool = state.filter === "wish" ? wishes
+    : state.filter === "all" ? owned
+    : owned.filter((c) => normalizeCat(c.category) === state.filter);
+  buildFilterOptions(pool);
+
+  let list = pool.slice();
+  if (state.f.set) list = list.filter((c) => (c.set || "") === state.f.set);
+  if (state.f.rarity) list = list.filter((c) => (c.rarity || "") === state.f.rarity);
+  if (state.f.lang) list = list.filter((c) => (c.lang || "") === state.f.lang);
   if (state.search.trim()) {
     const q = state.search.trim().toLowerCase();
     list = list.filter((c) =>
-      [c.name, c.set, c.notes].filter(Boolean).join(" ").toLowerCase().includes(q)
-    );
+      [c.name, c.set, c.number, c.rarity, c.notes].filter(Boolean).join(" ").toLowerCase().includes(q));
   }
-
-  // Razvrščanje
   switch (state.sort) {
-    case "value-desc": list.sort((a, b) => effValue(b) - effValue(a)); break;
-    case "value-asc": list.sort((a, b) => effValue(a) - effValue(b)); break;
+    case "value-desc": list.sort((a, b) => unitValue(b) - unitValue(a)); break;
+    case "value-asc": list.sort((a, b) => unitValue(a) - unitValue(b)); break;
     case "name": list.sort((a, b) => (a.name || "").localeCompare(b.name || "", "sl")); break;
+    case "set": list.sort((a, b) => (a.set || "").localeCompare(b.set || "", "sl") || (a.number || "").localeCompare(b.number || "")); break;
     default: list.sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || "")));
   }
 
+  state.visible = list.map((c) => c.id);
   const grid = $("#grid");
   grid.innerHTML = "";
   for (const card of list) grid.appendChild(cardEl(card));
-
   $("#emptyState").classList.toggle("hidden", list.length > 0);
+  $("#emptyState .empty-title").textContent = state.filter === "wish" ? "Seznam želja je prazen" : "Ni kartic v tem pogledu";
+}
+
+function renderTop(owned) {
+  const panel = $("#topPanel");
+  const top = owned.slice().sort((a, b) => unitValue(b) - unitValue(a)).slice(0, 5);
+  panel.classList.toggle("hidden", owned.length < 3);
+  $("#topList").innerHTML = "";
+  top.forEach((c, i) => {
+    const li = document.createElement("li");
+    li.tabIndex = 0;
+    li.innerHTML = `<span class="top-rank">${i + 1}</span>
+      <img src="${escapeHtml(imgSrc(c))}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+      <span class="top-name">${escapeHtml(c.name)}<small>${escapeHtml(c.set || "")}</small></span>
+      <b class="top-val">${eur.format(unitValue(c))}</b>`;
+    withImageFallback($("img", li), normalizeCat(c.category));
+    const open = () => openDetail(c, owned.map((x) => x.id));
+    li.addEventListener("click", open);
+    li.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+    $("#topList").appendChild(li);
+  });
+}
+
+function buildFilterOptions(pool) {
+  const mk = (id, label, values, cur) => {
+    const sel = $(id);
+    const uniq = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "sl"));
+    sel.innerHTML = `<option value="">${label}: vse</option>` +
+      uniq.map((v) => `<option value="${escapeHtml(v)}"${v === cur ? " selected" : ""}>${escapeHtml(v)}</option>`).join("");
+    if (cur && !uniq.includes(cur)) sel.value = "";
+  };
+  mk("#fSet", "Set", pool.map((c) => c.set), state.f.set);
+  mk("#fRarity", "Redkost", pool.map((c) => c.rarity), state.f.rarity);
+  mk("#fLang", "Jezik", pool.map((c) => c.lang), state.f.lang);
+  const active = Object.values(state.f).filter(Boolean).length;
+  $("#filtersSummary").textContent = active ? `Filtri (${active} aktivni)` : "Filtri";
+  $("#filters").classList.toggle("has-active", active > 0);
 }
 
 function cardEl(card) {
   const cat = normalizeCat(card.category);
+  const q = qtyOf(card);
   const el = document.createElement("article");
   el.className = `card cat-${cat}`;
   el.tabIndex = 0;
+  const d = cardDelta(card.id);
   el.innerHTML = `
     <div class="card-imgwrap">
       <img class="card-img" src="${escapeHtml(imgSrc(card))}" alt="${escapeHtml(card.name || "kartica")}" loading="lazy" referrerpolicy="no-referrer" />
+      ${q > 1 ? `<span class="card-qty">×${q}</span>` : ""}
+      ${card.condition ? `<span class="card-cond">${escapeHtml(card.condition)}</span>` : ""}
     </div>
     <div class="card-body">
       <div class="card-name">${escapeHtml(card.name || "Neimenovana")}</div>
       <div class="card-meta">
-        <span class="card-value">${eur.format(effValue(card))}</span>
-        <span class="badge">${CATEGORIES[cat].emoji} ${CATEGORIES[cat].label}</span>
+        <span class="card-value">${eur.format(q > 1 ? lineValue(card) : unitValue(card))}</span>
+        ${d && Math.abs(d.diff) >= 0.005 ? `<span class="card-delta ${d.diff > 0 ? "up" : "down"}">${d.diff > 0 ? "▲" : "▼"}</span>` : ""}
+        <span class="badge">${card.lang ? escapeHtml(card.lang) + " · " : ""}${CATEGORIES[cat].emoji}</span>
       </div>
     </div>`;
   withImageFallback($(".card-img", el), cat);
-  el.addEventListener("click", () => openDetail(card));
-  el.addEventListener("keydown", (e) => { if (e.key === "Enter") openDetail(card); });
+  const open = () => openDetail(card, state.visible);
+  el.addEventListener("click", open);
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
   return el;
 }
 
@@ -167,7 +305,7 @@ function imgSrc(card) {
   if (card.image) return card.image;
   return placeholder(normalizeCat(card.category));
 }
-// če slika z neta ne naloži (povezava ne deluje), pokaži vzorčno sliko kategorije
+// če slika ne naloži, pokaži vzorčno sliko kategorije
 function withImageFallback(img, cat) {
   img.addEventListener("error", () => {
     const ph = placeholder(cat);
@@ -178,82 +316,132 @@ function placeholder(cat) {
   const map = { sport: "images/sample-sport.svg", pokemon: "images/sample-pokemon.svg", yugioh: "images/sample-yugioh.svg", ostalo: "images/sample-ostalo.svg" };
   return map[cat] || map.ostalo;
 }
-
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
 
 /* ---------- podrobnosti ---------- */
-function openDetail(card) {
+let detailIds = [];
+let detailId = null;
+const BAR_COLORS = ["#00e5ff", "#ff2e93", "#22ff88", "#ffd60a", "#ff7a1a", "#9b5cff", "#ff3b3b"];
+
+function findCard(id) { return getCollection().find((c) => c.id === id); }
+
+function openDetail(card, ids) {
+  detailIds = ids && ids.length ? ids : [card.id];
+  showDetail(card.id);
+  $("#detailModal").classList.remove("hidden");
+}
+function stepDetail(dir) {
+  if (detailIds.length < 2) return;
+  const i = detailIds.indexOf(detailId);
+  const next = detailIds[(i + dir + detailIds.length) % detailIds.length];
+  showDetail(next);
+}
+function priceRowsHtml(st, card) {
+  const infos = priceList(card).filter((p) => p.info);
+  const max = st.max || 1;
+  const nat = (p) => (p.cur === "USD" ? `${usd.format(p.value)} ≈ ${eur.format(p.eur)}` : eur.format(p.eur));
+  const link = (p) => {
+    const name = escapeHtml(p.source || "Vir");
+    return /^https?:\/\//.test(p.url || "")
+      ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${name}</a>` : `<span class="p-src">${name}</span>`;
+  };
+  const rows = st.list.map((p, i) => {
+    const w = Math.max(6, Math.round((p.eur / max) * 100));
+    return `<div class="price-row" style="--w:${w}%;--bar:${BAR_COLORS[i % BAR_COLORS.length]}">${link(p)}<span class="p-val">${nat(p)}</span></div>`;
+  }).join("");
+  const range = st.list.length > 1 ? `<p class="price-range">Razpon: ${eur.format(st.min)} – ${eur.format(st.max)}</p>` : "";
+  const infoRows = infos.length
+    ? `<p class="price-range">Samo informativno (ne šteje v povprečje):</p>` +
+      infos.map((p) => `<div class="price-info"><span>${link(p)}</span><span>${nat(p)}</span></div>`).join("") : "";
+  return `<div class="prices"><h3>Viri cen</h3>${rows}
+    <div class="price-avg"><span>Povprečje</span><span class="p-val">${eur.format(st.avg)}</span></div>${range}${infoRows}</div>`;
+}
+
+function showDetail(id) {
+  const card = findCard(id);
+  if (!card) return;
+  detailId = id;
   const cat = normalizeCat(card.category);
+  const st = priceStats(card);
+  const q = qtyOf(card);
+  const f = factorOf(card);
+  const d = cardDelta(card.id);
   const rows = [
-    ["Kategorija", CATEGORIES[cat].label],
-    card.year ? ["Leto", card.year] : null,
-    card.set ? ["Set", card.set] : null,
+    ["Kategorija", `${CATEGORIES[cat].emoji} ${CATEGORIES[cat].label}`],
+    card.set ? ["Set", card.set + (card.number ? ` (${card.number})` : "")] : card.number ? ["Številka", card.number] : null,
+    card.rarity ? ["Redkost", card.rarity] : null,
+    card.lang ? ["Jezik", card.lang] : null,
+    card.edition ? ["Izdaja", card.edition] : null,
     card.condition ? ["Stanje", card.condition] : null,
-    card.addedAt ? ["Dodano", card.addedAt] : null,
+    q > 1 ? ["Količina", `${q} kosov`] : null,
+    card.year ? ["Leto", card.year] : null,
+    card.addedAt ? ["Dodano", fmtDateLong(card.addedAt)] : null,
   ].filter(Boolean);
 
-  const st = priceStats(card);
+  const hint = [
+    st ? `Povprečje ${st.list.length} ${st.list.length === 1 ? "vira" : "virov"}` : "Ročno vpisana ocena",
+    f !== 1 ? `stanje ${card.condition}: cena ×${String(f).replace(".", ",")} (ocena)` : "",
+  ].filter(Boolean).join(" · ");
+
   $("#detailContent").innerHTML = `
-    <div class="detail-topbar"><button class="detail-close" data-close-detail aria-label="Zapri">✕</button></div>
+    <div class="detail-topbar">
+      <button class="detail-nav prev" data-nav="-1" aria-label="Prejšnja kartica">‹</button>
+      <button class="detail-nav next" data-nav="1" aria-label="Naslednja kartica">›</button>
+      <button class="detail-close" data-close-detail aria-label="Zapri">✕</button>
+    </div>
     <div class="detail-hero cat-${cat}">
-      <img class="detail-img" src="${escapeHtml(imgSrc(card))}" alt="${escapeHtml(card.name || "")}" referrerpolicy="no-referrer" />
+      <img class="detail-img" id="detailImg" src="${escapeHtml(imgSrc(card))}" alt="${escapeHtml(card.name || "")}" referrerpolicy="no-referrer" />
+      <p class="zoom-hint">tapni sliko za povečavo</p>
     </div>
     <div class="detail-body">
       <h2 class="detail-title">${escapeHtml(card.name || "Neimenovana")}
-        ${card._source === "local" ? '<span class="tag-local">lokalno</span>' : ""}</h2>
-      <div class="detail-value">${eur.format(effValue(card))}</div>
-      <p class="detail-valuehint">${st
-        ? `Povprečje ${st.list.length} ${st.list.length === 1 ? "vira" : "virov"}`
-        : "Ročno vpisana ocena"}</p>
-      ${pricesHtml(st, card)}
+        ${card._source === "local" ? '<span class="tag-local">lokalno</span>' : ""}
+        ${card.wish ? '<span class="tag-local wish">❤ želja</span>' : ""}</h2>
+      <div class="detail-value">${eur.format(unitValue(card))}</div>
+      ${q > 1 ? `<span class="detail-total">× ${q} = <b>${eur.format(lineValue(card))}</b></span>` : ""}
+      <p class="detail-valuehint">${escapeHtml(hint)}</p>
+      ${d && Math.abs(d.diff) >= 0.005 ? `<p class="detail-delta ${d.diff > 0 ? "up" : "down"}">${d.diff > 0 ? "▲" : "▼"} ${signed(d.diff)} od ${fmtDate(d.from)}</p>` : ""}
+      ${st ? priceRowsHtml(st, card) : ""}
       <div class="detail-rows">
         ${rows.map(([k, v]) => `<div class="detail-row"><span class="k">${k}</span><span class="v">${escapeHtml(v)}</span></div>`).join("")}
       </div>
       ${card.notes ? `<p class="detail-notes">${escapeHtml(card.notes)}</p>` : ""}
       <div class="detail-actions">
         <button class="btn btn-ghost" id="detailEdit">Uredi</button>
+        <button class="btn btn-ghost" id="detailShare">Deli</button>
         <button class="btn btn-ghost" data-close-detail>Zapri</button>
       </div>
     </div>`;
-  withImageFallback($(".detail-img", $("#detailContent")), cat);
-  $("#detailModal").classList.remove("hidden");
-  $("#detailContent").scrollTop = 0;
-  // neposredno poveži gumbe za zapiranje (poleg delegacije), da vedno delujejo
-  $$("#detailContent [data-close-detail]").forEach((b) => b.addEventListener("click", closeDetail));
-  $("#detailEdit").addEventListener("click", () => {
-    closeDetail();
-    openForm(card);
+  const root = $("#detailContent");
+  root.scrollTop = 0;
+  withImageFallback($("#detailImg"), cat);
+  $$("[data-close-detail]", root).forEach((b) => b.addEventListener("click", closeDetail));
+  $$("[data-nav]", root).forEach((b) => {
+    b.addEventListener("click", () => stepDetail(Number(b.dataset.nav)));
+    b.classList.toggle("hidden", detailIds.length < 2);
   });
-}
-const BAR_COLORS = ["#00e5ff", "#ff2e93", "#22ff88", "#ffd60a", "#ff7a1a", "#9b5cff", "#ff3b3b"];
-function pricesHtml(st, card) {
-  if (!st) return "";
-  const infos = priceList(card).filter((p) => p.info);
-  const infoRows = infos.length ? `<p class="price-range">Samo informativno (ne šteje v povprečje):</p>` + infos.map((p) => {
-    const name = escapeHtml(p.source || "Vir");
-    const label = /^https?:\/\//.test(p.url || "") ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;
-    return `<div class="price-info"><span>${label}</span><span>${eur.format(p.value)}</span></div>`;
-  }).join("") : "";
-  const max = st.max || 1;
-  const rows = st.list.map((p, i) => {
-    const name = escapeHtml(p.source || "Vir");
-    const label = /^https?:\/\//.test(p.url || "")
-      ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${name}</a>`
-      : `<span class="p-src">${name}</span>`;
-    const w = Math.max(6, Math.round((p.value / max) * 100));
-    return `<div class="price-row" style="--w:${w}%;--bar:${BAR_COLORS[i % BAR_COLORS.length]}">
-      ${label}<span class="p-val">${eur.format(p.value)}</span></div>`;
-  }).join("");
-  const range = st.list.length > 1
-    ? `<p class="price-range">Razpon: ${eur.format(st.min)} – ${eur.format(st.max)}</p>` : "";
-  return `<div class="prices">
-    <h3>Viri cen</h3>${rows}
-    <div class="price-avg"><span>Povprečje</span><span class="p-val">${eur.format(st.avg)}</span></div>
-    ${range}${infoRows}</div>`;
+  $("#detailImg").addEventListener("click", () => openLightbox($("#detailImg").src, card.name));
+  $("#detailEdit").addEventListener("click", () => { closeDetail(); openForm(card); });
+  $("#detailShare").addEventListener("click", () => shareCard(card));
 }
 function closeDetail() { $("#detailModal").classList.add("hidden"); }
+
+async function shareCard(card) {
+  const text = `${card.name}${card.set ? " · " + card.set : ""} — ocena ${eur.format(unitValue(card))}`;
+  try {
+    if (navigator.share) await navigator.share({ title: card.name, text, url: location.href.split("#")[0] });
+    else { await navigator.clipboard.writeText(text); alert("Kopirano: " + text); }
+  } catch { /* preklicano */ }
+}
+
+function openLightbox(src, alt) {
+  $("#lightboxImg").src = src;
+  $("#lightboxImg").alt = alt || "";
+  $("#lightbox").classList.remove("hidden");
+}
+function closeLightbox() { $("#lightbox").classList.add("hidden"); }
 
 /* ---------- obrazec (dodaj/uredi) ---------- */
 let pendingImage = null; // dataURL nove fotke
@@ -265,19 +453,21 @@ function openForm(card = null) {
   $("#fieldId").value = card?.id || "";
   $("#fieldName").value = card?.name || "";
   $("#fieldCategory").value = normalizeCat(card?.category || "sport");
-  $("#fieldValue").value = card ? effValue(card) : "";
-  formBaseValue = card ? effValue(card) : null;
+  const bv = card ? Math.round(baseUnit(card) * 100) / 100 : null;
+  $("#fieldValue").value = bv ?? "";
+  formBaseValue = bv;
+  $("#fieldQty").value = card ? qtyOf(card) : 1;
+  $("#fieldCondition").value = COND_FACTOR[card?.condition] !== undefined ? card.condition : "";
   $("#fieldYear").value = card?.year || "";
-  $("#fieldCondition").value = card?.condition || "";
   $("#fieldSet").value = card?.set || "";
+  $("#fieldNumber").value = card?.number || "";
+  $("#fieldRarity").value = card?.rarity || "";
+  $("#fieldLang").value = card?.lang || "";
+  $("#fieldWish").checked = !!card?.wish;
   $("#fieldNotes").value = card?.notes || "";
 
   const prev = $("#photoPreview");
-  if (card) {
-    prev.innerHTML = `<img src="${escapeHtml(imgSrc(card))}" alt="predogled" referrerpolicy="no-referrer" />`;
-  } else {
-    prev.innerHTML = "<span>📷 Dodaj / poslikaj</span>";
-  }
+  prev.innerHTML = card ? `<img src="${escapeHtml(imgSrc(card))}" alt="predogled" referrerpolicy="no-referrer" />` : "<span>📷 Dodaj / poslikaj</span>";
   $("#deleteBtn").classList.toggle("hidden", !card);
   $("#deleteBtn").dataset.id = card?.id || "";
   $("#deleteBtn").dataset.source = card?._source || "";
@@ -320,9 +510,14 @@ function saveCard(e) {
     name: $("#fieldName").value.trim(),
     category: $("#fieldCategory").value,
     value: parseFloat($("#fieldValue").value) || 0,
+    qty: Math.max(1, parseInt($("#fieldQty").value, 10) || 1),
+    condition: $("#fieldCondition").value || undefined,
     year: $("#fieldYear").value ? Number($("#fieldYear").value) : undefined,
-    condition: $("#fieldCondition").value.trim() || undefined,
     set: $("#fieldSet").value.trim() || undefined,
+    number: $("#fieldNumber").value.trim() || undefined,
+    rarity: $("#fieldRarity").value.trim() || undefined,
+    lang: $("#fieldLang").value || undefined,
+    wish: $("#fieldWish").checked || undefined,
     notes: $("#fieldNotes").value.trim() || undefined,
   };
   if (pendingImage) data.image = pendingImage;
@@ -330,9 +525,10 @@ function saveCard(e) {
   if (id && formBaseValue !== null && Math.abs(data.value - formBaseValue) > 0.004) data.prices = null;
 
   if (id && source === "base") {
-    // uredi osnovni vnos -> shrani odstopanje
     const overrides = loadJSON(LS.overrides, {});
-    overrides[id] = { ...(overrides[id] || {}), ...data };
+    // izpraznjena polja morajo preglasiti osnovno vrednost
+    const clean = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v === undefined ? null : v]));
+    overrides[id] = { ...(overrides[id] || {}), ...clean };
     saveJSON(LS.overrides, overrides);
   } else if (id && source === "local") {
     const local = loadJSON(LS.local, []);
@@ -340,7 +536,6 @@ function saveCard(e) {
     if (idx >= 0) local[idx] = { ...local[idx], ...data };
     saveJSON(LS.local, local);
   } else {
-    // nov lokalni vnos
     const local = loadJSON(LS.local, []);
     local.push({
       id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
@@ -358,7 +553,6 @@ function deleteCard() {
   const source = $("#deleteBtn").dataset.source;
   if (!id) return;
   if (!confirm("Izbrišem to kartico?")) return;
-
   if (source === "base") {
     const hidden = new Set(loadJSON(LS.hidden, []));
     hidden.add(id);
@@ -367,11 +561,56 @@ function deleteCard() {
     delete overrides[id];
     saveJSON(LS.overrides, overrides);
   } else {
-    const local = loadJSON(LS.local, []).filter((c) => c.id !== id);
-    saveJSON(LS.local, local);
+    saveJSON(LS.local, loadJSON(LS.local, []).filter((c) => c.id !== id));
   }
   closeForm();
   render();
+}
+
+/* ---------- izvoz / uvoz ---------- */
+function download(filename, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function stamp() { return new Date().toISOString().slice(0, 10); }
+
+function exportJson() {
+  const data = {
+    app: "zbirka-kartic", version: 1, exportedAt: new Date().toISOString(),
+    local: loadJSON(LS.local, []), hidden: loadJSON(LS.hidden, []), overrides: loadJSON(LS.overrides, {}),
+  };
+  download(`zbirka-kartic-${stamp()}.json`, JSON.stringify(data, null, 2), "application/json");
+}
+function exportCsv() {
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const head = ["Ime", "Kategorija", "Set", "Številka", "Redkost", "Jezik", "Izdaja", "Stanje", "Količina", "Cena na kos (€)", "Skupaj (€)", "Želja", "Viri cen"];
+  const rows = getCollection().map((c) => {
+    const st = priceStats(c);
+    return [c.name, CATEGORIES[normalizeCat(c.category)].label, c.set, c.number, c.rarity, c.lang, c.edition, c.condition || "",
+      qtyOf(c), unitValue(c).toFixed(2).replace(".", ","), lineValue(c).toFixed(2).replace(".", ","), c.wish ? "da" : "",
+      st ? st.list.map((p) => p.source).join(" + ") : "ročno"].map(q).join(";");
+  });
+  download(`zbirka-kartic-${stamp()}.csv`, "﻿" + [head.map(q).join(";"), ...rows].join("\r\n"), "text/csv;charset=utf-8");
+}
+async function importJson(file) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.app !== "zbirka-kartic" || !Array.isArray(data.local)) throw new Error("napačna datoteka");
+    if (!confirm(`Uvozim ${data.local.length} lastnih kartic in nastavitve? Obstoječi lokalni vnosi bodo zamenjani.`)) return;
+    saveJSON(LS.local, data.local);
+    saveJSON(LS.hidden, data.hidden || []);
+    saveJSON(LS.overrides, data.overrides || {});
+    render();
+    alert("Uvoz je uspel.");
+  } catch (e) {
+    alert("Datoteke ni mogoče uvoziti: " + e.message);
+  }
 }
 
 /* ---------- tema ---------- */
@@ -382,55 +621,6 @@ function applyTheme(theme) {
 function initTheme() {
   const saved = loadJSON(LS.theme, null);
   if (saved) document.documentElement.setAttribute("data-theme", saved);
-}
-
-/* ---------- povezovanje dogodkov ---------- */
-function bind() {
-  $("#addBtn").addEventListener("click", () => openForm(null));
-  $("#cardForm").addEventListener("submit", saveCard);
-  $("#deleteBtn").addEventListener("click", deleteCard);
-  $("#fieldPhoto").addEventListener("change", (e) => handlePhoto(e.target.files[0]));
-
-  $$("[data-close]").forEach((b) => b.addEventListener("click", closeForm));
-  $$("[data-close-detail]").forEach((b) => b.addEventListener("click", closeDetail));
-  document.addEventListener("click", (e) => {
-    if (e.target.matches("[data-close-detail]")) closeDetail();
-  });
-
-  // filter tabi
-  $("#filterTabs").addEventListener("click", (e) => {
-    const btn = e.target.closest(".tab");
-    if (!btn) return;
-    $$(".tab").forEach((t) => t.classList.remove("active"));
-    btn.classList.add("active");
-    state.filter = btn.dataset.filter;
-    render();
-  });
-
-  // kategorije -> filter
-  $$(".cat-card").forEach((c) =>
-    c.addEventListener("click", () => {
-      const cat = c.dataset.cat;
-      state.filter = cat;
-      $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.filter === cat));
-      document.querySelector(".controls").scrollIntoView({ behavior: "smooth", block: "start" });
-      render();
-    })
-  );
-
-  $("#searchInput").addEventListener("input", (e) => { state.search = e.target.value; render(); });
-  $("#sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
-
-  $("#themeToggle").addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme");
-    const isLight = cur === "light";
-    // če ni nastavljeno, izhajamo iz sistemske teme (privzeto temno)
-    applyTheme(isLight ? "dark" : "light");
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeForm(); closeDetail(); closeInstallHelp(); }
-  });
 }
 
 /* ---------- dodaj na domači zaslon ---------- */
@@ -470,10 +660,7 @@ function initInstall() {
   const btn = $("#installBtn");
   if (!btn || isStandalone()) return; // že nameščeno: gumba ni
   btn.classList.remove("hidden");
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredInstall = e;
-  });
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; });
   window.addEventListener("appinstalled", () => { deferredInstall = null; btn.classList.add("hidden"); });
   btn.addEventListener("click", async () => {
     if (deferredInstall) {
@@ -485,6 +672,76 @@ function initInstall() {
     }
   });
   $$("[data-close-install]").forEach((b) => b.addEventListener("click", closeInstallHelp));
+}
+
+/* ---------- povezovanje dogodkov ---------- */
+function setFilter(f) {
+  state.filter = f;
+  state.f = { set: "", rarity: "", lang: "" };
+  $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.filter === f));
+}
+function bind() {
+  $("#addBtn").addEventListener("click", () => openForm(null));
+  $("#cardForm").addEventListener("submit", saveCard);
+  $("#deleteBtn").addEventListener("click", deleteCard);
+  $("#fieldPhoto").addEventListener("change", (e) => handlePhoto(e.target.files[0]));
+
+  $$("[data-close]").forEach((b) => b.addEventListener("click", closeForm));
+  document.addEventListener("click", (e) => {
+    if (e.target.matches("[data-close-detail]")) closeDetail();
+  });
+
+  $("#filterTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    setFilter(btn.dataset.filter);
+    render();
+  });
+  $$(".cat-card").forEach((c) =>
+    c.addEventListener("click", () => {
+      setFilter(c.dataset.cat);
+      document.querySelector(".controls").scrollIntoView({ behavior: "smooth", block: "start" });
+      render();
+    })
+  );
+
+  $("#searchInput").addEventListener("input", (e) => { state.search = e.target.value; render(); });
+  $("#sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  $("#fSet").addEventListener("change", (e) => { state.f.set = e.target.value; render(); });
+  $("#fRarity").addEventListener("change", (e) => { state.f.rarity = e.target.value; render(); });
+  $("#fLang").addEventListener("change", (e) => { state.f.lang = e.target.value; render(); });
+  $("#fReset").addEventListener("click", () => { state.f = { set: "", rarity: "", lang: "" }; render(); });
+
+  $("#themeToggle").addEventListener("click", () => {
+    applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+  });
+
+  $("#exportJson").addEventListener("click", exportJson);
+  $("#exportCsv").addEventListener("click", exportCsv);
+  $("#importBtn").addEventListener("click", () => $("#importFile").click());
+  $("#importFile").addEventListener("change", (e) => { importJson(e.target.files[0]); e.target.value = ""; });
+
+  $("#lightbox").addEventListener("click", closeLightbox);
+
+  // listanje med karticami: puščice na tipkovnici in poteg levo/desno
+  let sx = 0, sy = 0;
+  const dc = $("#detailContent");
+  dc.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  dc.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 45) stepDetail(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!$("#lightbox").classList.contains("hidden")) { closeLightbox(); return; }
+      closeForm(); closeDetail(); closeInstallHelp();
+    }
+    if (!$("#detailModal").classList.contains("hidden")) {
+      if (e.key === "ArrowRight") stepDetail(1);
+      if (e.key === "ArrowLeft") stepDetail(-1);
+    }
+  });
 }
 
 /* ---------- zagon ---------- */

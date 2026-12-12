@@ -1,308 +1,318 @@
 /*
  * ZBIRKA KARTIC  —  to datoteko ureja Claude, ko mu pošlješ sliko kartice.
- * Vsak vnos je ena kartica. Vrednosti so v EUR.
+ * Cene NISO tukaj: piše jih tools/refresh_prices.py v data/prices.js (tedensko samodejno).
  *
- * Polja:
- *   id        – enolična oznaka (poljubna, edinstvena)
- *   name      – ime kartice
- *   category  – "sport" | "pokemon" | "yugioh" | "ostalo"
- *   value     – ocenjena vrednost v EUR (število)
- *   image     – pot do slike (npr. "images/moja-kartica.jpg")
- *   year, set, condition, notes – neobvezno
- *   addedAt   – datum dodajanja (YYYY-MM-DD)
+ * Polja kartice:
+ *   id, name         – enolična oznaka in ime
+ *   category         – "sport" | "pokemon" | "yugioh" | "ostalo"
+ *   image            – pot do slike (images/cards/<id>.jpg), imageSource = od kod je prenesena
+ *   set, number      – set in številka kartice;  rarity – redkost;  lang – EN | DE | JA …
+ *   edition          – npr. "1st Edition";  year;  notes;  addedAt (YYYY-MM-DD)
+ *   qty              – število kosov (privzeto 1)
+ *   condition        – NM | LP | MP | HP | DMG (vpliva na vrednost, glej COND_FACTOR)
+ *   wish             – true = na seznamu želja (ne šteje v zbirko)
+ *   refs             – od kod osvežujemo cene: { tcgdex: [jezik, id], ygo: "ime", pc: "pot na PriceCharting",
+ *                      cardLevelInfo: true = Cardmarket/TCGplayer sta za najcenejšo izdajo in ne štejeta v povprečje }
+ *   value            – ročna ocena v EUR, če kartica nima virov cen
  */
+// Ocena vpliva stanja na ceno (viri cen veljajo za kartice v dobrem stanju, NM). Ocena, ne obračun.
+window.COND_FACTOR = { NM: 1, LP: 0.85, MP: 0.7, HP: 0.5, DMG: 0.35 };
+
 window.CARDS = [
   {
     id: "mega-clefable-ex-mep-072",
     name: "Mega-Pixi ex (Mega Clefable ex)",
     category: "pokemon",
-    // Slika je z neta (PriceCharting), ne moja fotografija.
-    image: "https://storage.googleapis.com/images.pricecharting.com/dju3f7aslznfnfmu/1600.jpg",
-    // Vrednost = povprečje virov. Dolarji preračunani po oceni 0,85 €/$ (točnega tečaja v tem okolju ni bilo mogoče dobiti).
-    prices: [
-      { source: "Cardmarket · trend", value: 0.79, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=891720" },
-      { source: "TCGplayer · market (0,53 $)", value: 0.45, url: "https://www.tcgplayer.com/product/696607" },
-      { source: "PriceCharting · negradirana (1,21 $)", value: 1.03, url: "https://www.pricecharting.com/game/pokemon-promo/mega-clefable-ex-72" }
-    ],
+    image: "images/cards/mega-clefable-ex-mep-072.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/dju3f7aslznfnfmu/1600.jpg",
+    set: "MEP Black Star Promos",
+    number: "072",
+    rarity: "Promo",
+    lang: "DE",
     year: 2026,
-    set: "MEP Black Star Promos (072)",
-    notes: "Stage 1, holo promo, nemška izdaja. Viri cen vodijo angleško/splošno promo kartico, nemška izdaja se lahko razlikuje. Cardmarket: nizka cena 0,29 €, povprečje 7 dni 0,83 €.",
+    qty: 1,
+    notes: "Stage 1, holo promo, psihična.",
+    refs: {"tcgdex": ["en", "mep-072"], "pc": "pokemon-promo/mega-clefable-ex-72"},
     addedAt: "2026-12-12"
   },
   {
     id: "salazzle-ex-por-016",
     name: "Amfira ex (Salazzle ex)",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/neq2wa4yv5rcj4c7/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 0.50, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=877428" },
-      { source: "TCGplayer · market (0,47 $)", value: 0.40, url: "https://www.tcgplayer.com/product/684376" },
-      { source: "PriceCharting · negradirana (1,18 $)", value: 1.00, url: "https://www.pricecharting.com/game/pokemon-perfect-order/salazzle-ex-16" }
-    ],
+    image: "images/cards/salazzle-ex-por-016.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/neq2wa4yv5rcj4c7/1600.jpg",
+    set: "Perfect Order",
+    number: "016/088",
+    rarity: "Double Rare",
+    lang: "DE",
     year: 2026,
-    set: "Perfect Order · POR (016/088)",
-    notes: "Double Rare, Stage 1, ogenj. Nemška izdaja. Cardmarket: nizka cena 0.02 €, povprečje 7 dni 0.51 €.",
+    qty: 1,
+    notes: "Stage 1, ogenj.",
+    refs: {"tcgdex": ["en", "me03-016"], "pc": "pokemon-perfect-order/salazzle-ex-16"},
     addedAt: "2026-12-12"
   },
   {
     id: "ninetales-ex-151-038",
     name: "Ninetales ex",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/0e96138d59695d80cc22e65b8cc649b80c27160600762cc241e94db338b51f7f/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 1.80, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=733633" },
-      { source: "TCGplayer · market (1,84 $)", value: 1.56, url: "https://www.tcgplayer.com/product/516072" },
-      { source: "PriceCharting · negradirana (2,23 $)", value: 1.90, url: "https://www.pricecharting.com/game/pokemon-scarlet-&-violet-151/ninetales-ex-38" }
-    ],
+    image: "images/cards/ninetales-ex-151-038.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/0e96138d59695d80cc22e65b8cc649b80c27160600762cc241e94db338b51f7f/1600.jpg",
+    set: "Pokémon 151",
+    number: "038/165",
+    rarity: "Double Rare",
+    lang: "EN",
     year: 2023,
-    set: "Pokémon 151 · MEW (038/165)",
-    notes: "Double Rare, Stage 1, ogenj. Angleška izdaja. Cardmarket: nizka cena 0.40 €, povprečje 7 dni 1.95 €.",
+    qty: 1,
+    notes: "Stage 1, ogenj.",
+    refs: {"tcgdex": ["en", "sv03.5-038"], "pc": "pokemon-scarlet-&-violet-151/ninetales-ex-38"},
     addedAt: "2026-12-12"
   },
   {
     id: "banette-ex-sv1v-095",
     name: "ジュペッタex (Banette ex)",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/a090e48c63086df39f380f698a42f4f7ededc2890f762bdc6f190053cbc33d47/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 1.65, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=693170" },
-      { source: "PriceCharting · negradirana (2,75 $)", value: 2.34, url: "https://www.pricecharting.com/game/pokemon-japanese-violet-ex/banette-ex-95" }
-    ],
+    image: "images/cards/banette-ex-sv1v-095.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/a090e48c63086df39f380f698a42f4f7ededc2890f762bdc6f190053cbc33d47/1600.jpg",
+    set: "Violet ex (SV1V)",
+    number: "095/078",
+    rarity: "Special Art Rare (SR)",
+    lang: "JA",
     year: 2023,
-    set: "Violet ex · SV1V (095/078)",
-    notes: "Special Art / Super Rare (SR), celotna ilustracija. Japonska izdaja. Cardmarket: nizka cena 0.99 €, povprečje 7 dni 1.94 €.",
+    qty: 1,
+    notes: "Celotna ilustracija, psihična.",
+    refs: {"tcgdex": ["ja", "SV1V-095"], "pc": "pokemon-japanese-violet-ex/banette-ex-95"},
     addedAt: "2026-12-12"
   },
   {
     id: "charizard-ex-151-006",
     name: "Charizard ex",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/7a0b1c037e88193f4b4b2fb6d4f180fdf49f301cfe5ec9f336ea11f37ddba481/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 7.96, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=733601" },
-      { source: "TCGplayer · market (8,74 $)", value: 7.43, url: "https://www.tcgplayer.com/product/502558" },
-      { source: "PriceCharting · negradirana (8,44 $)", value: 7.17, url: "https://www.pricecharting.com/game/pokemon-scarlet-&-violet-151/charizard-ex-6" }
-    ],
+    image: "images/cards/charizard-ex-151-006.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/7a0b1c037e88193f4b4b2fb6d4f180fdf49f301cfe5ec9f336ea11f37ddba481/1600.jpg",
+    set: "Pokémon 151",
+    number: "006/165",
+    rarity: "Double Rare",
+    lang: "EN",
     year: 2023,
-    set: "Pokémon 151 · MEW (006/165)",
-    notes: "Double Rare, Stage 2, ogenj. Angleška izdaja. Cardmarket: nizka cena 3.44 €, povprečje 7 dni 8.40 €.",
+    qty: 1,
+    notes: "Stage 2, ogenj.",
+    refs: {"tcgdex": ["en", "sv03.5-006"], "pc": "pokemon-scarlet-&-violet-151/charizard-ex-6"},
     addedAt: "2026-12-12"
   },
   {
     id: "mega-gardevoir-ex-m1s-042",
     name: "メガサーナイトex (Mega Gardevoir ex)",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/bxybm3gsmalfhggc/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 0.28, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=840601" },
-      { source: "PriceCharting · negradirana (1,37 $)", value: 1.16, url: "https://www.pricecharting.com/game/pokemon-japanese-mega-symphonia/mega-gardevoir-ex-42" }
-    ],
+    image: "images/cards/mega-gardevoir-ex-m1s-042.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/bxybm3gsmalfhggc/1600.jpg",
+    set: "Mega Symphonia (M1S)",
+    number: "042/063",
+    rarity: "Double Rare (RR)",
+    lang: "JA",
     year: 2026,
-    set: "Mega Symphonia · M1S (042/063)",
-    notes: "Double Rare (RR), Mega Evolution ex. Japonska izdaja. Cardmarket: nizka cena 0.02 €, povprečje 7 dni 0.32 €.",
+    qty: 1,
+    notes: "Mega Evolution ex, psihična.",
+    refs: {"tcgdex": ["ja", "M1S-042"], "pc": "pokemon-japanese-mega-symphonia/mega-gardevoir-ex-42"},
     addedAt: "2026-12-12"
   },
   {
     id: "noivern-ex-paf-069",
     name: "Noivern ex",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/13881586121c6f312a904b7fde19c550a3c87a2d744154110052479d114d289e/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 0.58, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=751607" },
-      { source: "TCGplayer · market (0,60 $)", value: 0.51, url: "https://www.tcgplayer.com/product/534431" },
-      { source: "PriceCharting · negradirana (1,41 $)", value: 1.20, url: "https://www.pricecharting.com/game/pokemon-paldean-fates/noivern-ex-69" }
-    ],
+    image: "images/cards/noivern-ex-paf-069.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/13881586121c6f312a904b7fde19c550a3c87a2d744154110052479d114d289e/1600.jpg",
+    set: "Paldean Fates",
+    number: "069/091",
+    rarity: "Double Rare",
+    lang: "EN",
     year: 2024,
-    set: "Paldean Fates · PAF (069/091)",
-    notes: "Double Rare, Stage 1, zmaj. Angleška izdaja. Cardmarket: nizka cena 0.05 €, povprečje 7 dni 0.58 €.",
+    qty: 1,
+    notes: "Stage 1, zmaj.",
+    refs: {"tcgdex": ["en", "sv04.5-069"], "pc": "pokemon-paldean-fates/noivern-ex-69"},
     addedAt: "2026-12-12"
   },
   {
     id: "wugtrio-paf-224",
     name: "Wugtrio",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/33d5a734d0801db4f60ca440b5888d37a4d28fe8f850bcccdd0bd90a082adf09/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 1.22, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=751771" },
-      { source: "TCGplayer · market (1,91 $)", value: 1.62, url: "https://www.tcgplayer.com/product/534731" },
-      { source: "PriceCharting · negradirana (2,49 $)", value: 2.12, url: "https://www.pricecharting.com/game/pokemon-paldean-fates/wugtrio-224" }
-    ],
+    image: "images/cards/wugtrio-paf-224.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/33d5a734d0801db4f60ca440b5888d37a4d28fe8f850bcccdd0bd90a082adf09/1600.jpg",
+    set: "Paldean Fates",
+    number: "224/091",
+    rarity: "Illustration Rare",
+    lang: "EN",
     year: 2024,
-    set: "Paldean Fates · PAF (224/091)",
-    notes: "Illustration Rare, Stage 1, voda. Angleška izdaja. Cardmarket: nizka cena 0.20 €, povprečje 7 dni 1.12 €.",
+    qty: 1,
+    notes: "Stage 1, voda.",
+    refs: {"tcgdex": ["en", "sv04.5-224"], "pc": "pokemon-paldean-fates/wugtrio-224"},
     addedAt: "2026-12-12"
   },
   {
     id: "punk-helmet-pfl-121",
     name: "Punk-Helm (Punk Helmet)",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/hnpetnwygpcrxsi2/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 0.68, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=857696" },
-      { source: "TCGplayer · market (0,72 $)", value: 0.61, url: "https://www.tcgplayer.com/product/662218" },
-      { source: "PriceCharting · negradirana (1,07 $)", value: 0.91, url: "https://www.pricecharting.com/game/pokemon-phantasmal-flames/punk-helmet-121" }
-    ],
+    image: "images/cards/punk-helmet-pfl-121.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/hnpetnwygpcrxsi2/1600.jpg",
+    set: "Phantasmal Flames",
+    number: "121/094",
+    rarity: "Ultra Rare",
+    lang: "DE",
     year: 2025,
-    set: "Phantasmal Flames · PFL (121/094)",
-    notes: "Ultra Rare, Pokémon Tool (trener), celotna ilustracija. Nemška izdaja. Cardmarket: nizka cena 0.10 €, povprečje 7 dni 0.69 €.",
+    qty: 1,
+    notes: "Pokémon Tool (trener), celotna ilustracija.",
+    refs: {"tcgdex": ["en", "me02-121"], "pc": "pokemon-phantasmal-flames/punk-helmet-121"},
     addedAt: "2026-12-12"
   },
   {
     id: "air-balloon-meg-166",
     name: "Luftballon (Air Balloon)",
     category: "pokemon",
-    image: "https://storage.googleapis.com/images.pricecharting.com/6htmczdsykjaj66g/1600.jpg",
-    prices: [
-      { source: "Cardmarket · trend", value: 2.16, url: "https://www.cardmarket.com/en/Pokemon/Products?idProduct=851237" },
-      { source: "TCGplayer · market (2,44 $)", value: 2.07, url: "https://www.tcgplayer.com/product/654505" },
-      { source: "PriceCharting · negradirana (3,29 $)", value: 2.80, url: "https://www.pricecharting.com/game/pokemon-mega-evolution/air-balloon-166" }
-    ],
+    image: "images/cards/air-balloon-meg-166.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/6htmczdsykjaj66g/1600.jpg",
+    set: "Mega Evolution",
+    number: "166/132",
+    rarity: "Ultra Rare",
+    lang: "DE",
     year: 2025,
-    set: "Mega Evolution · MEG (166/132)",
-    notes: "Ultra Rare, Pokémon Tool (trener), celotna ilustracija. Nemška izdaja. Cardmarket: nizka cena 0.70 €, povprečje 7 dni 2.22 €.",
+    qty: 1,
+    notes: "Pokémon Tool (trener), celotna ilustracija.",
+    refs: {"tcgdex": ["en", "me01-166"], "pc": "pokemon-mega-evolution/air-balloon-166"},
     addedAt: "2026-12-12"
   },
   {
     id: "world-legacy-world-crown-blmm-082",
     name: "World Legacy - \"World Crown\"",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/tec5mrdvlxacsjoo/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,17 €)", value: 0.17, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=World%20Legacy%20-%20%22World%20Crown%22" },
-      { source: "TCGplayer · najcenejša izdaja karte (0,15 $)", value: 0.13, url: "https://www.tcgplayer.com/search/yugioh/product?q=World%20Legacy%20-%20%22World%20Crown%22" },
-      { source: "PriceCharting · ta izdaja BLMM-EN082 (0,24 $)", value: 0.20, url: "https://www.pricecharting.com/game/yugioh-battles-of-legend-monster-mayhem/world-legacy-world-crown-blmm-en082" },
-      { source: "eBay · ponudbe, karta (1,25 $)", value: 1.06, info: true },
-      { source: "Amazon · ponudbe, karta (0,98 $)", value: 0.83, info: true },
-      { source: "CoolStuffInc · ponudbe, karta (0,39 $)", value: 0.33, info: true }
-    ],
+    image: "images/cards/world-legacy-world-crown-blmm-082.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/tec5mrdvlxacsjoo/1600.jpg",
+    set: "Battles of Legend: Monster Mayhem",
+    number: "BLMM-EN082",
+    rarity: "Ultra Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2023,
-    set: "Battles of Legend: Monster Mayhem · BLMM-EN082",
-    condition: "1st Edition",
-    notes: "Ultra Rare, 1st Edition (redkost po sliki). Machine/Effect, DARK, stopnja 6. Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna.",
+    qty: 1,
+    notes: "Machine/Effect, DARK, stopnja 6.",
+    refs: {"ygo": "World Legacy - \"World Crown\"", "pc": "yugioh-battles-of-legend-monster-mayhem/world-legacy-world-crown-blmm-en082"},
     addedAt: "2026-12-12"
   },
   {
     id: "levirtue-dragon-rota-042",
     name: "LeVirtue Dragon",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/qkgfoy2ytkc33ivt/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,27 €)", value: 0.27, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=LeVirtue%20Dragon" },
-      { source: "TCGplayer · najcenejša izdaja karte (0,21 $)", value: 0.18, url: "https://www.tcgplayer.com/search/yugioh/product?q=LeVirtue%20Dragon" },
-      { source: "PriceCharting · ta izdaja ROTA-EN042 (0,24 $)", value: 0.20, url: "https://www.pricecharting.com/game/yugioh-rage-of-the-abyss/levirtue-dragon-rota-en042" }
-    ],
+    image: "images/cards/levirtue-dragon-rota-042.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/qkgfoy2ytkc33ivt/1600.jpg",
+    set: "Rage of the Abyss",
+    number: "ROTA-EN042",
+    rarity: "Super Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2020,
-    set: "Rage of the Abyss · ROTA-EN042",
-    condition: "1st Edition",
-    notes: "Super Rare, 1st Edition (redkost po sliki). Xyz, Sea Serpent, WATER, rang 3. Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna.",
+    qty: 1,
+    notes: "Xyz, Sea Serpent, WATER, rang 3.",
+    refs: {"ygo": "LeVirtue Dragon", "pc": "yugioh-rage-of-the-abyss/levirtue-dragon-rota-en042"},
     addedAt: "2026-12-12"
   },
   {
     id: "gem-turtle-blmm-111",
     name: "Gem-Turtle",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/2pdqxnidqmm4cus4/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,03 €)", value: 0.03, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=Gem-Turtle" },
-      { source: "TCGplayer · najcenejša izdaja karte (0,18 $)", value: 0.15, url: "https://www.tcgplayer.com/search/yugioh/product?q=Gem-Turtle" },
-      { source: "PriceCharting · ta izdaja BLMM-EN111 (0,10 $)", value: 0.09, url: "https://www.pricecharting.com/game/yugioh-battles-of-legend-monster-mayhem/gem-turtle-blmm-en111" },
-      { source: "eBay · ponudbe, karta (2,70 $)", value: 2.29, info: true },
-      { source: "Amazon · ponudbe, karta (1,73 $)", value: 1.47, info: true },
-      { source: "CoolStuffInc · ponudbe, karta (0,49 $)", value: 0.42, info: true }
-    ],
+    image: "images/cards/gem-turtle-blmm-111.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/2pdqxnidqmm4cus4/1600.jpg",
+    set: "Battles of Legend: Monster Mayhem",
+    number: "BLMM-EN111",
+    rarity: "Ultra Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2023,
-    set: "Battles of Legend: Monster Mayhem · BLMM-EN111",
-    condition: "1st Edition",
-    notes: "Ultra Rare, 1st Edition (redkost po sliki). Flip Effect, Rock, EARTH. Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna.",
+    qty: 1,
+    notes: "Flip Effect, Rock, EARTH.",
+    refs: {"ygo": "Gem-Turtle", "pc": "yugioh-battles-of-legend-monster-mayhem/gem-turtle-blmm-en111"},
     addedAt: "2026-12-12"
   },
   {
     id: "number-69-heraldry-crest-blmm-153",
     name: "Number 69: Heraldry Crest",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/ofv3q45pfkswlifz/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,15 €)", value: 0.15, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=Number%2069%3A%20Heraldry%20Crest" },
-      { source: "TCGplayer · najcenejša izdaja karte (0,26 $)", value: 0.22, url: "https://www.tcgplayer.com/search/yugioh/product?q=Number%2069%3A%20Heraldry%20Crest" },
-      { source: "PriceCharting · ta izdaja BLMM-EN153 (0,29 $)", value: 0.25, url: "https://www.pricecharting.com/game/yugioh-battles-of-legend-monster-mayhem/number-69-heraldry-crest-blmm-en153" },
-      { source: "eBay · ponudbe, karta (3,99 $)", value: 3.39, info: true },
-      { source: "Amazon · ponudbe, karta (1,76 $)", value: 1.50, info: true },
-      { source: "CoolStuffInc · ponudbe, karta (0,99 $)", value: 0.84, info: true }
-    ],
+    image: "images/cards/number-69-heraldry-crest-blmm-153.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/ofv3q45pfkswlifz/1600.jpg",
+    set: "Battles of Legend: Monster Mayhem",
+    number: "BLMM-EN153",
+    rarity: "Ultra Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2023,
-    set: "Battles of Legend: Monster Mayhem · BLMM-EN153",
-    condition: "1st Edition",
-    notes: "Ultra Rare, 1st Edition (redkost po sliki). Xyz, Psychic, LIGHT, rang 4. Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna.",
+    qty: 1,
+    notes: "Xyz, Psychic, LIGHT, rang 4.",
+    refs: {"ygo": "Number 69: Heraldry Crest", "pc": "yugioh-battles-of-legend-monster-mayhem/number-69-heraldry-crest-blmm-en153"},
     addedAt: "2026-12-12"
   },
   {
     id: "number-67-pair-a-dice-smasher-jush-058",
     name: "Number 67: Pair-a-Dice Smasher",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/nbfe24g6eiw3bpub/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,06 €)", value: 0.06, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=Number%2067%3A%20Pair-a-Dice%20Smasher" },
-      { source: "TCGplayer · najcenejša izdaja karte (0,12 $)", value: 0.10, url: "https://www.tcgplayer.com/search/yugioh/product?q=Number%2067%3A%20Pair-a-Dice%20Smasher" },
-      { source: "PriceCharting · ta izdaja JUSH-EN058 (0,13 $)", value: 0.11, url: "https://www.pricecharting.com/game/yugioh-justice-hunters/number-67-pair-a-dice-smasher-jush-en058" },
-      { source: "eBay · ponudbe, karta (2,89 $)", value: 2.46, info: true },
-      { source: "Amazon · ponudbe, karta (1,68 $)", value: 1.43, info: true },
-      { source: "CoolStuffInc · ponudbe, karta (0,49 $)", value: 0.42, info: true }
-    ],
+    image: "images/cards/number-67-pair-a-dice-smasher-jush-058.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/nbfe24g6eiw3bpub/1600.jpg",
+    set: "Justice Hunters",
+    number: "JUSH-EN058",
+    rarity: "Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2023,
-    set: "Justice Hunters · JUSH-EN058",
-    condition: "1st Edition",
-    notes: "Rare, 1st Edition (redkost po sliki). Xyz, Fairy, LIGHT, rang 5. Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna.",
+    qty: 1,
+    notes: "Xyz, Fairy, LIGHT, rang 5.",
+    refs: {"ygo": "Number 67: Pair-a-Dice Smasher", "pc": "yugioh-justice-hunters/number-67-pair-a-dice-smasher-jush-en058"},
     addedAt: "2026-12-12"
   },
   {
     id: "evil-hero-dead-end-prison-suda-002",
     name: "Evil HERO Dead-End Prison",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/bzt5quit5ftqpxrx/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,17 €)", value: 0.17, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=Evil%20HERO%20Dead-End%20Prison", info: true },
-      { source: "TCGplayer · najcenejša izdaja karte (0,21 $)", value: 0.18, url: "https://www.tcgplayer.com/search/yugioh/product?q=Evil%20HERO%20Dead-End%20Prison", info: true },
-      { source: "PriceCharting · ta izdaja SUDA-EN002 (8,71 $)", value: 7.40, url: "https://www.pricecharting.com/game/yugioh-supreme-darkness/evil-hero-dead-end-prison-suda-en002" }
-    ],
+    image: "images/cards/evil-hero-dead-end-prison-suda-002.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/bzt5quit5ftqpxrx/1600.jpg",
+    set: "Supreme Darkness",
+    number: "SUDA-EN002",
+    rarity: "Secret Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2024,
-    set: "Supreme Darkness · SUDA-EN002",
-    condition: "1st Edition",
-    notes: "Secret Rare, 1st Edition (redkost po sliki). Rock/Effect, LIGHT, stopnja 4. Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna. Cardmarket/TCGplayer veljata za najcenejšo izdajo te karte (ne za to redkejšo), zato ne štejeta v povprečje.",
+    qty: 1,
+    notes: "Rock/Effect, LIGHT, stopnja 4. Cardmarket/TCGplayer veljata za najcenejšo izdajo karte, zato ne štejeta v povprečje.",
+    refs: {"ygo": "Evil HERO Dead-End Prison", "pc": "yugioh-supreme-darkness/evil-hero-dead-end-prison-suda-en002", "cardLevelInfo": true},
     addedAt: "2026-12-12"
   },
   {
     id: "number-61-volcasaurus-jush-043",
     name: "Number 61: Volcasaurus",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/dej7p6z6dxlmxrkj/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,02 €)", value: 0.02, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=Number%2061%3A%20Volcasaurus" },
-      { source: "TCGplayer · najcenejša izdaja karte (0,09 $)", value: 0.08, url: "https://www.tcgplayer.com/search/yugioh/product?q=Number%2061%3A%20Volcasaurus" },
-      { source: "PriceCharting · ta izdaja JUSH-EN043 (0,18 $)", value: 0.15, url: "https://www.pricecharting.com/game/yugioh-justice-hunters/number-61-volcasaurus-jush-en043" },
-      { source: "eBay · ponudbe, karta (3,80 $)", value: 3.23, info: true },
-      { source: "Amazon · ponudbe, karta (5,89 $)", value: 5.01, info: true },
-      { source: "CoolStuffInc · ponudbe, karta (1,99 $)", value: 1.69, info: true }
-    ],
+    image: "images/cards/number-61-volcasaurus-jush-043.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/dej7p6z6dxlmxrkj/1600.jpg",
+    set: "Justice Hunters",
+    number: "JUSH-EN043",
+    rarity: "Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2023,
-    set: "Justice Hunters · JUSH-EN043",
-    condition: "1st Edition",
-    notes: "Rare, 1st Edition (redkost po sliki). Xyz, Dinosaur, FIRE, rang 5. Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna.",
+    qty: 1,
+    notes: "Xyz, Dinosaur, FIRE, rang 5.",
+    refs: {"ygo": "Number 61: Volcasaurus", "pc": "yugioh-justice-hunters/number-61-volcasaurus-jush-en043"},
     addedAt: "2026-12-12"
   },
   {
     id: "gem-knight-dispersion-blmm-023",
     name: "Gem-Knight Dispersion",
     category: "yugioh",
-    image: "https://storage.googleapis.com/images.pricecharting.com/ctjgjaevt4dc372h/1600.jpg",
-    prices: [
-      { source: "Cardmarket · najcenejša izdaja karte (0,48 €)", value: 0.48, url: "https://www.cardmarket.com/en/YuGiOh/Products/Search?searchString=Gem-Knight%20Dispersion" },
-      { source: "TCGplayer · najcenejša izdaja karte (0,30 $)", value: 0.26, url: "https://www.tcgplayer.com/search/yugioh/product?q=Gem-Knight%20Dispersion" },
-      { source: "PriceCharting · ta izdaja BLMM-EN023 (0,44 $)", value: 0.37, url: "https://www.pricecharting.com/game/yugioh-battles-of-legend-monster-mayhem/gem-knight-dispersion-blmm-en023" }
-    ],
+    image: "images/cards/gem-knight-dispersion-blmm-023.jpg",
+    imageSource: "https://storage.googleapis.com/images.pricecharting.com/ctjgjaevt4dc372h/1600.jpg",
+    set: "Battles of Legend: Monster Mayhem",
+    number: "BLMM-EN023",
+    rarity: "Secret Rare",
+    lang: "EN",
+    edition: "1st Edition",
     year: 2023,
-    set: "Battles of Legend: Monster Mayhem · BLMM-EN023",
-    condition: "1st Edition",
-    notes: "Secret Rare, 1st Edition (redkost po sliki). Spell (Normal). Angleška izdaja. eBay, Amazon in CoolStuffInc sta ponudbeni ceni in sta samo informativna.",
+    qty: 1,
+    notes: "Spell (Normal).",
+    refs: {"ygo": "Gem-Knight Dispersion", "pc": "yugioh-battles-of-legend-monster-mayhem/gem-knight-dispersion-blmm-en023"},
     addedAt: "2026-12-12"
   }
 ];

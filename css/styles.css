@@ -605,3 +605,100 @@ body {
 .brand-logo { width: 42px; height: 42px; border-radius: 12px; border: var(--bw) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-6deg); display: block; }
 .brand h1 { white-space: nowrap; }
 @media (max-width: 420px) { .brand h1 { font-size: 17px; } .install-btn { padding: 0 9px; font-size: 13px; } .topbar-actions { gap: 8px; } .brand { gap: 8px; } }
+
+/* ---------- gor/dol (zeleno/rdeče) ---------- */
+.up { color: #0a8f4a; }
+.down { color: #d3203a; }
+.hero-stat .up { color: #0a7a3e; }
+.hero-stat .down { color: #c0152f; }
+.hero-date { margin: 14px 0 0; font-size: 11px; font-weight: 800; opacity: 0.8; }
+.hero-date:empty { display: none; }
+
+/* ---------- plošče (graf, top 5, orodja) ---------- */
+.panel, .tools {
+  background: var(--surface);
+  border: var(--bw) solid var(--ink);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 16px 16px 14px;
+  margin-bottom: 22px;
+}
+.panel.hidden { display: none; }
+.panel-title { margin: 0 0 12px; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; color: var(--yellow); }
+:root[data-theme="light"] .panel-title { color: var(--primary); }
+.panel-note { margin: 10px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); }
+
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.ch-area { fill: color-mix(in srgb, var(--cyan) 35%, transparent); }
+.ch-line { fill: none; stroke: var(--cyan); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+:root[data-theme="light"] .ch-line { stroke: var(--primary); }
+:root[data-theme="light"] .ch-area { fill: color-mix(in srgb, var(--primary) 22%, transparent); }
+.ch-dot { fill: var(--yellow); stroke: var(--ink); stroke-width: 3; }
+.ch-dot.last { fill: var(--pink); }
+.ch-lbl { fill: var(--muted); font-size: 14px; font-weight: 900; }
+.ch-val { fill: var(--text); font-size: 18px; font-weight: 900; }
+
+.movers { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.movers:empty { display: none; }
+.movers li { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 13px; font-weight: 900; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; }
+.movers li.movers-h { background: transparent; border: 0; padding: 0 2px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; font-size: 11px; }
+.movers li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.top-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.top-list li { display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; padding: 6px 10px 6px 6px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.top-list li:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.top-rank { width: 28px; height: 28px; flex: 0 0 28px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); font-size: 14px; font-weight: 900; }
+.top-list li:nth-child(1) .top-rank { background: var(--pink); color: #fff; }
+.top-list li:nth-child(2) .top-rank { background: var(--cyan); }
+.top-list li:nth-child(3) .top-rank { background: var(--green); }
+.top-list img { width: 36px; height: 50px; object-fit: contain; border: 2px solid var(--ink); border-radius: 6px; background: #fff; flex: 0 0 36px; }
+.top-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 900; text-transform: uppercase; line-height: 1.15; }
+.top-name small { display: block; font-size: 10px; font-weight: 800; color: #5a3fc0; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-val { font-size: 15px; font-weight: 900; background: var(--ink); color: #fff; padding: 3px 9px; border-radius: 9px; white-space: nowrap; }
+
+/* ---------- filtri ---------- */
+.filters { margin-top: 10px; }
+.filters > summary { list-style: none; cursor: pointer; display: inline-block; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; padding: 7px 14px; background: var(--surface); color: var(--text); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); }
+.filters > summary::-webkit-details-marker { display: none; }
+.filters > summary::before { content: "⚙ "; }
+.filters.has-active > summary { background: var(--pink); color: #fff; }
+.filters-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.filters-row select { flex: 1 1 120px; min-width: 0; padding: 10px 12px; font: inherit; font-size: 13px; font-weight: 900; color: var(--ink); background: #fff; border: var(--bw) solid var(--ink); border-radius: 12px; }
+.btn-small { padding: 9px 14px; font-size: 12px; }
+
+/* ---------- kartica: količina, stanje, sprememba ---------- */
+.card-qty, .card-cond { position: absolute; top: 6px; font-size: 12px; font-weight: 900; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; box-shadow: 2px 2px 0 var(--ink); }
+.card-qty { left: 6px; background: var(--pink); color: #fff; }
+.card-cond { right: 6px; background: var(--yellow); color: var(--ink); }
+.card-delta { font-size: 12px; font-weight: 900; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 1px 5px; }
+
+/* ---------- podrobnosti: listanje, povečava ---------- */
+.detail-topbar { justify-content: space-between; padding: 0 10px; pointer-events: none; }
+.detail-topbar > * { pointer-events: auto; }
+.detail-close { transform: translate(0, 10px); margin-left: auto; }
+.detail-nav {
+  transform: translateY(10px); width: 42px; height: 42px; margin-right: 8px;
+  border-radius: 12px; border: var(--bw) solid var(--ink); background: var(--cyan); color: var(--ink);
+  font-size: 26px; font-weight: 900; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.detail-nav:active { transform: translate(3px, 13px); box-shadow: 0 0 0 var(--ink); }
+.detail-nav.hidden { display: none; }
+.detail-img { cursor: zoom-in; }
+.zoom-hint { margin: 12px 0 0; text-align: center; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; color: var(--ink); opacity: .7; }
+.detail-total { display: inline-block; margin-left: 8px; font-size: 15px; font-weight: 800; }
+.detail-delta { margin: 6px 0 0; font-size: 14px; font-weight: 900; }
+.tag-local.wish { background: var(--pink); color: #fff; }
+
+.lightbox { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: rgba(10, 4, 32, 0.92); padding: 16px; cursor: zoom-out; }
+.lightbox.hidden { display: none; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border: var(--bw) solid var(--ink); border-radius: 14px; background: #fff; }
+
+/* ---------- obrazec ---------- */
+.check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 900; cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: var(--pink); flex: 0 0 22px; }
+
+/* ---------- orodja ---------- */
+.tools { margin-top: 26px; margin-bottom: 90px; }
+.tools-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tools-note { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
