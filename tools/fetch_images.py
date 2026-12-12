@@ -37,12 +37,17 @@ def main():
             im = im.resize((MAX_W, round(im.height * MAX_W / im.width)), Image.LANCZOS)
         path = OUT / f"{c['id']}.jpg"
         im.save(path, "JPEG", quality=82, optimize=True, progressive=True)
-        old = f'    image: {json.dumps(url)}'
-        new = f'    image: "images/cards/{c["id"]}.jpg",\n    imageSource: {json.dumps(url)}'
-        if old not in text:
+        # zapis je lahko `image: "…"` (ročno) ali `"image": "…"` (JSON)
+        for key, ind in (("image", "    "), ('"image"', "    "), ('"image"', "      ")):
+            old = f'{ind}{key}: {json.dumps(url)}'
+            if old in text:
+                k2 = "imageSource" if key == "image" else '"imageSource"'
+                new = f'{ind}{key}: "images/cards/{c["id"]}.jpg",\n{ind}{k2}: {json.dumps(url)}'
+                text = text.replace(old, new)
+                break
+        else:
             print("!! ne najdem vrstice slike za", c["id"], file=sys.stderr)
             continue
-        text = text.replace(old, new)
         print(f"{c['id']}: {path.stat().st_size // 1024} KB")
         done += 1
     CARDS_JS.write_text(text, encoding="utf-8")

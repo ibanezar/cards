@@ -11,7 +11,7 @@ Tečaj dolar–evro: ECB (www.ecb.europa.eu). Brez tečaja ostane prejšnji.
 Uporaba:  python3 tools/refresh_prices.py [--dry]
 Potrebuje node (za branje cards.js); drugih paketov ne.
 """
-import json, re, subprocess, sys, time, urllib.parse, urllib.request
+import json, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,12 +22,28 @@ DRY = "--dry" in sys.argv
 FALLBACK_FX = 0.85
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def get(url, tries=3):
+    """Prebere stran. PriceCharting za športne kartice vrne CELO stran skupaj s preusmeritvijo (301) na
+    SportsCardsPro (ta zahteva preverjanje brskalnika), zato preusmeritve NE sledimo in vzamemo telo odgovora."""
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
-            return urllib.request.urlopen(req, timeout=45).read().decode("utf-8", "ignore")
+            try:
+                return _OPENER.open(req, timeout=45).read().decode("utf-8", "ignore")
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", "ignore")
+                if 300 <= e.code < 400 and len(body) > 5000:
+                    return body
+                raise
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2 + 3 * i)
@@ -138,6 +154,9 @@ def refresh_card(c, prev_list):
         except Exception as e:  # noqa: BLE001
             errors.append(f"{name}: {e}")
         time.sleep(0.4)
+    # ročno vpisani viri (npr. iz iskanja po netu), ki jih skripta ne more osvežiti: refs.static
+    for p in refs.get("static") or []:
+        fresh.append(dict(p))
     got = {p["key"] for p in fresh}
     # vir, ki tokrat ni odgovoril, obdrži prejšnjo ceno
     for p in prev_list or []:

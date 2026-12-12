@@ -38,17 +38,21 @@ def main(dates):
     est = {d: {} for d in dates}
     for c in cards:
         pc = (c.get("refs") or {}).get("pc")
-        if c.get("wish") or not pc or c["id"] not in today["c"]:
+        if c.get("wish") or c["id"] not in today["c"]:
+            continue
+        if not pc:  # kartica brez zgodovine cen: privzamemo, da je cena stalna (ocena)
+            for d in dates:
+                est[d][c["id"]] = today["c"][c["id"]]
             continue
         series = pc_series(pc)
         now = series[max(series)]  # zadnja točka = cena danes (1. v tekočem mesecu)
         for d in dates:
             then = series.get(d)
-            if then is None or not now:
+            if then is None or not then or not now:
                 continue
             est[d][c["id"]] = round(today["c"][c["id"]] * then / now, 2)
         time.sleep(1)
-    new = {h["d"]: h for h in hist}
+    new = {h["d"]: h for h in hist if not h.get("est")}  # stare ocene zamenjamo z novimi (zbirka se je spremenila)
     for d in dates:
         per = est[d]
         if len(per) < len(today["c"]):

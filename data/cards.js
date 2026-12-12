@@ -314,5 +314,321 @@ window.CARDS = [
     notes: "Spell (Normal).",
     refs: {"ygo": "Gem-Knight Dispersion", "pc": "yugioh-battles-of-legend-monster-mayhem/gem-knight-dispersion-blmm-en023"},
     addedAt: "2026-12-12"
+  },
+  {
+    "id": "jude-bellingham-extra-bronze-wc26",
+    "name": "Jude Bellingham (Extra Sticker, Bronze)",
+    "category": "sport",
+    "image": "images/cards/jude-bellingham-extra-bronze-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrdeopwgphz75poc4j/1600.jpg",
+    "set": "Panini FIFA World Cup 2026 Sticker Collection Extra",
+    "rarity": "Extra Sticker Bronze",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Nalepka Extra Sticker, bronasta različica, Anglija.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-fifa-world-cup-sticker-collection-extra/jude-bellingham-bronze",
+      "static": [
+        {
+          "key": "ebay-fr-ask",
+          "source": "eBay FR · ponudbena cena",
+          "value": 15.96,
+          "cur": "EUR",
+          "url": "https://www.ebay.fr/itm/318718526436",
+          "info": true
+        },
+        {
+          "key": "todocoleccion-ask",
+          "source": "todocoleccion · izklicna cena",
+          "value": 19.99,
+          "cur": "EUR",
+          "url": "https://www.todocoleccion.net/cromos-futbol/jude-bellingham-extra-sticker-bronce-bronze-mundial-2026-panini-fifa-world-cup-usa-mexico-canada~x690826450",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "lionel-messi-sticker-arg17-wc26",
+    "name": "Lionel Messi (nalepka ARG17)",
+    "category": "sport",
+    "image": "images/cards/lionel-messi-sticker-arg17-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corru27wjv2b5xzi7gwt/1600.jpg",
+    "set": "Panini FIFA World Cup 2026 Stickers",
+    "number": "ARG17",
+    "rarity": "Osnovna nalepka",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Argentina, Inter Miami CF. Cena velja za osnovno različico (International je $10,50, United Edition okoli $20).",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-fifa-world-cup-stickers/lionel-messi-arg17"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "lionel-messi-supreme-hero-topps-ucl-2526-30",
+    "name": "Lionel Messi (Supreme Hero)",
+    "category": "sport",
+    "image": "images/cards/lionel-messi-supreme-hero-topps-ucl-2526-30.jpg",
+    "set": "Topps UEFA Champions League Sticker Collection 2025/26",
+    "number": "30",
+    "rarity": "Supreme Hero (Hat-Trick Hero, folija)",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "FC Barcelona, holo nalepka. Cena je OCENA: prodanih prodaj ni našla, to je najnižja ponudbena cena (eBay FR 4,63 €; todocoleccion 9,95 €). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 4.63,
+    "refs": {
+      "static": [
+        {
+          "key": "ebay-fr-ask",
+          "source": "eBay FR · ponudbena cena",
+          "value": 4.63,
+          "cur": "EUR",
+          "url": "https://www.ebay.fr/itm/287710685738",
+          "info": true
+        },
+        {
+          "key": "todocoleccion-ask",
+          "source": "todocoleccion · ponudbena cena",
+          "value": 9.95,
+          "cur": "EUR",
+          "url": "https://fr.todocoleccion.net/cartes-a-collectionner-football/30-lionel-messi-supreme-hero-legend-barcelona-barca-sticker-champions-league-2025-2026-25-26-topps~x691528965",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "phil-foden-premium-adrenalyn-wc26",
+    "name": "Phil Foden (Premium Limited Edition)",
+    "category": "sport",
+    "image": "images/cards/phil-foden-premium-adrenalyn-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corr6elojavsab7tiuq6/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026",
+    "number": "LE",
+    "rarity": "Limited Edition Premium (srebrna)",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Anglija, skupna moč 277.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup-limited-edition/phil-foden-premium"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "memphis-depay-premium-gold-adrenalyn-wc26",
+    "name": "Memphis Depay (Premium Gold)",
+    "category": "sport",
+    "image": "images/cards/memphis-depay-premium-gold-adrenalyn-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrzhzpmqz2a2fl7ffd/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026",
+    "number": "LE",
+    "rarity": "Limited Edition Premium Gold",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Nizozemska, skupna moč 273.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup-limited-edition/memphis-depay-premium-gold",
+      "static": [
+        {
+          "key": "ebay-de-ask",
+          "source": "eBay DE · ponudbena cena",
+          "value": 2.49,
+          "cur": "EUR",
+          "url": "https://www.ebay.de/itm/236670133009",
+          "info": true
+        },
+        {
+          "key": "fanshop-sk-ask",
+          "source": "Fanshop SK · ponudbena cena",
+          "value": 1.29,
+          "cur": "EUR",
+          "url": "https://www.fanshop.sk/produkty/futbal---karty-solo-a-sady-kariet/world-cup-2026-solo-cards-panini?order=1",
+          "info": true
+        },
+        {
+          "key": "ebay-nl-ask",
+          "source": "eBay NL · ponudbena cena",
+          "value": 4.0,
+          "cur": "EUR",
+          "url": "https://www.ebay.nl/itm/900112743968",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "mike-maignan-premium-gold-adrenalyn-wc26",
+    "name": "Mike Maignan (Premium Gold)",
+    "category": "sport",
+    "image": "images/cards/mike-maignan-premium-gold-adrenalyn-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrdktr7vfxrcvml6nn/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026",
+    "number": "PGLE4",
+    "rarity": "Limited Edition Premium Gold",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Francija, vratar, skupna moč 270.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup-limited-edition/mike-maignan-premium-gold",
+      "static": [
+        {
+          "key": "ebay-de-ask",
+          "source": "eBay DE · ponudbena cena",
+          "value": 1.79,
+          "cur": "EUR",
+          "url": "https://www.ebay.de/itm/398172236720",
+          "info": true
+        },
+        {
+          "key": "ebay-com-ask",
+          "source": "eBay · ponudbena cena",
+          "value": 2.49,
+          "cur": "EUR",
+          "url": "https://www.ebay.com/itm/236670133182",
+          "info": true
+        },
+        {
+          "key": "worldtradingcards-ask",
+          "source": "World Trading Cards · ponudbena cena",
+          "value": 9.99,
+          "cur": "EUR",
+          "url": "https://www.worldtradingcards.com/en-nl/products/mike-maignan-pgle4-francia-panini-adrenalyn-xl-fifa-world-cup-premium-gold-limited-edition",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "lionel-messi-icon-adrenalyn-wc26-24",
+    "name": "Lionel Messi (Icon)",
+    "category": "sport",
+    "image": "images/cards/lionel-messi-icon-adrenalyn-wc26-24.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrlqmfjlpjtavpd7r3/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026",
+    "number": "24",
+    "rarity": "Icon",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Argentina, skupna moč 242, holo.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup/lionel-messi-24",
+      "static": [
+        {
+          "key": "hobbyscan",
+          "source": "HobbyScan · eBay prodaje (ročno)",
+          "value": 14.43,
+          "cur": "USD",
+          "url": "https://www.hobbyscan.com/card/937059"
+        },
+        {
+          "key": "mikander-ask",
+          "source": "Mikander · ponudbena cena",
+          "value": 15.0,
+          "cur": "EUR",
+          "url": "https://mikandersportscards.com/en/products/2026-panini-adrenalyn-xl-fifa-world-cup-icon-lionel-messi",
+          "info": true
+        },
+        {
+          "key": "todocoleccion-ask",
+          "source": "todocoleccion · ponudbena cena",
+          "value": 12.99,
+          "cur": "EUR",
+          "url": "https://www.todocoleccion.net/cromos-futbol/24-lionel-messi-icon-argentina-adrenalyn-xl-fifa-world-cup-2026-mundial-26~x692286750",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "lamine-yamal-premium-gold-adrenalyn-wc26",
+    "name": "Lamine Yamal (Premium Gold)",
+    "category": "sport",
+    "image": "images/cards/lamine-yamal-premium-gold-adrenalyn-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrzvuv52nzjwcmbufm/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026",
+    "number": "LE",
+    "rarity": "Limited Edition Premium Gold",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Španija, skupna moč 274. Ponudbene cene na eBayu so 6–10 €, zato je cena PriceCharting verjetno nekoliko previsoka.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup-limited-edition/lamine-yamal-premium-gold",
+      "static": [
+        {
+          "key": "ebay-fr-ask",
+          "source": "eBay FR · ponudbena cena",
+          "value": 6.43,
+          "cur": "EUR",
+          "url": "https://www.ebay.fr/itm/860128380379",
+          "info": true
+        },
+        {
+          "key": "ebay-ca-ask",
+          "source": "eBay · ponudbena cena",
+          "value": 7.69,
+          "cur": "EUR",
+          "url": "https://www.ebay.ca/itm/298542820687",
+          "info": true
+        },
+        {
+          "key": "ebay-de-ask",
+          "source": "eBay DE · ponudbena cena",
+          "value": 9.6,
+          "cur": "EUR",
+          "url": "https://www.ebay.de/itm/267593270653",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "fifa-world-cup-2026-350-coins-le350",
+    "name": "FIFA World Cup 2026 – 350 Coins",
+    "category": "sport",
+    "image": "images/cards/fifa-world-cup-2026-350-coins-le350.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrutolfd246i4u52oi/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 Limited Edition",
+    "number": "LE350",
+    "rarity": "Limited Edition",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Kartica »350 Coins« iz Adrenalyn XL, srebrna folija.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup-limited-edition/350-coins",
+      "static": [
+        {
+          "key": "tcdb",
+          "source": "Trading Card Database · mediana (ročno)",
+          "value": 2.0,
+          "cur": "USD",
+          "url": "https://www.tcdb.com/Prices.cfm/sid/603425/2026-Panini-Adrenalyn-XL-FIFA-World-Cup-Limited-Edition"
+        },
+        {
+          "key": "worldtradingcards-ask",
+          "source": "World Trading Cards · ponudbena cena",
+          "value": 9.99,
+          "cur": "EUR",
+          "url": "https://www.worldtradingcards.com/en-es/products/350-coins-le81-panini-adrenalyn-xl-fifa-world-cup-limited-edition",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-12"
   }
 ];
