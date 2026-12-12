@@ -109,7 +109,7 @@ window.CARDS = [
     number: "042/063",
     rarity: "Double Rare (RR)",
     lang: "JA",
-    year: 2026,
+    year: 2025,
     qty: 1,
     notes: "Mega Evolution ex, psihična.",
     refs: {"tcgdex": ["ja", "M1S-042"], "pc": "pokemon-japanese-mega-symphonia/mega-gardevoir-ex-42"},
@@ -914,6 +914,292 @@ window.CARDS = [
         "M1L-030"
       ],
       "pc": "pokemon-japanese-mega-brave/croagunk-30"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "houndoom-sv1v-018",
+    "name": "ヘルガー (Houndoom)",
+    "category": "pokemon",
+    "image": "images/cards/houndoom-sv1v-018.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/46471fa255aa6e4f5ceba19b6f81f809f104a325f60981aff150a85e3c986b43/1600.jpg",
+    "set": "Violet ex (SV1V)",
+    "number": "018/078",
+    "rarity": "Common (C)",
+    "lang": "JA",
+    "year": 2023,
+    "qty": 1,
+    "notes": "Stage 1, tema.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV1V-018"
+      ],
+      "pc": "pokemon-japanese-violet-ex/houndoom-18"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "mewtwo-sv07-059",
+    "name": "Mewtwo",
+    "category": "pokemon",
+    "image": "images/cards/mewtwo-sv07-059.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/migbkfbeshvniwyt/1600.jpg",
+    "set": "Stellar Crown",
+    "number": "059/142",
+    "rarity": "Uncommon",
+    "lang": "EN",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Basic, psihična.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv07-059"
+      ],
+      "pc": "pokemon-stellar-crown/mewtwo-59"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "goodra-me04-068",
+    "name": "Viscogon (Goodra)",
+    "category": "pokemon",
+    "image": "images/cards/goodra-me04-068.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/zurqszm63l6orkii/1600.jpg",
+    "set": "Chaos Rising",
+    "number": "068/086",
+    "rarity": "Rare",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Stage 2, zmaj, holo (slika zamegljena).",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "me04-068"
+      ],
+      "pc": "pokemon-chaos-rising/goodra-holo-68"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "keldeo-me04-019",
+    "name": "Keldeo",
+    "category": "pokemon",
+    "image": "images/cards/keldeo-me04-019.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/k2rpgbtgrlnxmn7y/1600.jpg",
+    "set": "Chaos Rising",
+    "number": "019/086",
+    "rarity": "Rare",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Basic, voda, holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "me04-019"
+      ],
+      "pc": "pokemon-chaos-rising/keldeo-19"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "melmetal-sv07-104",
+    "name": "Melmetal",
+    "category": "pokemon",
+    "image": "images/cards/melmetal-sv07-104.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/n42m3y4uc7ppcqpi/1600.jpg",
+    "set": "Stellar Crown",
+    "number": "104/142",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Stage 1, kovinska, holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv07-104"
+      ],
+      "pc": "pokemon-stellar-crown/melmetal-104"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "klinklang-sv10.5b-063",
+    "name": "Klinklang",
+    "category": "pokemon",
+    "image": "images/cards/klinklang-sv10.5b-063.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/u7zzpsjlbqe6wgvr/1600.jpg",
+    "set": "Black Bolt",
+    "number": "063/086",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 2, kovinska, holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5b-063"
+      ],
+      "pc": "pokemon-black-bolt/klinklang-63"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "samurott-sv10.5w-023",
+    "name": "Samurott",
+    "category": "pokemon",
+    "image": "images/cards/samurott-sv10.5w-023.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dtngpodbthzhzqri/1600.jpg",
+    "set": "White Flare",
+    "number": "023/086",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 2, voda, holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5w-023"
+      ],
+      "pc": "pokemon-white-flare/samurott-23"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "chien-pao-m3-053",
+    "name": "パオジアン (Chien-Pao)",
+    "category": "pokemon",
+    "image": "images/cards/chien-pao-m3-053.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dsxyldhwsdikprpv/1600.jpg",
+    "set": "Nihil Zero (M3)",
+    "number": "053/080",
+    "rarity": "Rare (R)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Basic, tema, holo.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M3-053"
+      ],
+      "pc": "pokemon-japanese-nihil-zero/chien-pao-53"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "ignition-energy-sv10.5w-086",
+    "name": "Ignition Energy",
+    "category": "pokemon",
+    "image": "images/cards/ignition-energy-sv10.5w-086.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/yox6aszdvomvcwpj/1600.jpg",
+    "set": "White Flare",
+    "number": "086/086",
+    "rarity": "Uncommon",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Posebna energija (trener).",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5w-086"
+      ],
+      "pc": "pokemon-white-flare/ignition-energy-86"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "raikou-me01-048",
+    "name": "Raikou",
+    "category": "pokemon",
+    "image": "images/cards/raikou-me01-048.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/jaciiog4aw22zdpx/1600.jpg",
+    "set": "Mega Evolution",
+    "number": "048/132",
+    "rarity": "Rare",
+    "lang": "DE",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, strela, holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "me01-048"
+      ],
+      "pc": "pokemon-mega-evolution/raikou-48"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "snivy-sv10.5b-001",
+    "name": "Snivy",
+    "category": "pokemon",
+    "image": "images/cards/snivy-sv10.5b-001.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/xjhvopqpee3dzflf/1600.jpg",
+    "set": "Black Bolt",
+    "number": "001/086",
+    "rarity": "Common",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, trava, reverse holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5b-001"
+      ],
+      "pc": "pokemon-black-bolt/snivy-reverse-1"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "bellibolt-sv03-078",
+    "name": "Bellibolt",
+    "category": "pokemon",
+    "image": "images/cards/bellibolt-sv03-078.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/f54a8c410e66d237812187a82ed6d1b28670d15c0ca739570182560224602d4a/1600.jpg",
+    "set": "Obsidian Flames",
+    "number": "078/197",
+    "rarity": "Uncommon",
+    "lang": "EN",
+    "year": 2023,
+    "qty": 1,
+    "notes": "Stage 1, strela, reverse holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv03-078"
+      ],
+      "pc": "pokemon-obsidian-flames/bellibolt-reverse-holo-78"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "beartic-sv10.5b-026",
+    "name": "Beartic",
+    "category": "pokemon",
+    "image": "images/cards/beartic-sv10.5b-026.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/loftpkusf2pfnvoq/1600.jpg",
+    "set": "Black Bolt",
+    "number": "026/086",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 1, voda, holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5b-026"
+      ],
+      "pc": "pokemon-black-bolt/beartic-26"
     },
     "addedAt": "2026-12-12"
   }
