@@ -1,5 +1,5 @@
 /* Service worker – omogoča delovanje aplikacije brez povezave. */
-const CACHE = "kartice-v3";
+const CACHE = "kartice-v4";
 const ASSETS = [
   "./",
   "index.html",
@@ -15,7 +15,7 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -26,20 +26,20 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+// Najprej omrežje (vedno sveži podatki in koda), predpomnilnik samo kot rezerva brez povezave.
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const sameOrigin = new URL(e.request.url).origin === self.location.origin;
+  if (!sameOrigin) return; // slike z neta naloži brskalnik sam
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      const fetched = fetch(e.request)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fetched;
-    })
+    fetch(e.request, { cache: "no-cache" })
+      .then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request))
   );
 });
