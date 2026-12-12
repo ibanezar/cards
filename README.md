@@ -59,3 +59,25 @@ data/cards.js            – zbirka kartic (ureja Claude)
 images/                  – slike kartic
 icons/ + manifest + sw.js – PWA (namestitev, delovanje brez povezave)
 ```
+
+
+## Cene: povprečje več virov
+
+Kartica v `data/cards.js` ima lahko seznam virov cen. Vrednost kartice je **povprečje vseh virov**
+(v podrobnostih so vidni posamezni viri, povprečje in razpon):
+
+```js
+{
+  id: "charizard-ex-151-006",
+  name: "Charizard ex",
+  category: "pokemon",
+  image: "https://…",            // slika z neta (ne moja fotografija)
+  prices: [
+    { source: "Cardmarket",   value: 11.5, url: "https://…" },
+    { source: "TCGplayer",    value: 9.8,  url: "https://…" },
+    { source: "eBay (prodano)", value: 12.4 }
+  ]
+}
+```
+
+Brez `prices` velja ročno vpisan `value`. Če kartico v aplikaciji ročno spremeniš vrednost, ta preglasi povprečje.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1020" />
+  <meta name="theme-color" content="#ffd60a" />
   <title>Moja zbirka kartic</title>
   <meta name="description" content="Zbirka trading kartic in nalepk – skupna vrednost in kategorije." />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -29,6 +29,10 @@
         <p class="hero-label">Skupna vrednost zbirke</p>
         <p class="hero-value" id="totalValue">—</p>
         <p class="hero-sub"><span id="totalCount">0</span> kartic</p>
+        <div class="hero-stats">
+          <div class="hero-stat hidden" id="statTop"><span class="s-k">🏆 Najdražja</span><span class="s-v" id="statTopV">—</span></div>
+          <div class="hero-stat hidden" id="statAvg"><span class="s-k">📊 Povprečje na kartico</span><span class="s-v" id="statAvgV">—</span></div>
+        </div>
       </section>
 
       <section class="categories" aria-label="Kategorije">

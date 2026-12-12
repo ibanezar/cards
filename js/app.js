@@ -26,6 +26,26 @@ const eur = new Intl.NumberFormat("sl-SI", {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+/* ---------- cene: povprečje čim več virov ----------
+   Kartica ima lahko  prices: [{ source, value, url?, date? }, ...]
+   Vrednost kartice = povprečje vseh virov. Brez virov velja ročni  value.   */
+function priceList(card) {
+  return (Array.isArray(card.prices) ? card.prices : [])
+    .map((p) => ({ ...p, value: Number(p.value) }))
+    .filter((p) => Number.isFinite(p.value) && p.value >= 0);
+}
+function priceStats(card) {
+  const list = priceList(card);
+  if (!list.length) return null;
+  const vals = list.map((p) => p.value);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return { list, avg: Math.round(avg * 100) / 100, min: Math.min(...vals), max: Math.max(...vals) };
+}
+function effValue(card) {
+  const st = priceStats(card);
+  return st ? st.avg : Number(card.value) || 0;
+}
+
 /* ---------- shramba ---------- */
 function loadJSON(key, fallback) {
   try {
@@ -69,14 +89,23 @@ function render() {
   const all = getCollection();
 
   // Dashboard – skupna vrednost
-  const total = all.reduce((s, c) => s + (Number(c.value) || 0), 0);
+  const total = all.reduce((s, c) => s + effValue(c), 0);
   $("#totalValue").textContent = eur.format(total);
   $("#totalCount").textContent = all.length;
+
+  // Statistika: najdražja kartica + povprečje na kartico
+  const top = all.slice().sort((a, b) => effValue(b) - effValue(a))[0];
+  $("#statTop").classList.toggle("hidden", !top);
+  $("#statAvg").classList.toggle("hidden", !top);
+  if (top) {
+    $("#statTopV").textContent = `${top.name || "?"} · ${eur.format(effValue(top))}`;
+    $("#statAvgV").textContent = eur.format(total / all.length);
+  }
 
   // Kategorije
   for (const cat of Object.keys(CATEGORIES)) {
     const items = all.filter((c) => normalizeCat(c.category) === cat);
-    const sum = items.reduce((s, c) => s + (Number(c.value) || 0), 0);
+    const sum = items.reduce((s, c) => s + effValue(c), 0);
     $(`[data-catvalue="${cat}"]`).textContent = eur.format(sum);
     $(`[data-catcount="${cat}"]`).textContent =
       `${items.length} ${items.length === 1 ? "kartica" : "kartic"}`;
@@ -96,8 +125,8 @@ function render() {
 
   // Razvrščanje
   switch (state.sort) {
-    case "value-desc": list.sort((a, b) => (b.value || 0) - (a.value || 0)); break;
-    case "value-asc": list.sort((a, b) => (a.value || 0) - (b.value || 0)); break;
+    case "value-desc": list.sort((a, b) => effValue(b) - effValue(a)); break;
+    case "value-asc": list.sort((a, b) => effValue(a) - effValue(b)); break;
     case "name": list.sort((a, b) => (a.name || "").localeCompare(b.name || "", "sl")); break;
     default: list.sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || "")));
   }
@@ -112,24 +141,35 @@ function render() {
 function cardEl(card) {
   const cat = normalizeCat(card.category);
   const el = document.createElement("article");
-  el.className = "card";
+  el.className = `card cat-${cat}`;
   el.tabIndex = 0;
   el.innerHTML = `
-    <img class="card-img" src="${imgSrc(card)}" alt="${escapeHtml(card.name || "kartica")}" loading="lazy" />
+    <div class="card-imgwrap">
+      <img class="card-img" src="${escapeHtml(imgSrc(card))}" alt="${escapeHtml(card.name || "kartica")}" loading="lazy" referrerpolicy="no-referrer" />
+    </div>
     <div class="card-body">
       <div class="card-name">${escapeHtml(card.name || "Neimenovana")}</div>
       <div class="card-meta">
-        <span class="card-value">${eur.format(Number(card.value) || 0)}</span>
-        <span class="badge ${cat}">${CATEGORIES[cat].label}</span>
+        <span class="card-value">${eur.format(effValue(card))}</span>
+        <span class="badge">${CATEGORIES[cat].emoji} ${CATEGORIES[cat].label}</span>
       </div>
     </div>`;
+  withImageFallback($(".card-img", el), cat);
   el.addEventListener("click", () => openDetail(card));
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter") openDetail(card); });
   return el;
 }
 
 function imgSrc(card) {
   if (card.image) return card.image;
   return placeholder(normalizeCat(card.category));
+}
+// če slika z neta ne naloži (povezava ne deluje), pokaži vzorčno sliko kategorije
+function withImageFallback(img, cat) {
+  img.addEventListener("error", () => {
+    const ph = placeholder(cat);
+    if (!img.src.endsWith(ph)) img.src = ph;
+  }, { once: true });
 }
 function placeholder(cat) {
   const map = { sport: "images/sample-sport.svg", pokemon: "images/sample-pokemon.svg", ostalo: "images/sample-ostalo.svg" };
@@ -145,29 +185,36 @@ function openDetail(card) {
   const cat = normalizeCat(card.category);
   const rows = [
     ["Kategorija", CATEGORIES[cat].label],
-    ["Vrednost", eur.format(Number(card.value) || 0)],
     card.year ? ["Leto", card.year] : null,
     card.set ? ["Set", card.set] : null,
     card.condition ? ["Stanje", card.condition] : null,
     card.addedAt ? ["Dodano", card.addedAt] : null,
   ].filter(Boolean);
 
+  const st = priceStats(card);
   $("#detailContent").innerHTML = `
     <div class="detail-topbar"><button class="detail-close" data-close-detail aria-label="Zapri">✕</button></div>
-    <img class="detail-img" src="${imgSrc(card)}" alt="${escapeHtml(card.name || "")}" />
+    <div class="detail-hero cat-${cat}">
+      <img class="detail-img" src="${escapeHtml(imgSrc(card))}" alt="${escapeHtml(card.name || "")}" referrerpolicy="no-referrer" />
+    </div>
     <div class="detail-body">
       <h2 class="detail-title">${escapeHtml(card.name || "Neimenovana")}
         ${card._source === "local" ? '<span class="tag-local">lokalno</span>' : ""}</h2>
-      <div class="detail-value">${eur.format(Number(card.value) || 0)}</div>
+      <div class="detail-value">${eur.format(effValue(card))}</div>
+      <p class="detail-valuehint">${st
+        ? `Povprečje ${st.list.length} ${st.list.length === 1 ? "vira" : "virov"}`
+        : "Ročno vpisana ocena"}</p>
+      ${pricesHtml(st)}
       <div class="detail-rows">
         ${rows.map(([k, v]) => `<div class="detail-row"><span class="k">${k}</span><span class="v">${escapeHtml(v)}</span></div>`).join("")}
       </div>
-      ${card.notes ? `<p style="color:var(--muted);font-size:14px;">${escapeHtml(card.notes)}</p>` : ""}
+      ${card.notes ? `<p class="detail-notes">${escapeHtml(card.notes)}</p>` : ""}
       <div class="detail-actions">
         <button class="btn btn-ghost" id="detailEdit">Uredi</button>
         <button class="btn btn-ghost" data-close-detail>Zapri</button>
       </div>
     </div>`;
+  withImageFallback($(".detail-img", $("#detailContent")), cat);
   $("#detailModal").classList.remove("hidden");
   $("#detailContent").scrollTop = 0;
   // neposredno poveži gumbe za zapiranje (poleg delegacije), da vedno delujejo
@@ -177,10 +224,31 @@ function openDetail(card) {
     openForm(card);
   });
 }
+const BAR_COLORS = ["#00e5ff", "#ff2e93", "#22ff88", "#ffd60a", "#ff7a1a", "#9b5cff", "#ff3b3b"];
+function pricesHtml(st) {
+  if (!st) return "";
+  const max = st.max || 1;
+  const rows = st.list.map((p, i) => {
+    const name = escapeHtml(p.source || "Vir");
+    const label = /^https?:\/\//.test(p.url || "")
+      ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+      : `<span class="p-src">${name}</span>`;
+    const w = Math.max(6, Math.round((p.value / max) * 100));
+    return `<div class="price-row" style="--w:${w}%;--bar:${BAR_COLORS[i % BAR_COLORS.length]}">
+      ${label}<span class="p-val">${eur.format(p.value)}</span></div>`;
+  }).join("");
+  const range = st.list.length > 1
+    ? `<p class="price-range">Razpon: ${eur.format(st.min)} – ${eur.format(st.max)}</p>` : "";
+  return `<div class="prices">
+    <h3>Viri cen</h3>${rows}
+    <div class="price-avg"><span>Povprečje</span><span class="p-val">${eur.format(st.avg)}</span></div>
+    ${range}</div>`;
+}
 function closeDetail() { $("#detailModal").classList.add("hidden"); }
 
 /* ---------- obrazec (dodaj/uredi) ---------- */
 let pendingImage = null; // dataURL nove fotke
+let formBaseValue = null; // vrednost ob odprtju obrazca (za zaznavo ročne spremembe)
 
 function openForm(card = null) {
   pendingImage = null;
@@ -188,15 +256,16 @@ function openForm(card = null) {
   $("#fieldId").value = card?.id || "";
   $("#fieldName").value = card?.name || "";
   $("#fieldCategory").value = normalizeCat(card?.category || "sport");
-  $("#fieldValue").value = card?.value ?? "";
+  $("#fieldValue").value = card ? effValue(card) : "";
+  formBaseValue = card ? effValue(card) : null;
   $("#fieldYear").value = card?.year || "";
   $("#fieldCondition").value = card?.condition || "";
   $("#fieldSet").value = card?.set || "";
   $("#fieldNotes").value = card?.notes || "";
 
   const prev = $("#photoPreview");
-  if (card && (card.image || true)) {
-    prev.innerHTML = `<img src="${imgSrc(card)}" alt="predogled" />`;
+  if (card) {
+    prev.innerHTML = `<img src="${escapeHtml(imgSrc(card))}" alt="predogled" referrerpolicy="no-referrer" />`;
   } else {
     prev.innerHTML = "<span>📷 Dodaj / poslikaj</span>";
   }
@@ -248,6 +317,8 @@ function saveCard(e) {
     notes: $("#fieldNotes").value.trim() || undefined,
   };
   if (pendingImage) data.image = pendingImage;
+  // ročna sprememba vrednosti preglasi povprečje virov
+  if (id && formBaseValue !== null && Math.abs(data.value - formBaseValue) > 0.004) data.prices = null;
 
   if (id && source === "base") {
     // uredi osnovni vnos -> shrani odstopanje

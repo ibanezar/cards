@@ -1,5 +1,5 @@
 /* Service worker – omogoča delovanje aplikacije brez povezave. */
-const CACHE = "kartice-v1";
+const CACHE = "kartice-v2";
 const ASSETS = [
   "./",
   "index.html",
