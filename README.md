@@ -92,3 +92,13 @@ Vsaka kartica v `data/cards.js` ima `refs` (kje iskati ceno), cene pa so v `data
 
 Filtri (set, redkost, jezik), najdražjih 5, seznam želja (❤), listanje med karticami (puščice ali poteg),
 povečava slike (tap), izvoz **JSON** (varnostna kopija lastnih vnosov), **CSV** (tabela) in uvoz kopije.
+
+## Dnevnik trga (`blog.html`)
+
+Dnevno osvežen »blog«: kaj je zdaj *in*, kaj opazovati za nakup, kateri junaki so v trendu in kaj se dogaja s tvojo zbirko.
+Besedilo je sestavljeno **samodejno iz številk** (brez umetne inteligence) s `tools/daily_digest.py`; workflow *Dnevnik trga (blog)* ga zažene vsak dan (ali ročno v zavihku Actions).
+
+- **Viri:** strani setov na PriceCharting (ungraded cena, samo posamezne kartice; zaprti izdelki so izločeni). Sledeni seti so v `SETS` v skripti (nov set = ena vrstica).
+- **Sprememba:** primerjava z 1. v mesecu (PriceCharting objavlja mesečne točke); ko se nabere dnevni posnetek (`data/market-snap.json`), se uporabi sprememba zadnjih 7 dni.
+- **Razdelki:** »in« (rast do 60 %), »za pod drobnogled« (dražje kartice, ki so padle za vsaj 12 %), »previdno« (skok čez 60 %), junaki (povprečna sprememba kartic istega Pokémona ali igralca) in tvoja zbirka.
+- **To ni priporočilo za nakup ali finančni nasvet.** Pri kartah z redkimi prodajami lahko eno dejanje premakne ceno.

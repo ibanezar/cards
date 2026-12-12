@@ -710,3 +710,5 @@ body {
 .ch-dot.est { fill: var(--surface); }
 
 .game-link { display: grid; place-items: center; text-decoration: none; background: var(--cyan); }
+.blog-link { background: var(--green); }
+@media (max-width: 380px) { .topbar-actions { gap: 6px; } .install-btn { padding: 0 8px; } }

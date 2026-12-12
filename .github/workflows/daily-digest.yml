@@ -1,0 +1,42 @@
+name: Dnevnik trga (blog)
+
+on:
+  schedule:
+    - cron: "43 4 * * *"   # vsak dan zjutraj (UTC); GitHub cron zamuja, zato je ura okvirna
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+# isti zaklep kot osvežitev cen, da se commiti ne prekrivajo
+concurrency:
+  group: cards-data
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Sestavi današnji zapis
+        run: python3 tools/daily_digest.py
+      - name: Shrani spremembe in sproži objavo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/blog.js data/market-snap.json; then
+            echo "Ni sprememb."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blog.js data/market-snap.json
+          git commit -m "Dnevnik trga ($(date -u +%F))"
+          git pull --rebase origin main
+          git push
+          gh workflow run pages.yml --ref main
