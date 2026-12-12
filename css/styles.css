@@ -27,6 +27,7 @@
   --sport: var(--green);
   --pokemon: var(--yellow);
   --ostalo: var(--pink);
+  --yugioh: var(--purple);
 
   --bw: 3px;                 /* debelina obrobe */
   --shadow: 5px 5px 0 var(--ink);
@@ -193,7 +194,7 @@ body {
 /* ---------- kategorije ---------- */
 .categories {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-bottom: 24px;
 }
@@ -216,6 +217,7 @@ body {
 }
 .cat-card[data-cat="sport"]   { background: linear-gradient(160deg, #6dffb0, var(--green)); }
 .cat-card[data-cat="pokemon"] { background: linear-gradient(160deg, #fff06a, var(--yellow)); }
+.cat-card[data-cat="yugioh"]  { background: linear-gradient(160deg, #c4a3ff, var(--purple)); }
 .cat-card[data-cat="ostalo"]  { background: linear-gradient(160deg, #ff8cc6, var(--pink)); }
 .cat-card:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
 .cat-card.selected { outline: 4px solid #fff; outline-offset: 2px; }
@@ -289,6 +291,7 @@ body {
 }
 .card.cat-sport   { --cc: var(--green); }
 .card.cat-pokemon { --cc: var(--yellow); }
+.card.cat-yugioh  { --cc: var(--purple); }
 .card.cat-ostalo  { --cc: var(--pink); }
 .card:nth-child(odd):hover  { transform: rotate(-1.2deg) translateY(-3px); }
 .card:nth-child(even):hover { transform: rotate(1.2deg) translateY(-3px); }
@@ -488,6 +491,7 @@ body {
 }
 .detail-hero.cat-sport   { --cc: var(--green); }
 .detail-hero.cat-pokemon { --cc: var(--yellow); }
+.detail-hero.cat-yugioh  { --cc: var(--purple); }
 .detail-hero.cat-ostalo  { --cc: var(--pink); }
 .detail-img {
   width: auto;
@@ -570,3 +574,7 @@ body {
 .btn-ghost { background: #fff; color: var(--ink); }
 
 .tag-local { font-size: 10px; color: var(--ink); background: var(--cyan); border: 2px solid var(--ink); padding: 1px 6px; border-radius: 6px; vertical-align: middle; }
+
+@media (min-width: 700px) { .categories { grid-template-columns: repeat(4, 1fr); } }
+.price-info { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 4px 4px; color: var(--muted); border-bottom: 2px dotted color-mix(in srgb, var(--muted) 40%, transparent); }
+.price-info a { color: inherit; }

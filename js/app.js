@@ -7,6 +7,7 @@
 const CATEGORIES = {
   sport: { label: "Šport", emoji: "⚽" },
   pokemon: { label: "Pokémon", emoji: "⚡" },
+  yugioh: { label: "Yu-Gi-Oh!", emoji: "🐉" },
   ostalo: { label: "Ostalo", emoji: "✨" },
 };
 
@@ -34,8 +35,10 @@ function priceList(card) {
     .map((p) => ({ ...p, value: Number(p.value) }))
     .filter((p) => Number.isFinite(p.value) && p.value >= 0);
 }
+// viri z info:true so samo prikazani (npr. prodajne cene), v povprečje ne štejejo
+function countedPrices(card) { return priceList(card).filter((p) => !p.info); }
 function priceStats(card) {
-  const list = priceList(card);
+  const list = countedPrices(card);
   if (!list.length) return null;
   const vals = list.map((p) => p.value);
   const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
@@ -172,7 +175,7 @@ function withImageFallback(img, cat) {
   }, { once: true });
 }
 function placeholder(cat) {
-  const map = { sport: "images/sample-sport.svg", pokemon: "images/sample-pokemon.svg", ostalo: "images/sample-ostalo.svg" };
+  const map = { sport: "images/sample-sport.svg", pokemon: "images/sample-pokemon.svg", yugioh: "images/sample-yugioh.svg", ostalo: "images/sample-ostalo.svg" };
   return map[cat] || map.ostalo;
 }
 
@@ -204,7 +207,7 @@ function openDetail(card) {
       <p class="detail-valuehint">${st
         ? `Povprečje ${st.list.length} ${st.list.length === 1 ? "vira" : "virov"}`
         : "Ročno vpisana ocena"}</p>
-      ${pricesHtml(st)}
+      ${pricesHtml(st, card)}
       <div class="detail-rows">
         ${rows.map(([k, v]) => `<div class="detail-row"><span class="k">${k}</span><span class="v">${escapeHtml(v)}</span></div>`).join("")}
       </div>
@@ -225,8 +228,14 @@ function openDetail(card) {
   });
 }
 const BAR_COLORS = ["#00e5ff", "#ff2e93", "#22ff88", "#ffd60a", "#ff7a1a", "#9b5cff", "#ff3b3b"];
-function pricesHtml(st) {
+function pricesHtml(st, card) {
   if (!st) return "";
+  const infos = priceList(card).filter((p) => p.info);
+  const infoRows = infos.length ? `<p class="price-range">Samo informativno (ne šteje v povprečje):</p>` + infos.map((p) => {
+    const name = escapeHtml(p.source || "Vir");
+    const label = /^https?:\/\//.test(p.url || "") ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;
+    return `<div class="price-info"><span>${label}</span><span>${eur.format(p.value)}</span></div>`;
+  }).join("") : "";
   const max = st.max || 1;
   const rows = st.list.map((p, i) => {
     const name = escapeHtml(p.source || "Vir");
@@ -242,7 +251,7 @@ function pricesHtml(st) {
   return `<div class="prices">
     <h3>Viri cen</h3>${rows}
     <div class="price-avg"><span>Povprečje</span><span class="p-val">${eur.format(st.avg)}</span></div>
-    ${range}</div>`;
+    ${range}${infoRows}</div>`;
 }
 function closeDetail() { $("#detailModal").classList.add("hidden"); }
 

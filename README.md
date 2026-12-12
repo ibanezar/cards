@@ -1,7 +1,7 @@
 # 🃏 Moja zbirka kartic
 
 Aplikacija za trading kartice in nalepke. Na glavnem zaslonu vidiš **skupno vrednost**
-zbirke in razdelitev po kategorijah: **Šport**, **Pokémon** in **Ostalo**.
+zbirke in razdelitev po kategorijah: **Šport**, **Pokémon**, **Yu-Gi-Oh!** in **Ostalo**.
 
 Deluje na telefonu, računalniku in jo lahko dodaš na domači zaslon kot pravo aplikacijo (PWA).
 
@@ -81,3 +81,6 @@ Kartica v `data/cards.js` ima lahko seznam virov cen. Vrednost kartice je **povp
 ```
 
 Brez `prices` velja ročno vpisan `value`. Če kartico v aplikaciji ročno spremeniš vrednost, ta preglasi povprečje.
+
+Vir z `info: true` je v podrobnostih prikazan, v povprečje pa ne šteje (npr. ponudbene cene eBay, Amazon, CoolStuffInc
+ali cena najcenejše izdaje, kadar ima kartica redkejšo).
