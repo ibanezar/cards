@@ -630,5 +630,291 @@ window.CARDS = [
       ]
     },
     "addedAt": "2026-12-12"
+  },
+  {
+    "id": "haxorus-sv10.5b-070",
+    "name": "Haxorus",
+    "category": "pokemon",
+    "image": "images/cards/haxorus-sv10.5b-070.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/wxne3iuzzyhe76rh/1600.jpg",
+    "set": "Black Bolt",
+    "number": "070/086",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 2, zmaj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5b-070"
+      ],
+      "pc": "pokemon-black-bolt/haxorus-70"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "ho-oh-me04-010",
+    "name": "Ho-Oh",
+    "category": "pokemon",
+    "image": "images/cards/ho-oh-me04-010.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrcuhkfh76e52oeycj/1600.jpg",
+    "set": "Chaos Rising",
+    "number": "010/086",
+    "rarity": "Rare",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Basic, ogenj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "me04-010"
+      ],
+      "pc": "pokemon-chaos-rising/ho-oh-10"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "luxray-me03-028",
+    "name": "Luxtra (Luxray)",
+    "category": "pokemon",
+    "image": "images/cards/luxray-me03-028.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/ak2yejdwoa5yuquh/1600.jpg",
+    "set": "Perfect Order",
+    "number": "028/088",
+    "rarity": "Rare",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Stage 2, strela.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "me03-028"
+      ],
+      "pc": "pokemon-perfect-order/luxray-28"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "raging-bolt-sv07-111",
+    "name": "Raging Bolt",
+    "category": "pokemon",
+    "image": "images/cards/raging-bolt-sv07-111.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/mtdwyusdwhacg2v5/1600.jpg",
+    "set": "Stellar Crown",
+    "number": "111/142",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Basic, Ancient, zmaj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv07-111"
+      ],
+      "pc": "pokemon-stellar-crown/raging-bolt-111"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "alcremie-sv07-065",
+    "name": "Alcremie",
+    "category": "pokemon",
+    "image": "images/cards/alcremie-sv07-065.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/c754cn7pfqrcb47i/1600.jpg",
+    "set": "Stellar Crown",
+    "number": "065/142",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Stage 1, vila.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv07-065"
+      ],
+      "pc": "pokemon-stellar-crown/alcremie-65"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "tyrantrum-me03-045",
+    "name": "Monargoras (Tyrantrum)",
+    "category": "pokemon",
+    "image": "images/cards/tyrantrum-me03-045.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrrjou6duj743x3aya/1600.jpg",
+    "set": "Perfect Order",
+    "number": "045/088",
+    "rarity": "Rare",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Stage 1, boj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "me03-045"
+      ],
+      "pc": "pokemon-perfect-order/tyrantrum-holo-45"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "archeops-sv10.5w-051",
+    "name": "Archeops",
+    "category": "pokemon",
+    "image": "images/cards/archeops-sv10.5w-051.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/jg76borz4dimz76x/1600.jpg",
+    "set": "White Flare",
+    "number": "051/086",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 2, boj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5w-051"
+      ],
+      "pc": "pokemon-white-flare/archeops-51"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "rapidash-swsh12-022",
+    "name": "Rapidash",
+    "category": "pokemon",
+    "image": "images/cards/rapidash-swsh12-022.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/b00669580e3737fc38d3b34b4916300d893f77a4dc8fbf18085170e6232daa7b/1600.jpg",
+    "set": "Silver Tempest",
+    "number": "022/195",
+    "rarity": "Holo Rare",
+    "lang": "EN",
+    "year": 2022,
+    "qty": 1,
+    "notes": "Stage 1, ogenj, holo.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "swsh12-022"
+      ],
+      "pc": "pokemon-silver-tempest/rapidash-holo-22"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "emboar-sv10.5w-013",
+    "name": "Emboar",
+    "category": "pokemon",
+    "image": "images/cards/emboar-sv10.5w-013.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/zbjcm5ytq7n3dpsp/1600.jpg",
+    "set": "White Flare",
+    "number": "013/086",
+    "rarity": "Rare",
+    "lang": "EN",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 2, ogenj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "sv10.5w-013"
+      ],
+      "pc": "pokemon-white-flare/emboar-13"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "ralts-m1s-040",
+    "name": "ラルトス (Ralts)",
+    "category": "pokemon",
+    "image": "images/cards/ralts-m1s-040.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7obvo2ekccbohxbg/1600.jpg",
+    "set": "Mega Symphonia (M1S)",
+    "number": "040/063",
+    "rarity": "Common (C)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, psihična.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M1S-040"
+      ],
+      "pc": "pokemon-japanese-mega-symphonia/ralts-40"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "ethans-typhlosion-sv9a-017",
+    "name": "ヒビキのバクフーン (Ethan's Typhlosion)",
+    "category": "pokemon",
+    "image": "images/cards/ethans-typhlosion-sv9a-017.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/6zgl6cbfpd7d4sjg/1600.jpg",
+    "set": "Heat Wave Arena (SV9a)",
+    "number": "017/063",
+    "rarity": "Rare (R)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 2, ogenj, holo.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV9a-017"
+      ],
+      "pc": "pokemon-japanese-heat-wave-arena/ethan%27s-typhlosion-17"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "cynthias-gible-sv9a-042",
+    "name": "シロナのフカマル (Cynthia's Gible)",
+    "category": "pokemon",
+    "image": "images/cards/cynthias-gible-sv9a-042.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/653l22c6bprmgico/1600.jpg",
+    "set": "Heat Wave Arena (SV9a)",
+    "number": "042/063",
+    "rarity": "Common (C)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, zmaj.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV9a-042"
+      ],
+      "pc": "pokemon-japanese-heat-wave-arena/cynthia%27s-gible-42"
+    },
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "croagunk-m1l-030",
+    "name": "グレッグル (Croagunk)",
+    "category": "pokemon",
+    "image": "images/cards/croagunk-m1l-030.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/z4rljmzz5ptjpxlx/1600.jpg",
+    "set": "Mega Brave (M1L)",
+    "number": "030/063",
+    "rarity": "Common (C)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, strup.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M1L-030"
+      ],
+      "pc": "pokemon-japanese-mega-brave/croagunk-30"
+    },
+    "addedAt": "2026-12-12"
   }
 ];

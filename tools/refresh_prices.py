@@ -92,14 +92,18 @@ def from_tcgdex(lang, cid):
     d = json.loads(get(f"https://api.tcgdex.net/v2/{lang}/cards/{cid}"))
     v = (d.get("variants_detailed") or [{}])[0]
     third, pr = v.get("thirdParty") or {}, v.get("pricing") or {}
+    top = d.get("pricing") or {}  # rezerva: cena na vrhu zapisa, če prva različica nima svoje
     out = []
     cm = pr.get("cardmarket") or {}
+    if not (money(cm.get("trend")) or money(cm.get("avg"))):
+        cm = top.get("cardmarket") or {}
+        third = third if third.get("cardmarket") else {"cardmarket": cm.get("idProduct")}
     val = money(cm.get("trend")) or money(cm.get("avg"))
     if val:
         pid = third.get("cardmarket")
         out.append({"key": "cardmarket", "source": "Cardmarket · trend", "value": val, "cur": "EUR",
                     "url": f"https://www.cardmarket.com/en/Pokemon/Products?idProduct={pid}" if pid else None})
-    tp = pr.get("tcgplayer") or {}
+    tp = pr.get("tcgplayer") or top.get("tcgplayer") or {}
     h = next((x for x in tp.values() if isinstance(x, dict) and money(x.get("marketPrice"))), None)
     if h:
         out.append({"key": "tcgplayer", "source": "TCGplayer · market", "value": money(h["marketPrice"]), "cur": "USD",
