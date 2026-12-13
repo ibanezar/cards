@@ -138,7 +138,8 @@ def from_ygo(name, card_level_info):
 def from_pc(path):
     url = "https://www.pricecharting.com/game/" + path
     s = get(url)
-    m = re.search(r'id="used_price".*?price js-price">\s*\$?([\d,]+\.\d+)', s, flags=re.S)
+    # samo celica negradirane cene: ob »-« ne smemo skočiti na naslednjo (ocenjeno) ceno
+    m = re.search(r'id="used_price">\s*<span class="price js-price">\s*\$?([\d,]+\.\d+)', s)
     if not m:
         return []
     return [{"key": "pricecharting", "source": "PriceCharting · negradirana", "value": money(m.group(1).replace(",", "")),

@@ -1290,5 +1290,191 @@ window.CARDS = [
       "pc": "pokemon-stellar-crown/dipplin-reverse-holo-13"
     },
     "addedAt": "2026-12-12"
+  },
+  {
+    "id": "luis-diaz-fans-favourite-106-adrenalyn-wc26",
+    "name": "Luis Díaz (Fans' Favourite)",
+    "category": "sport",
+    "image": "images/cards/luis-diaz-fans-favourite-106-adrenalyn-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrclmucjbl7fhlayym/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026",
+    "number": "106",
+    "rarity": "Fans' Favourite",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Kolumbija, foil. Cena je samo PriceCharting (prodani podatki).",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup/luis-diaz-106"
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "arda-guler-limited-final-teams-adrenalyn-wc26",
+    "name": "Arda Güler (Limited Edition)",
+    "category": "sport",
+    "image": "images/cards/arda-guler-limited-final-teams-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 Limited Edition",
+    "number": "LEFT-AG",
+    "rarity": "Limited Edition (Final Teams)",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Turčija, Final Teams Set. Cena je OCENA: prodanih prodaj ni našla, to je najnižja ponudbena cena (Aukro 3,80 €). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 3.8,
+    "refs": {
+      "static": [
+        {
+          "key": "aukro-de-ask",
+          "source": "Aukro · ponudbena cena",
+          "value": 3.8,
+          "cur": "EUR",
+          "url": "https://aukro.de/limitierte-edition-guler-world-cup-panini-adrenalyn-xl-2026-7139291742",
+          "info": true
+        },
+        {
+          "key": "ebay-de-ask",
+          "source": "eBay DE · ponudbena cena (ni več na zalogi)",
+          "value": 4.19,
+          "cur": "EUR",
+          "url": "https://www.ebay.de/itm/188952283760",
+          "info": true
+        },
+        {
+          "key": "collect-it-ask",
+          "source": "collect-it.de · ponudbena cena",
+          "value": 14.29,
+          "cur": "EUR",
+          "url": "https://www.ebay.com.hk/itm/298623911476",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "viktor-gyokeres-limited-final-teams-adrenalyn-wc26",
+    "name": "Viktor Gyökeres (Limited Edition)",
+    "category": "sport",
+    "image": "images/cards/gyokeres-limited-final-teams-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 Limited Edition",
+    "number": "LEFT-VG",
+    "rarity": "Limited Edition (Final Teams)",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Švedska, Final Teams Set. Cena je OCENA: prodanih prodaj ni našla, to je najnižja ponudbena cena (Aukro 3,50 €). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 3.5,
+    "refs": {
+      "static": [
+        {
+          "key": "aukro-sk-ask",
+          "source": "Aukro · ponudbena cena",
+          "value": 3.5,
+          "cur": "EUR",
+          "url": "https://aukro.sk/limited-edition-gyokeres-world-cup-panini-adrenalyn-xl-2026-7139291130",
+          "info": true
+        },
+        {
+          "key": "vendora-ask",
+          "source": "Vendora · ponudbena cena",
+          "value": 10.0,
+          "cur": "EUR",
+          "url": "https://vendora.eu/items/n09qkde/panini-adrenalyn-xl-fifa-world-cup-2026-limited-edition-viktor-gykeres-card.html",
+          "info": true
+        },
+        {
+          "key": "ebay-de-ask",
+          "source": "eBay DE · ponudbena cena",
+          "value": 19.99,
+          "cur": "EUR",
+          "url": "https://www.grelly.de/itm/panini-adrenalyn-xl-fifa-world-cup-2026-gyokeres-limited-edition-sweden-gyokeres-366476297425",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "vitinha-fans-favourite-fan28-fifa365",
+    "name": "Vitinha (Fans' Favourite)",
+    "category": "sport",
+    "image": "images/cards/vitinha-fans-favourite-fan28-fifa365.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrlrklu2qp2lxjkaop/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA 365 2025/26",
+    "number": "FAN28",
+    "rarity": "Fans' Favourite",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "PSG, foil. Ni gotovo, ali je osnovna ali modra paralela (Blue, ponudbe okoli 2 €): vrednost je ocena za osnovno. Slika je s PriceCharting strani modre paralele (enak izgled).",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-365/vitinha-fan28",
+      "static": [
+        {
+          "key": "tct",
+          "source": "Trading Cards Tracker · ocena",
+          "value": 1.0,
+          "cur": "EUR",
+          "url": "https://tradingcardstracker.com/en/cards/vitinha-adrenalyn-xl-fifa-365-2026-fan28-mul/"
+        },
+        {
+          "key": "lichcards-blue-ask",
+          "source": "Lichcards (Blue Parallel) · ponudbena cena",
+          "value": 2.0,
+          "cur": "EUR",
+          "url": "https://lichcards.nl/en/products/vitinha-fifa-365-2026-adrenalyn-xl-fan-favourite-blue-parallel-fan28",
+          "info": true
+        },
+        {
+          "key": "aukro-at-ask",
+          "source": "Aukro · ponudbena cena",
+          "value": 1.48,
+          "cur": "EUR",
+          "url": "https://aukro.at/vitinha-karticka-panini-adrenalyn-xl-fifa-2026-27575-7127592144",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "alan-shearer-fans-favourite-fan89-fifa365",
+    "name": "Alan Shearer (Fans' Favourite · Legend)",
+    "category": "sport",
+    "image": "images/cards/alan-shearer-fans-favourite-fan89-fifa365.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrgp2syg3ltmighpqr/1600.jpg",
+    "set": "Panini Adrenalyn XL FIFA 365 2025/26",
+    "number": "FAN89",
+    "rarity": "Fans' Favourite (Legend)",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Anglija, legenda, foil. Cena je OCENA: prodanih prodaj ni našla, to je najnižja ponudbena cena (kolekcjonerkart.pl, 5 PLN).",
+    "value": 1.18,
+    "refs": {
+      "pc": "soccer-cards-2026-panini-adrenalyn-xl-fifa-365/alan-shearer-fan89",
+      "static": [
+        {
+          "key": "kolekcjonerkart-ask",
+          "source": "kolekcjonerkart.pl · ponudbena cena (5 PLN)",
+          "value": 1.18,
+          "cur": "EUR",
+          "url": "https://kolekcjonerkart.pl/produkt/2026-panini-adrenalyn-xl-fifa-365-fan89-alan-shearer",
+          "info": true
+        },
+        {
+          "key": "genx-ask",
+          "source": "Genx.gr · ponudbena cena",
+          "value": 2.0,
+          "cur": "EUR",
+          "url": "https://www.genx.gr/collectibles-and-sports-cards/sports-cards/adrenalyn-xl-fifa-365-2026/fans-favourite-legend-alan-shearer-fan89-p_80874.html",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
   }
 ];
