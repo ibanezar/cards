@@ -26,6 +26,8 @@ def pc_series(path):
     html = urllib.request.urlopen(req, timeout=30).read().decode("utf8", "ignore")
     m = re.search(r"chart_data = (\{.*?\});", html)
     out = {}
+    if not m:
+        return out
     for ts, v in json.loads(m.group(1))["used"]:
         out[datetime.fromtimestamp(ts / 1000, timezone.utc).date().isoformat()] = v / 100
     return out
@@ -45,6 +47,10 @@ def main(dates):
                 est[d][c["id"]] = today["c"][c["id"]]
             continue
         series = pc_series(pc)
+        if not series or not any(series.values()):  # PriceCharting za kartico nima zgodovine (npr. cena samo iz ponudb): stalna cena (ocena)
+            for d in dates:
+                est[d][c["id"]] = today["c"][c["id"]]
+            continue
         now = series[max(series)]  # zadnja točka = cena danes (1. v tekočem mesecu)
         for d in dates:
             then = series.get(d)
