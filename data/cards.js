@@ -1476,5 +1476,188 @@ window.CARDS = [
       ]
     },
     "addedAt": "2026-12-13"
+  },
+  {
+    "id": "tomas-soucek-fts27-icon-adrenalyn-wc26",
+    "name": "Tomáš Souček (Icon)",
+    "category": "sport",
+    "image": "images/cards/tomas-soucek-fts27-icon-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 (Final Teams Set)",
+    "number": "FTS27",
+    "rarity": "Icon",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Češka, Final Teams Set (Final Qualification Update). Cena je OCENA: prodanih prodaj nisem našla, to je najnižja ponudbena cena (Corinthian 0.70 £). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 0.84,
+    "refs": {
+      "static": [
+        {
+          "key": "corinthian-ask",
+          "source": "Corinthian Seller · ponudbena cena",
+          "value": 0.84,
+          "cur": "EUR",
+          "url": "https://www.corinthianseller.co.uk/adrenalyn-xl-wc-2026-cards-final-qualification.php",
+          "info": true
+        },
+        {
+          "key": "rmb-ask",
+          "source": "rmb_collectibles · ponudbena cena",
+          "value": 1.8,
+          "cur": "EUR",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "patrik-schick-fts25-fans-favourite-adrenalyn-wc26",
+    "name": "Patrik Schick (Fans' Favourite)",
+    "category": "sport",
+    "image": "images/cards/patrik-schick-fts25-fans-favourite-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 (Final Teams Set)",
+    "number": "FTS25",
+    "rarity": "Fans' Favourite",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Češka, Final Teams Set (Final Qualification Update). Cena je OCENA: prodanih prodaj nisem našla, to je najnižja ponudbena cena (Corinthian 0.70 £). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 0.84,
+    "refs": {
+      "static": [
+        {
+          "key": "corinthian-ask",
+          "source": "Corinthian Seller · ponudbena cena",
+          "value": 0.84,
+          "cur": "EUR",
+          "url": "https://www.corinthianseller.co.uk/adrenalyn-xl-wc-2026-cards-final-qualification.php",
+          "info": true
+        },
+        {
+          "key": "vendora-ask",
+          "source": "Vendora · ponudbena cena",
+          "value": 2.0,
+          "cur": "EUR",
+          "info": true,
+          "url": "https://vendora.eu"
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "hakan-calhanoglu-fts63-icon-adrenalyn-wc26",
+    "name": "Hakan Çalhanoğlu (Icon)",
+    "category": "sport",
+    "image": "images/cards/hakan-calhanoglu-fts63-icon-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 (Final Teams Set)",
+    "number": "FTS63",
+    "rarity": "Icon",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Turčija, Final Teams Set (Final Qualification Update). Cena je OCENA: prodanih prodaj nisem našla, to je najnižja ponudbena cena (Corinthian 0.70 £). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 0.84,
+    "refs": {
+      "static": [
+        {
+          "key": "corinthian-ask",
+          "source": "Corinthian Seller · ponudbena cena",
+          "value": 0.84,
+          "cur": "EUR",
+          "url": "https://www.corinthianseller.co.uk/adrenalyn-xl-wc-2026-cards-final-qualification.php",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "tomas-soucek-fts77-power-up-adrenalyn-wc26",
+    "name": "Tomáš Souček (Power-Up, Midfield Maestro)",
+    "category": "sport",
+    "image": "images/cards/tomas-soucek-fts77-power-up-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 (Final Teams Set)",
+    "number": "FTS77",
+    "rarity": "Power-Up (Midfield Maestro)",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Češka, Final Teams Set (Final Qualification Update). Cena je OCENA: prodanih prodaj nisem našla, to je najnižja ponudbena cena (Corinthian 0.60 £). Cena za FTS77 je ocena: na trgovini ni v ponudbi, vzeta je cena drugih Power-Up kartic iz istega kompleta (0,60 £). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 0.72,
+    "refs": {
+      "static": [
+        {
+          "key": "corinthian-ask",
+          "source": "Corinthian Seller · ponudbena cena",
+          "value": 0.72,
+          "cur": "EUR",
+          "url": "https://www.corinthianseller.co.uk/adrenalyn-xl-wc-2026-cards-final-qualification.php",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "cedric-bakambu-fts15-icon-adrenalyn-wc26",
+    "name": "Cédric Bakambu (Icon)",
+    "category": "sport",
+    "image": "images/cards/cedric-bakambu-fts15-icon-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 (Final Teams Set)",
+    "number": "FTS15",
+    "rarity": "Icon",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "DR Kongo, Final Teams Set (Final Qualification Update). Cena je OCENA: prodanih prodaj nisem našla, to je najnižja ponudbena cena (Corinthian 0.70 £). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 0.84,
+    "refs": {
+      "static": [
+        {
+          "key": "corinthian-ask",
+          "source": "Corinthian Seller · ponudbena cena",
+          "value": 0.84,
+          "cur": "EUR",
+          "url": "https://www.corinthianseller.co.uk/adrenalyn-xl-wc-2026-cards-final-qualification.php",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "chancel-mbemba-fts75-power-up-adrenalyn-wc26",
+    "name": "Chancel Mbemba (Power-Up, Defensive Rock)",
+    "category": "sport",
+    "image": "images/cards/chancel-mbemba-fts75-power-up-adrenalyn-wc26.jpg",
+    "imageSource": "user-photo",
+    "set": "Panini Adrenalyn XL FIFA World Cup 2026 (Final Teams Set)",
+    "number": "FTS75",
+    "rarity": "Power-Up (Defensive Rock)",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "DR Kongo, Final Teams Set (Final Qualification Update). Cena je OCENA: prodanih prodaj nisem našla, to je najnižja ponudbena cena (Corinthian 0.60 £). Slika je tvoja fotografija, ker kartice nisem našla na spletu.",
+    "value": 0.72,
+    "refs": {
+      "static": [
+        {
+          "key": "corinthian-ask",
+          "source": "Corinthian Seller · ponudbena cena",
+          "value": 0.72,
+          "cur": "EUR",
+          "url": "https://www.corinthianseller.co.uk/adrenalyn-xl-wc-2026-cards-final-qualification.php",
+          "info": true
+        }
+      ]
+    },
+    "addedAt": "2026-12-13"
   }
 ];
