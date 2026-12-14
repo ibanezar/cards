@@ -1659,5 +1659,137 @@ window.CARDS = [
       ]
     },
     "addedAt": "2026-12-13"
+  },
+  {
+    "id": "fezandipiti-ex-sv6a-038",
+    "name": "キチキギスex (Fezandipiti ex)",
+    "category": "pokemon",
+    "image": "images/cards/fezandipiti-ex-sv6a-038.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/3c9dc91428583f84e709bba7c8bd2e77f277b616a1fa104c397bf96ecd09ccb0/1600.jpg",
+    "set": "Night Wanderer (SV6a)",
+    "number": "038/064",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Zlobna, ex, 210 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV6a-038"
+      ],
+      "pc": "pokemon-japanese-night-wanderer/fezandipiti-ex-38"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "shroodle-m1l-072",
+    "name": "シルシュルー (Shroodle)",
+    "category": "pokemon",
+    "image": "images/cards/shroodle-m1l-072.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/rccvagegyqh2qr3b/1600.jpg",
+    "set": "Mega Brave (M1L)",
+    "number": "072/063",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Celotna ilustracija, zlobna.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M1L-072"
+      ],
+      "pc": "pokemon-japanese-mega-brave/shroodle-72"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "kingdra-ex-sv6a-012",
+    "name": "キングドラex (Kingdra ex)",
+    "category": "pokemon",
+    "image": "images/cards/kingdra-ex-sv6a-012.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/bf934c33accc7f1f4dd4e0699abc25580c905d2d2f69ed5c9ff5278b1bc1c847/1600.jpg",
+    "set": "Night Wanderer (SV6a)",
+    "number": "012/064",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Stage 2, voda, ex, 310 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV6a-012"
+      ],
+      "pc": "pokemon-japanese-night-wanderer/kingdra-ex-12"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "garchomp-v-s12a-109",
+    "name": "ガブリアスV (Garchomp V)",
+    "category": "pokemon",
+    "image": "images/cards/garchomp-v-s12a-109.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrmuvql5b7joe5o5h5/1600.jpg",
+    "set": "VSTAR Universe (S12a)",
+    "number": "109/172",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2022,
+    "qty": 1,
+    "notes": "Pokémon V, zmaj, 200 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "S12a-109"
+      ],
+      "pc": "pokemon-japanese-vstar-universe/garchomp-v-109"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "hops-trevenant-m2a-204",
+    "name": "ホップのオーロット (Hop's Trevenant)",
+    "category": "pokemon",
+    "image": "images/cards/hops-trevenant-m2a-204.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/q6sbbwnrktejf5da/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "204/193",
+    "rarity": "Art Rare (AR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Celotna ilustracija s trenerjem Hopom, psihična.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-204"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/hop%27s-trevenant-204"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "latias-ex-m2a-075",
+    "name": "ラティアスex (Latias ex)",
+    "category": "pokemon",
+    "image": "images/cards/latias-ex-m2a-075.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/xcrzdnhyli4ca35s/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "075/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Psihična, ex, 210 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-075"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/latias-ex-75"
+    },
+    "addedAt": "2026-12-14"
   }
 ];
