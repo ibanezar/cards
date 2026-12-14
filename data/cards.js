@@ -2055,5 +2055,577 @@ window.CARDS = [
       "pc": "pokemon-japanese-mega-dream-ex/reshiram-ex-29"
     },
     "addedAt": "2026-12-14"
+  },
+  {
+    "id": "terapagos-ex-m2a-145",
+    "name": "テラパゴスex (Terapagos ex)",
+    "category": "pokemon",
+    "image": "images/cards/terapagos-ex-m2a-145.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/vduymsfcl3nnbuv6/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "145/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 230 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-145"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/terapagos-ex-145"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "genesect-ex-m2a-119",
+    "name": "ゲノセクトex (Genesect ex)",
+    "category": "pokemon",
+    "image": "images/cards/genesect-ex-m2a-119.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/6u5rhrb47x27hvzy/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "119/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 220 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-119"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/genesect-ex-119"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "n-s-zoroark-ex-m2a-112",
+    "name": "Nのゾロアークex (N's Zoroark ex)",
+    "category": "pokemon",
+    "image": "images/cards/n-s-zoroark-ex-m2a-112.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/ebgsf6c5kesrxf2o/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "112/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 280 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-112"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/n%27s-zoroark-ex-112"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "galarian-obstagoon-m2a-209",
+    "name": "ガラル タチフサグマ (Galarian Obstagoon)",
+    "category": "pokemon",
+    "image": "images/cards/galarian-obstagoon-m2a-209.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/pwqldy5j2bbfqz3h/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "209/193",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Illustration Rare (AR), 170 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-209"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/galarian-obstagoon-209"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "dreepy-m2a-211",
+    "name": "ドラメシヤ (Dreepy)",
+    "category": "pokemon",
+    "image": "images/cards/dreepy-m2a-211.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dvyzwgm4cqz3ofig/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "211/193",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Illustration Rare (AR), 70 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-211"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/dreepy-211"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "ceruledge-ex-m2a-031",
+    "name": "ソウブレイズex (Ceruledge ex)",
+    "category": "pokemon",
+    "image": "images/cards/ceruledge-ex-m2a-031.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/mehg7u66m36sknfa/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "031/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 270 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-031"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/ceruledge-ex-31"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "n-s-point-up-m2a-214",
+    "name": "Nのポイントアップ (N's Point Up)",
+    "category": "pokemon",
+    "image": "images/cards/n-s-point-up-m2a-214.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/qvvp7tf56ukvqu5p/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "214/193",
+    "rarity": "Ultra Rare (SR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Ultra Rare (SR).",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-214"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/n%27s-pp-up-214"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "misdreavus-m2a-202",
+    "name": "ムウマ (Misdreavus)",
+    "category": "pokemon",
+    "image": "images/cards/misdreavus-m2a-202.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/s26ygsa43xalbmlu/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "202/193",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Illustration Rare (AR), 60 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-202"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/misdreavus-202"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "drakloak-m2a-212",
+    "name": "ドロンチ (Drakloak)",
+    "category": "pokemon",
+    "image": "images/cards/drakloak-m2a-212.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/ohyskw4infguggif/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "212/193",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Illustration Rare (AR), 90 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-212"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/drakloak-212"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "team-rocket-s-crobat-ex-m2a-101",
+    "name": "ロケット団のクロバットex (Team Rocket's Crobat ex)",
+    "category": "pokemon",
+    "image": "images/cards/team-rocket-s-crobat-ex-m2a-101.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/yghiweofjmk6y2yo/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "101/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 310 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-101"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/team-rocket%27s-crobat-ex-101"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "tyranitar-v-s5i-046",
+    "name": "バンギラスV (Tyranitar V)",
+    "category": "pokemon",
+    "image": "images/cards/tyranitar-v-s5i-046.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/klccwgnkxgj4iygt/1600.jpg",
+    "set": "Single Strike Master (S5I)",
+    "number": "046/070",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2021,
+    "qty": 1,
+    "notes": "Double Rare (RR), 230 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "S5I-046"
+      ],
+      "pc": "pokemon-japanese-single-strike-master/tyranitar-v-46"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "gourgeist-ex-m4-041",
+    "name": "パンプジンex (Gourgeist ex)",
+    "category": "pokemon",
+    "image": "images/cards/gourgeist-ex-m4-041.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7xiawvpwcfz3ufgs/1600.jpg",
+    "set": "Ninja Spinner (M4)",
+    "number": "041/083",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Double Rare (RR), 270 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M4-041"
+      ],
+      "pc": "pokemon-japanese-ninja-spinner/gourgeist-ex-41"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "sliggoo-m4-093",
+    "name": "ヌメイル (Sliggoo)",
+    "category": "pokemon",
+    "image": "images/cards/sliggoo-m4-093.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7vv2ssulvheyc55i/1600.jpg",
+    "set": "Ninja Spinner (M4)",
+    "number": "093/083",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Illustration Rare (AR), 90 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M4-093"
+      ],
+      "pc": "pokemon-japanese-ninja-spinner/sliggoo-93"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "dachsbun-ex-sv7-046",
+    "name": "バウッツェルex (Dachsbun ex)",
+    "category": "pokemon",
+    "image": "images/cards/dachsbun-ex-sv7-046.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/jrf2ghutzvhbse7o/1600.jpg",
+    "set": "Stellar Miracle (SV7)",
+    "number": "046/102",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Double Rare (RR), 250 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV7-046"
+      ],
+      "pc": "pokemon-japanese-stellar-miracle/dachsbun-ex-46"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "raikou-ex-m6-024",
+    "name": "ライコウex (Raikou ex)",
+    "category": "pokemon",
+    "image": "images/cards/raikou-ex-m6-024.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corry6lz2owpgdmjxx7c/1600.jpg",
+    "set": "Storm Emeralda (M6)",
+    "number": "024/076",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Double Rare (RR), 200 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M6-024"
+      ],
+      "pc": "pokemon-japanese-storm-emeralda/raikou-ex-24"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "yveltal-ex-m3-052",
+    "name": "イベルタルex (Yveltal ex)",
+    "category": "pokemon",
+    "image": "images/cards/yveltal-ex-m3-052.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/mm6gwefm4s4o6ai4/1600.jpg",
+    "set": "Nihil Zero (M3)",
+    "number": "052/080",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Double Rare (RR), 210 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M3-052"
+      ],
+      "pc": "pokemon-japanese-nihil-zero/yveltal-ex-52"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "hisuian-samurott-v-s12a-086",
+    "name": "ヒスイ ダイケンキV (Hisuian Samurott V)",
+    "category": "pokemon",
+    "image": "images/cards/hisuian-samurott-v-s12a-086.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7591bed0029adfeb7a3bb6f46f1f6afd1c339f2e8f3e3ea019ece843b6c30e6f/1600.jpg",
+    "set": "VSTAR Universe (S12a)",
+    "number": "086/172",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2022,
+    "qty": 1,
+    "notes": "Double Rare (RR), 220 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "S12a-086"
+      ],
+      "pc": "pokemon-japanese-vstar-universe/hisuian-samurott-v-86"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "wellspring-mask-ogerpon-ex-sv6-038",
+    "name": "オーガポン いどのめんex (Wellspring Mask Ogerpon ex)",
+    "category": "pokemon",
+    "image": "images/cards/wellspring-mask-ogerpon-ex-sv6-038.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/234da39f39b768955a20f29afe882d9ed8932428b3bd51db683ba4fb76cdaaf6/1600.jpg",
+    "set": "Mask of Change (SV6)",
+    "number": "038/101",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Double Rare (RR), 210 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV6-038"
+      ],
+      "pc": "pokemon-japanese-mask-of-change/wellspring-mask-ogerpon-ex-38"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "spiritomb-m1l-071",
+    "name": "ミカルゲ (Spiritomb)",
+    "category": "pokemon",
+    "image": "images/cards/spiritomb-m1l-071.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/frzwq4ftnvoxbar4/1600.jpg",
+    "set": "Mega Brave (M1L)",
+    "number": "071/063",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Illustration Rare (AR), 80 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M1L-071"
+      ],
+      "pc": "pokemon-japanese-mega-brave/spiritomb-71"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "yveltal-m1l-040",
+    "name": "イベルタル (Yveltal)",
+    "category": "pokemon",
+    "image": "images/cards/yveltal-m1l-040.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/yijgqmdigsuq3tca/1600.jpg",
+    "set": "Mega Brave (M1L)",
+    "number": "040/063",
+    "rarity": "Rare (R)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Rare (R), 110 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M1L-040"
+      ],
+      "pc": "pokemon-japanese-mega-brave/yveltal-40"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "alolan-vulpix-v-s11a-022",
+    "name": "アローラ ロコンV (Alolan Vulpix V)",
+    "category": "pokemon",
+    "image": "images/cards/alolan-vulpix-v-s11a-022.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/601255c8432485f5f51621ccdb6bb984c443c89938325314df4fa0c29cc8b7d2/1600.jpg",
+    "set": "Incandescent Arcana (S11a)",
+    "number": "022/068",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2022,
+    "qty": 1,
+    "notes": "Double Rare (RR), 190 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "S11a-022"
+      ],
+      "pc": "pokemon-japanese-incandescent-arcana/alolan-vulpix-v-22"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "reshiram-v-s11a-015",
+    "name": "レシラムV (Reshiram V)",
+    "category": "pokemon",
+    "image": "images/cards/reshiram-v-s11a-015.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/48bf15f8713c20f3aca0bd2c5ad797c8189f07bd34315696046d7d479a1dbdfb/1600.jpg",
+    "set": "Incandescent Arcana (S11a)",
+    "number": "015/068",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2022,
+    "qty": 1,
+    "notes": "Double Rare (RR), 220 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "S11a-015"
+      ],
+      "pc": "pokemon-japanese-incandescent-arcana/reshiram-v-15"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "lillie-s-clefairy-ex-sv9-033",
+    "name": "リーリエのピッピex (Lillie's Clefairy ex)",
+    "category": "pokemon",
+    "image": "images/cards/lillie-s-clefairy-ex-sv9-033.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/in5m7flqfhhlll6x/1600.jpg",
+    "set": "Battle Partners (SV9)",
+    "number": "033/100",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 190 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV9-033"
+      ],
+      "pc": "pokemon-japanese-battle-partners/lillie%27s-clefairy-ex-33"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "whimsicott-ex-sv11w-005",
+    "name": "エルフーンex (Whimsicott ex)",
+    "category": "pokemon",
+    "image": "images/cards/whimsicott-ex-sv11w-005.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/75tauq6gzgszaohn/1600.jpg",
+    "set": "White Flare (SV11W)",
+    "number": "005/086",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 230 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV11W-005"
+      ],
+      "pc": "pokemon-japanese-white-flare/whimsicott-ex-5"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "reshiram-ex-sv11w-017",
+    "name": "レシラムex (Reshiram ex)",
+    "category": "pokemon",
+    "image": "images/cards/reshiram-ex-sv11w-017.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/egdqe377ewvoxpbd/1600.jpg",
+    "set": "White Flare (SV11W)",
+    "number": "017/086",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 230 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV11W-017"
+      ],
+      "pc": "pokemon-japanese-white-flare/reshiram-ex-17"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "zekrom-ex-sv11b-037",
+    "name": "ゼクロムex (Zekrom ex)",
+    "category": "pokemon",
+    "image": "images/cards/zekrom-ex-sv11b-037.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/ngfdybh72svv7iwn/1600.jpg",
+    "set": "Black Bolt (SV11B)",
+    "number": "037/086",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Double Rare (RR), 230 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV11B-037"
+      ],
+      "pc": "pokemon-japanese-black-bolt/zekrom-ex-37"
+    },
+    "addedAt": "2026-12-14"
   }
 ];
