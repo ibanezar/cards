@@ -1813,5 +1813,247 @@ window.CARDS = [
       "pc": "pokemon-japanese-abyss-eye/toucannon-92"
     },
     "addedAt": "2026-12-14"
+  },
+  {
+    "id": "rotom-ex-m2-029",
+    "name": "ロトムex (Rotom ex)",
+    "category": "pokemon",
+    "image": "images/cards/rotom-ex-m2-029.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/wnfnh4w3sjyo3cqr/1600.jpg",
+    "set": "Inferno X (M2)",
+    "number": "029/080",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Električna, ex, 190 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2-029"
+      ],
+      "pc": "pokemon-japanese-inferno-x/rotom-ex-29"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "mega-dragalge-ex-m4-063",
+    "name": "メガドラミドロex (Mega Dragalge ex)",
+    "category": "pokemon",
+    "image": "images/cards/mega-dragalge-ex-m4-063.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/vm3ulgoqy77kh4kz/1600.jpg",
+    "set": "Ninja Spinner (M4)",
+    "number": "063/083",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Mega razvoj, strup, 330 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M4-063"
+      ],
+      "pc": "pokemon-japanese-ninja-spinner/mega-dragalge-ex-63"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "decidueye-ex-m3-012",
+    "name": "ジュナイパーex (Decidueye ex)",
+    "category": "pokemon",
+    "image": "images/cards/decidueye-ex-m3-012.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/c2gdejyigzu6iia2/1600.jpg",
+    "set": "Nihil Zero (M3)",
+    "number": "012/080",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Stage 2, trava, ex, 320 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M3-012"
+      ],
+      "pc": "pokemon-japanese-nihil-zero/decidueye-ex-12"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "hydrapple-ex-sv7-012",
+    "name": "カミツオロチex (Hydrapple ex)",
+    "category": "pokemon",
+    "image": "images/cards/hydrapple-ex-sv7-012.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/ajhijvkswbsf4nmm/1600.jpg",
+    "set": "Stellar Miracle (SV7)",
+    "number": "012/102",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Stage 2, trava, ex, 330 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV7-012"
+      ],
+      "pc": "pokemon-japanese-stellar-miracle/hydrapple-ex-12"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "walking-wake-ex-sv8a-049",
+    "name": "ウネルミナモex (Walking Wake ex)",
+    "category": "pokemon",
+    "image": "images/cards/walking-wake-ex-sv8a-049.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/mqmmyij6lemks4dg/1600.jpg",
+    "set": "Terastal Festival ex (SV8a)",
+    "number": "049/187",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Antična, voda, ex, 220 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV8a-049"
+      ],
+      "pc": "pokemon-japanese-terastal-festival/walking-wake-ex-49"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "magmortar-m6-079",
+    "name": "ブーバーン (Magmortar)",
+    "category": "pokemon",
+    "image": "images/cards/magmortar-m6-079.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corruo2mpr4bunutvdpp/1600.jpg",
+    "set": "Storm Emeralda (M6)",
+    "number": "079/076",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Celotna ilustracija, ogenj.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M6-079"
+      ],
+      "pc": "pokemon-japanese-storm-emeralda/magmortar-79"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "cobalion-ex-m4-062",
+    "name": "コバルオンex (Cobalion ex)",
+    "category": "pokemon",
+    "image": "images/cards/cobalion-ex-m4-062.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/kwtaax3vilwdud4s/1600.jpg",
+    "set": "Ninja Spinner (M4)",
+    "number": "062/083",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Jeklena, ex, 210 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M4-062"
+      ],
+      "pc": "pokemon-japanese-ninja-spinner/cobalion-ex-62"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "raging-bolt-ex-sv8a-124",
+    "name": "タケルライコex (Raging Bolt ex)",
+    "category": "pokemon",
+    "image": "images/cards/raging-bolt-ex-sv8a-124.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/a3zhn53uaqlrodrb/1600.jpg",
+    "set": "Terastal Festival ex (SV8a)",
+    "number": "124/187",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2024,
+    "qty": 1,
+    "notes": "Antična, zmaj, ex, 240 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "SV8a-124"
+      ],
+      "pc": "pokemon-japanese-terastal-festival/raging-bolt-ex-124"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "yanmega-ex-m2a-003",
+    "name": "メガヤンマex (Yanmega ex)",
+    "category": "pokemon",
+    "image": "images/cards/yanmega-ex-m2a-003.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/cvxln6qmzfshwkth/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "003/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 1, trava, ex, 280 HP. Japonsko ime メガヤンマ je Yanmega (ni mega razvoj).",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-003"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/yanmega-ex-3"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "beedrill-ex-m4-003",
+    "name": "スピアーex (Beedrill ex)",
+    "category": "pokemon",
+    "image": "images/cards/beedrill-ex-m4-003.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/jmibmvsxipienru6/1600.jpg",
+    "set": "Ninja Spinner (M4)",
+    "number": "003/083",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Stage 2, trava, ex, 310 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M4-003"
+      ],
+      "pc": "pokemon-japanese-ninja-spinner/beedrill-ex-3"
+    },
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "reshiram-ex-m2a-029",
+    "name": "レシラムex (Reshiram ex)",
+    "category": "pokemon",
+    "image": "images/cards/reshiram-ex-m2a-029.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/2dhfuandolgs4g4y/1600.jpg",
+    "set": "Mega Dream ex (M2a)",
+    "number": "029/193",
+    "rarity": "Double Rare (RR)",
+    "lang": "JA",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Ogenj, ex, 230 HP.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M2a-029"
+      ],
+      "pc": "pokemon-japanese-mega-dream-ex/reshiram-ex-29"
+    },
+    "addedAt": "2026-12-14"
   }
 ];
