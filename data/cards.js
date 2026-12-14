@@ -1791,5 +1791,27 @@ window.CARDS = [
       "pc": "pokemon-japanese-mega-dream-ex/latias-ex-75"
     },
     "addedAt": "2026-12-14"
+  },
+  {
+    "id": "toucannon-m5-092",
+    "name": "ドデカバシ (Toucannon)",
+    "category": "pokemon",
+    "image": "images/cards/toucannon-m5-092.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/etkcjguvewjzltbo/1600.jpg",
+    "set": "Abyss Eye (M5)",
+    "number": "092/081",
+    "rarity": "Illustration Rare (AR)",
+    "lang": "JA",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Stage 2, brezbarvna, celotna ilustracija.",
+    "refs": {
+      "tcgdex": [
+        "ja",
+        "M5-092"
+      ],
+      "pc": "pokemon-japanese-abyss-eye/toucannon-92"
+    },
+    "addedAt": "2026-12-14"
   }
 ];
