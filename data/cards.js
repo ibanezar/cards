@@ -2627,5 +2627,236 @@ window.CARDS = [
       "pc": "pokemon-japanese-black-bolt/zekrom-ex-37"
     },
     "addedAt": "2026-12-14"
+  },
+  {
+    "id": "expurrely-happiness-amde-017",
+    "name": "Expurrely Happiness",
+    "category": "yugioh",
+    "image": "images/cards/expurrely-happiness-amde-017.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/fe00c56f1182ab240849a1127065a6a8ce2a66b4d505b52d893f8141f40fe0a6/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/fe00c56f1182ab240849a1127065a6a8ce2a66b4d505b52d893f8141f40fe0a6/1600.jpg",
+    "set": "Amazing Defenders",
+    "number": "AMDE-EN017",
+    "rarity": "Collector's Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2020,
+    "qty": 1,
+    "notes": "Xyz, Fairy, LIGHT, rang 7. Rarost določena po fotografiji (lahko tudi Super Rare).",
+    "refs": {
+      "ygo": "Expurrely Happiness",
+      "pc": "yugioh-amazing-defenders/expurrely-happiness-amde-en017"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "yubel-loving-defender-forever-mp25-001",
+    "name": "Yubel - The Loving Defender Forever",
+    "category": "yugioh",
+    "image": "images/cards/yubel-loving-defender-forever-mp25-001.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/4uncudb47fqgeqhw/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/4uncudb47fqgeqhw/1600.jpg",
+    "set": "2025 Mega-Pack Tin",
+    "number": "MP25-EN001",
+    "rarity": "Starlight Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Fusion, Fiend, DARK.",
+    "refs": {
+      "ygo": "Yubel - The Loving Defender Forever",
+      "pc": "yugioh-2025-mega-pack-tin/yubel-the-loving-defender-forever-mp25-en001"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "veidos-eruption-dragon-mp25-175",
+    "name": "Veidos the Eruption Dragon of Extinction",
+    "category": "yugioh",
+    "image": "images/cards/veidos-eruption-dragon-mp25-175.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/zucv5gbiykatifk6/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/zucv5gbiykatifk6/1600.jpg",
+    "set": "2025 Mega-Pack Tin",
+    "number": "MP25-EN175",
+    "rarity": "Ultra Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Pyro, DARK, 2800 ATK.",
+    "refs": {
+      "ygo": "Veidos the Eruption Dragon of Extinction",
+      "pc": "yugioh-2025-mega-pack-tin/veidos-the-eruption-dragon-of-extinction-mp25-en175"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "fire-king-courtier-ulcanix-mp25-262",
+    "name": "Fire King Courtier Ulcanix",
+    "category": "yugioh",
+    "image": "images/cards/fire-king-courtier-ulcanix-mp25-262.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/mlcbxesl4r72bnya/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/mlcbxesl4r72bnya/1600.jpg",
+    "set": "2025 Mega-Pack Tin",
+    "number": "MP25-EN262",
+    "rarity": "Ultra Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Winged Beast, FIRE.",
+    "refs": {
+      "ygo": "Fire King Courtier Ulcanix",
+      "pc": "yugioh-2025-mega-pack-tin/fire-king-courtier-ulcanix-mp25-en262"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "legendary-fire-king-ponix-mp25-048",
+    "name": "Legendary Fire King Ponix",
+    "category": "yugioh",
+    "image": "images/cards/legendary-fire-king-ponix-mp25-048.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/3ishglmhtekcirga/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/3ishglmhtekcirga/1600.jpg",
+    "set": "2025 Mega-Pack Tin",
+    "number": "MP25-EN048",
+    "rarity": "Starlight Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Winged Beast, FIRE.",
+    "refs": {
+      "ygo": "Legendary Fire King Ponix",
+      "pc": "yugioh-2025-mega-pack-tin/legendary-fire-king-ponix-mp25-en048"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "mementomictlan-tecuhtlica-mp25-010",
+    "name": "Mementomictlan Tecuhtlica - Creation King",
+    "category": "yugioh",
+    "image": "images/cards/mementomictlan-tecuhtlica-mp25-010.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dxdpjecm55z5yzxd/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dxdpjecm55z5yzxd/1600.jpg",
+    "set": "2025 Mega-Pack Tin",
+    "number": "MP25-EN010",
+    "rarity": "Starlight Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Fusion, Illusion, EARTH.",
+    "refs": {
+      "ygo": "Mementomictlan Tecuhtlica - Creation King",
+      "pc": "yugioh-2025-mega-pack-tin/mementomictlan-tecuhtlica-creation-king-mp25-en010"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "astellar-of-the-white-forest-mp25-079",
+    "name": "Astellar of the White Forest",
+    "category": "yugioh",
+    "image": "images/cards/astellar-of-the-white-forest-mp25-079.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/blylwgejqxj26hxu/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/blylwgejqxj26hxu/1600.jpg",
+    "set": "2025 Mega-Pack Tin",
+    "number": "MP25-EN079",
+    "rarity": "Prismatic Secret Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Spellcaster, LIGHT.",
+    "refs": {
+      "ygo": "Astellar of the White Forest",
+      "pc": "yugioh-2025-mega-pack-tin/astellar-of-the-white-forest-mp25-en079"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "primite-lordly-lode-blmm-172",
+    "name": "Primite Lordly Lode",
+    "category": "yugioh",
+    "image": "images/cards/primite-lordly-lode-blmm-172.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/2q4i55eywmcpoqfj/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/2q4i55eywmcpoqfj/1600.jpg",
+    "set": "Battles of Legend: Monster Mayhem",
+    "number": "BLMM-EN172",
+    "rarity": "Secret Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2023,
+    "qty": 1,
+    "notes": "Spell (Normal).",
+    "refs": {
+      "ygo": "Primite Lordly Lode",
+      "pc": "yugioh-battles-of-legend-monster-mayhem/primite-lordly-lode-blmm-en172"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "jurrac-meteor-blmm-150",
+    "name": "Jurrac Meteor",
+    "category": "yugioh",
+    "image": "images/cards/jurrac-meteor-blmm-150.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7etdc2n7jfm3v6hq/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7etdc2n7jfm3v6hq/1600.jpg",
+    "set": "Battles of Legend: Monster Mayhem",
+    "number": "BLMM-EN150",
+    "rarity": "Secret Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2023,
+    "qty": 1,
+    "notes": "Synchro, Dinosaur, FIRE.",
+    "refs": {
+      "ygo": "Jurrac Meteor",
+      "pc": "yugioh-battles-of-legend-monster-mayhem/jurrac-meteor-blmm-en150"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "artifact-lancea-blmm-125",
+    "name": "Artifact Lancea",
+    "category": "yugioh",
+    "image": "images/cards/artifact-lancea-blmm-125.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/kchhsz6ae3i6isao/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/kchhsz6ae3i6isao/1600.jpg",
+    "set": "Battles of Legend: Monster Mayhem",
+    "number": "BLMM-EN125",
+    "rarity": "Secret Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2023,
+    "qty": 1,
+    "notes": "Fairy, LIGHT.",
+    "refs": {
+      "ygo": "Artifact Lancea",
+      "pc": "yugioh-battles-of-legend-monster-mayhem/artifact-lancea-blmm-en125"
+    },
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "ojama-trio-blmm-010",
+    "name": "Ojama Trio",
+    "category": "yugioh",
+    "image": "images/cards/ojama-trio-blmm-010.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7ldgogajiy4ztj6k/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/7ldgogajiy4ztj6k/1600.jpg",
+    "set": "Battles of Legend: Monster Mayhem",
+    "number": "BLMM-EN010",
+    "rarity": "Secret Rare",
+    "lang": "EN",
+    "edition": "1st Edition",
+    "year": 2023,
+    "qty": 1,
+    "notes": "Trap (Normal).",
+    "refs": {
+      "ygo": "Ojama Trio",
+      "pc": "yugioh-battles-of-legend-monster-mayhem/ojama-trio-blmm-en010"
+    },
+    "addedAt": "2026-12-18"
   }
 ];
