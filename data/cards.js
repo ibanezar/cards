@@ -2858,5 +2858,23 @@ window.CARDS = [
       "pc": "yugioh-battles-of-legend-monster-mayhem/ojama-trio-blmm-en010"
     },
     "addedAt": "2026-12-18"
+  },
+  {
+    "id": "federico-valverde-extra-gold-wc26",
+    "name": "Federico Valverde (Extra Sticker, Gold)",
+    "category": "sport",
+    "image": "images/cards/federico-valverde-extra-gold-wc26.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrjz6wh5hicq435nzn/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/corrjz6wh5hicq435nzn/1600.jpg",
+    "set": "Panini FIFA World Cup 2026 Sticker Collection Extra",
+    "rarity": "Extra Sticker Gold",
+    "lang": "EN",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Nalepka Extra Sticker, zlata različica, Urugvaj. Cena temelji na eni sami prodaji (eBay, junij 2026), zato je groba ocena.",
+    "refs": {
+      "pc": "soccer-cards-2026-panini-fifa-world-cup-sticker-collection-extra/federico-valverde-gold"
+    },
+    "addedAt": "2026-12-19"
   }
 ];
