@@ -6,7 +6,7 @@ Viri (po poljih  refs  v data/cards.js):
   ygo     – Yu-Gi-Oh!: Cardmarket, TCGplayer + ponudbe eBay/Amazon/CoolStuffInc  db.ygoprodeck.com
   pc      – PriceCharting (negradirana, USD), po izdaji                      www.pricecharting.com
   oj      – OnlyJody (evropska trgovina z japonskimi karticami, cena v EUR)   www.onlyjody.com
-            razpoložljiva cena šteje v povprečje, razprodana je samo informativna (info)
+            trgovina je prodajalec (ponudbena cena), zato je samo informativna in ne šteje v povprečje
 Tečaj dolar–evro: ECB (www.ecb.europa.eu). Brez tečaja ostane prejšnji.
 
 Če vir ne odgovori, ostane prejšnja cena tistega vira (ne izgine).
@@ -150,16 +150,14 @@ def from_pc(path):
 
 def from_oj(handle):
     """Cena izdelka v trgovini OnlyJody (JSON izdelka, cene so v centih). Najnižja cena med različicami stanja.
-    Razprodana kartica ni nakupljiva po tej ceni: je informativna in ne gre v povprečje."""
+    Ponudbena cena prodajalca: vedno informativna (info), ne gre v povprečje. Razprodano je označeno v imenu vira."""
     url = "https://www.onlyjody.com/products/" + handle
     d = json.loads(get(url + ".js"))
     v = money(d.get("price"))
     if not v:
         return []
     e = {"key": "onlyjody", "source": "OnlyJody · cena trgovine" + ("" if d.get("available") else " (razprodano)"),
-         "value": round(v / 100, 2), "cur": "EUR", "url": url}
-    if not d.get("available"):
-        e["info"] = True
+         "value": round(v / 100, 2), "cur": "EUR", "url": url, "info": True}
     return [e]
 
 

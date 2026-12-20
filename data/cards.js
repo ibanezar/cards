@@ -13,7 +13,7 @@
  *   wish             – true = na seznamu želja (ne šteje v zbirko)
  *   refs             – od kod osvežujemo cene: { tcgdex: [jezik, id], ygo: "ime", pc: "pot na PriceCharting",
  *                      cardLevelInfo: true = Cardmarket/TCGplayer sta za najcenejšo izdajo in ne štejeta v povprečje }
- *   refs.oj          – ročaj izdelka v trgovini OnlyJody (onlyjody.com/products/<ročaj>), cena trgovine v EUR
+ *   refs.oj          – ročaj izdelka v trgovini OnlyJody (onlyjody.com/products/<ročaj>), ponudbena cena trgovine v EUR (informativna, ne šteje v povprečje)
  *   value            – ročna ocena v EUR, če kartica nima virov cen
  */
 // Ocena vpliva stanja na ceno (viri cen veljajo za kartice v dobrem stanju, NM). Ocena, ne obračun.
