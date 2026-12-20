@@ -5,6 +5,8 @@ Viri (po poljih  refs  v data/cards.js):
   tcgdex  – Pokémon: Cardmarket (trend, EUR) + TCGplayer (market, USD)      api.tcgdex.net
   ygo     – Yu-Gi-Oh!: Cardmarket, TCGplayer + ponudbe eBay/Amazon/CoolStuffInc  db.ygoprodeck.com
   pc      – PriceCharting (negradirana, USD), po izdaji                      www.pricecharting.com
+  oj      – OnlyJody (evropska trgovina z japonskimi karticami, cena v EUR)   www.onlyjody.com
+            razpoložljiva cena šteje v povprečje, razprodana je samo informativna (info)
 Tečaj dolar–evro: ECB (www.ecb.europa.eu). Brez tečaja ostane prejšnji.
 
 Če vir ne odgovori, ostane prejšnja cena tistega vira (ne izgine).
@@ -146,12 +148,28 @@ def from_pc(path):
              "cur": "USD", "url": url}]
 
 
+def from_oj(handle):
+    """Cena izdelka v trgovini OnlyJody (JSON izdelka, cene so v centih). Najnižja cena med različicami stanja.
+    Razprodana kartica ni nakupljiva po tej ceni: je informativna in ne gre v povprečje."""
+    url = "https://www.onlyjody.com/products/" + handle
+    d = json.loads(get(url + ".js"))
+    v = money(d.get("price"))
+    if not v:
+        return []
+    e = {"key": "onlyjody", "source": "OnlyJody · cena trgovine" + ("" if d.get("available") else " (razprodano)"),
+         "value": round(v / 100, 2), "cur": "EUR", "url": url}
+    if not d.get("available"):
+        e["info"] = True
+    return [e]
+
+
 def refresh_card(c, prev_list):
     refs = c.get("refs") or {}
     fresh, errors = [], []
     for name, fn in (("tcgdex", lambda: from_tcgdex(*refs["tcgdex"])),
                      ("ygo", lambda: from_ygo(refs["ygo"], refs.get("cardLevelInfo", False))),
-                     ("pc", lambda: from_pc(refs["pc"]))):
+                     ("pc", lambda: from_pc(refs["pc"])),
+                     ("oj", lambda: from_oj(refs["oj"]))):
         if name not in refs:
             continue
         try:

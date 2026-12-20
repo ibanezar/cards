@@ -13,6 +13,7 @@
  *   wish             – true = na seznamu želja (ne šteje v zbirko)
  *   refs             – od kod osvežujemo cene: { tcgdex: [jezik, id], ygo: "ime", pc: "pot na PriceCharting",
  *                      cardLevelInfo: true = Cardmarket/TCGplayer sta za najcenejšo izdajo in ne štejeta v povprečje }
+ *   refs.oj          – ročaj izdelka v trgovini OnlyJody (onlyjody.com/products/<ročaj>), cena trgovine v EUR
  *   value            – ročna ocena v EUR, če kartica nima virov cen
  */
 // Ocena vpliva stanja na ceno (viri cen veljajo za kartice v dobrem stanju, NM). Ocena, ne obračun.
@@ -80,7 +81,8 @@ window.CARDS = [
     year: 2023,
     qty: 1,
     notes: "Celotna ilustracija, psihična.",
-    refs: {"tcgdex": ["ja", "SV1V-095"], "pc": "pokemon-japanese-violet-ex/banette-ex-95"},
+    refs: {
+      oj: "banette-ex-sv1v-095-078-sr","tcgdex": ["ja", "SV1V-095"], "pc": "pokemon-japanese-violet-ex/banette-ex-95"},
     addedAt: "2026-12-12"
   },
   {
@@ -112,7 +114,8 @@ window.CARDS = [
     year: 2025,
     qty: 1,
     notes: "Mega Evolution ex, psihična.",
-    refs: {"tcgdex": ["ja", "M1S-042"], "pc": "pokemon-japanese-mega-symphonia/mega-gardevoir-ex-42"},
+    refs: {
+      oj: "mega-gardevoir-ex-m1s-042-063-rr","tcgdex": ["ja", "M1S-042"], "pc": "pokemon-japanese-mega-symphonia/mega-gardevoir-ex-42"},
     addedAt: "2026-12-12"
   },
   {
@@ -865,6 +868,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Stage 2, ogenj, holo.",
     "refs": {
+      "oj": "ethans-typhlosion-sv9a-017-063-r",
       "tcgdex": [
         "ja",
         "SV9a-017"
@@ -1674,6 +1678,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Zlobna, ex, 210 HP.",
     "refs": {
+      "oj": "fezandipiti-ex-sv6a-038-064-rr",
       "tcgdex": [
         "ja",
         "SV6a-038"
@@ -1696,6 +1701,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Celotna ilustracija, zlobna.",
     "refs": {
+      "oj": "shroodle-m1l-072-063-ar",
       "tcgdex": [
         "ja",
         "M1L-072"
@@ -1718,6 +1724,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Stage 2, voda, ex, 310 HP.",
     "refs": {
+      "oj": "kingdra-ex-sv6a-012-064-rr",
       "tcgdex": [
         "ja",
         "SV6a-012"
@@ -1740,6 +1747,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Pokémon V, zmaj, 200 HP.",
     "refs": {
+      "oj": "garchomp-v-s12a-109-172-rr",
       "tcgdex": [
         "ja",
         "S12a-109"
@@ -1762,6 +1770,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Celotna ilustracija s trenerjem Hopom, psihična.",
     "refs": {
+      "oj": "hops-trevenant-m2a-204-193-ar",
       "tcgdex": [
         "ja",
         "M2a-204"
@@ -1806,6 +1815,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Stage 2, brezbarvna, celotna ilustracija.",
     "refs": {
+      "oj": "toucannon-m5-092-081-ar",
       "tcgdex": [
         "ja",
         "M5-092"
@@ -1872,6 +1882,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Stage 2, trava, ex, 320 HP.",
     "refs": {
+      "oj": "decidueye-ex-m3-012-080-rr",
       "tcgdex": [
         "ja",
         "M3-012"
@@ -1894,6 +1905,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Stage 2, trava, ex, 330 HP.",
     "refs": {
+      "oj": "hydrapple-ex-sv7-012-102-rr",
       "tcgdex": [
         "ja",
         "SV7-012"
@@ -1916,6 +1928,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Antična, voda, ex, 220 HP.",
     "refs": {
+      "oj": "walking-wake-ex-sv8a-049-187-rr",
       "tcgdex": [
         "ja",
         "SV8a-049"
@@ -1938,6 +1951,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Celotna ilustracija, ogenj.",
     "refs": {
+      "oj": "magmortar-m6-079-076-ar",
       "tcgdex": [
         "ja",
         "M6-079"
@@ -1960,6 +1974,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Jeklena, ex, 210 HP.",
     "refs": {
+      "oj": "cobalion-ex-m4-062-083-rr",
       "tcgdex": [
         "ja",
         "M4-062"
@@ -2004,6 +2019,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Stage 1, trava, ex, 280 HP. Japonsko ime メガヤンマ je Yanmega (ni mega razvoj).",
     "refs": {
+      "oj": "yanmega-ex-m2a-003-193-rr",
       "tcgdex": [
         "ja",
         "M2a-003"
@@ -2048,6 +2064,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Ogenj, ex, 230 HP.",
     "refs": {
+      "oj": "reshiram-ex-m2a-029-193-rr",
       "tcgdex": [
         "ja",
         "M2a-029"
@@ -2070,6 +2087,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 230 HP.",
     "refs": {
+      "oj": "terapagos-ex-m2a-145-193-rr",
       "tcgdex": [
         "ja",
         "M2a-145"
@@ -2114,6 +2132,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 280 HP.",
     "refs": {
+      "oj": "ns-zoroark-ex-m2a-112-193-rr",
       "tcgdex": [
         "ja",
         "M2a-112"
@@ -2136,6 +2155,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Illustration Rare (AR), 170 HP.",
     "refs": {
+      "oj": "galarian-obstagoon-m2a-209-193-ar",
       "tcgdex": [
         "ja",
         "M2a-209"
@@ -2158,6 +2178,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Illustration Rare (AR), 70 HP.",
     "refs": {
+      "oj": "dreepy-m2a-211-193-ar",
       "tcgdex": [
         "ja",
         "M2a-211"
@@ -2180,6 +2201,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 270 HP.",
     "refs": {
+      "oj": "ceruledge-ex-m2a-031-193-rr",
       "tcgdex": [
         "ja",
         "M2a-031"
@@ -2224,6 +2246,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Illustration Rare (AR), 60 HP.",
     "refs": {
+      "oj": "misdreavus-m2a-202-193-ar",
       "tcgdex": [
         "ja",
         "M2a-202"
@@ -2246,6 +2269,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Illustration Rare (AR), 90 HP.",
     "refs": {
+      "oj": "drakloak-m2a-212-193-ar",
       "tcgdex": [
         "ja",
         "M2a-212"
@@ -2268,6 +2292,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 310 HP.",
     "refs": {
+      "oj": "team-rockets-crobat-ex-m2a-101-193-rr",
       "tcgdex": [
         "ja",
         "M2a-101"
@@ -2290,6 +2315,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 230 HP.",
     "refs": {
+      "oj": "tyranitar-v-s5i-046-070-rr",
       "tcgdex": [
         "ja",
         "S5I-046"
@@ -2334,6 +2360,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Illustration Rare (AR), 90 HP.",
     "refs": {
+      "oj": "sliggoo-m4-093-083-ar",
       "tcgdex": [
         "ja",
         "M4-093"
@@ -2356,6 +2383,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 250 HP.",
     "refs": {
+      "oj": "dachsbun-ex-sv7-046-102-rr",
       "tcgdex": [
         "ja",
         "SV7-046"
@@ -2444,6 +2472,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 210 HP.",
     "refs": {
+      "oj": "wellspring-mask-ogerpon-ex-sv6-038-101-rr",
       "tcgdex": [
         "ja",
         "SV6-038"
@@ -2466,6 +2495,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Illustration Rare (AR), 80 HP.",
     "refs": {
+      "oj": "spiritomb-m1l-071-063-ar",
       "tcgdex": [
         "ja",
         "M1L-071"
@@ -2510,6 +2540,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 190 HP.",
     "refs": {
+      "oj": "alolan-vulpix-v-s11a-022-068-rr",
       "tcgdex": [
         "ja",
         "S11a-022"
@@ -2532,6 +2563,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 220 HP.",
     "refs": {
+      "oj": "reshiram-v-s11a-015-068-rr",
       "tcgdex": [
         "ja",
         "S11a-015"
@@ -2554,6 +2586,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 190 HP.",
     "refs": {
+      "oj": "lillies-clefairy-ex-sv9-033-100-rr",
       "tcgdex": [
         "ja",
         "SV9-033"
@@ -2576,6 +2609,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 230 HP.",
     "refs": {
+      "oj": "whimsicott-ex-sv11w-005-086-rr",
       "tcgdex": [
         "ja",
         "SV11W-005"
@@ -2598,6 +2632,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 230 HP.",
     "refs": {
+      "oj": "reshiram-ex-sv11w-017-086-rr",
       "tcgdex": [
         "ja",
         "SV11W-017"
@@ -2620,6 +2655,7 @@ window.CARDS = [
     "qty": 1,
     "notes": "Double Rare (RR), 230 HP.",
     "refs": {
+      "oj": "zekrom-ex-sv11b-037-086-rr",
       "tcgdex": [
         "ja",
         "SV11B-037"
