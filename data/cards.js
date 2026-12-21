@@ -2912,5 +2912,61 @@ window.CARDS = [
       "pc": "soccer-cards-2026-panini-fifa-world-cup-sticker-collection-extra/federico-valverde-gold"
     },
     "addedAt": "2026-12-19"
+  },
+  {
+    "id": "rhyhorn-151c-111-reverse",
+    "name": "独角犀牛 (Rhyhorn)",
+    "category": "pokemon",
+    "image": "images/cards/rhyhorn-151c-111-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/osssewas7lpe7s73/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/osssewas7lpe7s73/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "111/151",
+    "rarity": "Common, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, fighting, 100 HP. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/rhyhorn-reverse-111",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 0.86,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "grimer-151c-088-reverse",
+    "name": "臭泥 (Grimer)",
+    "category": "pokemon",
+    "image": "images/cards/grimer-151c-088-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/wm3vwbfj7k6iuwhg/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/wm3vwbfj7k6iuwhg/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "088/151",
+    "rarity": "Common, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, dark, 80 HP. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/grimer-reverse-88",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 0.98,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
   }
 ];
