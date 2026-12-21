@@ -10,7 +10,7 @@ Viri (po poljih  refs  v data/cards.js):
 Tečaj dolar–evro: ECB (www.ecb.europa.eu). Brez tečaja ostane prejšnji.
 
 Če vir ne odgovori, ostane prejšnja cena tistega vira (ne izgine).
-Uporaba:  python3 tools/refresh_prices.py [--dry]
+Uporaba:  python3 tools/refresh_prices.py [--dry] [--only id1,id2]   (--only osveži samo naštete kartice, ostale ostanejo kot so)
 Potrebuje node (za branje cards.js); drugih paketov ne.
 """
 import json, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PRICES_JS = ROOT / "data" / "prices.js"
 UA = {"User-Agent": "Mozilla/5.0 (cards-app price refresh)"}
 DRY = "--dry" in sys.argv
+ONLY = None
+for _i, _a in enumerate(sys.argv):
+    if _a == "--only" and _i + 1 < len(sys.argv):
+        ONLY = set(sys.argv[_i + 1].split(","))
 FALLBACK_FX = 0.85
 
 
@@ -205,6 +209,10 @@ def main():
     prices, problems = {}, 0
     for c in cards:
         if not c.get("refs"):
+            continue
+        if ONLY is not None and c["id"] not in ONLY:
+            if prices_prev.get(c["id"]):
+                prices[c["id"]] = prices_prev[c["id"]]
             continue
         plist, errs = refresh_card(c, prices_prev.get(c["id"]))
         for e in errs:

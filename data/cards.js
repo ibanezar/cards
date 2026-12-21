@@ -3080,5 +3080,117 @@ window.CARDS = [
       ]
     },
     "addedAt": "2026-12-21"
+  },
+  {
+    "id": "squirtle-151c-007-reverse",
+    "name": "杰尼龟 (Squirtle)",
+    "category": "pokemon",
+    "image": "images/cards/squirtle-151c-007-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/fe6es632zwun3mh2/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/fe6es632zwun3mh2/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "007/151",
+    "rarity": "Common, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, water, 60 HP. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/squirtle-reverse-7",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 1.0,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "nidoking-151c-034-reverse",
+    "name": "尼多王 (Nidoking)",
+    "category": "pokemon",
+    "image": "images/cards/nidoking-151c-034-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/ja2umutyzmpeebgl/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/ja2umutyzmpeebgl/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "034/151",
+    "rarity": "Rare, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 2, darkness, 170 HP. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/nidoking-reverse-34",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 0.4,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "nidoran-m-151c-032-reverse",
+    "name": "尼多朗 (Nidoran♂)",
+    "category": "pokemon",
+    "image": "images/cards/nidoran-m-151c-032-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dg44l62jnnqcsbf6/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/dg44l62jnnqcsbf6/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "032/151",
+    "rarity": "Common, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, darkness, 60 HP. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/nidoran-reverse-32",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 0.51,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "raichu-151c-026-reverse",
+    "name": "雷丘 (Raichu)",
+    "category": "pokemon",
+    "image": "images/cards/raichu-151c-026-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/6utdk5ywspattvuv/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/6utdk5ywspattvuv/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "026/151",
+    "rarity": "Rare, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 1, lightning, 120 HP. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/raichu-reverse-26",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 1.42,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
   }
 ];
