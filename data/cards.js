@@ -2968,5 +2968,117 @@ window.CARDS = [
       ]
     },
     "addedAt": "2026-12-21"
+  },
+  {
+    "id": "fearow-151c-022-reverse",
+    "name": "大嘴雀 (Fearow)",
+    "category": "pokemon",
+    "image": "images/cards/fearow-151c-022-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/3km2k2b7qnorsscz/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/3km2k2b7qnorsscz/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "022/151",
+    "rarity": "Uncommon, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 1, colorless. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/fearow-reverse-22",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 0.26,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "zapdos-ex-151c-145",
+    "name": "闪电鸟ex (Zapdos ex)",
+    "category": "pokemon",
+    "image": "images/cards/zapdos-ex-151c-145.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/qn2hyd4cmbkmc4fb/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/qn2hyd4cmbkmc4fb/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "145/151",
+    "rarity": "Double Rare (RR)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Pokémon ex, lightning. Poenostavljena kitajščina. Navadna ex različica (št. 145); Super Rare #184 in Special Art #190 sta druga, dražja kartica.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/zapdos-ex-145",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 0.27,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "slowbro-151c-080-reverse",
+    "name": "呆壳兽 (Slowbro)",
+    "category": "pokemon",
+    "image": "images/cards/slowbro-151c-080-reverse.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/o2625ppsqcfp5de6/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/o2625ppsqcfp5de6/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "080/151",
+    "rarity": "Uncommon, Reverse Holo (Poké Ball)",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Stage 1, water. Poenostavljena kitajščina. Različica z vzorcem Poké Ball (po fotografiji); Cardmarket cena je po Sparkl, različica je izbrana po vrstnem redu zapisov.",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/slowbro-reverse-80",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 1.33,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "staryu-151c-166-shiny",
+    "name": "海星星 (Staryu)",
+    "category": "pokemon",
+    "image": "images/cards/staryu-151c-166-shiny.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/xjdfecwxet2bwrej/1600.jpg",
+    "imageSource": "https://storage.googleapis.com/images.pricecharting.com/xjdfecwxet2bwrej/1600.jpg",
+    "set": "Collect 151 (151C)",
+    "number": "166/151",
+    "rarity": "Shiny Rare",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "notes": "Basic, water. Poenostavljena kitajščina. Shiny različica (št. 166 od 151).",
+    "refs": {
+      "pc": "pokemon-chinese-151-collect/staryu-166",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · cena različice (prek Sparkl)",
+          "value": 1.27,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/collect-151-surprise-hope-journey-gathering/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-21"
   }
 ];
