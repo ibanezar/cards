@@ -98,7 +98,9 @@ povečava slike (tap), izvoz **JSON** (varnostna kopija lastnih vnosov), **CSV**
 Dnevno osvežen »blog«: kaj je zdaj *in*, kaj opazovati za nakup, kateri junaki so v trendu in kaj se dogaja s tvojo zbirko.
 Besedilo je sestavljeno **samodejno iz številk** (brez umetne inteligence) s `tools/daily_digest.py`; workflow *Dnevnik trga (blog)* ga zažene vsak dan (ali ročno v zavihku Actions).
 
-- **Viri:** strani setov na PriceCharting (ungraded cena, samo posamezne kartice; zaprti izdelki so izločeni). Sledeni seti so v `SETS` v skripti (nov set = ena vrstica).
-- **Sprememba:** primerjava z 1. v mesecu (PriceCharting objavlja mesečne točke); ko se nabere dnevni posnetek (`data/market-snap.json`), se uporabi sprememba zadnjih 7 dni.
-- **Razdelki:** »in« (rast do 60 %), »za pod drobnogled« (dražje kartice, ki so padle za vsaj 12 %), »previdno« (skok čez 60 %), junaki (povprečna sprememba kartic istega Pokémona ali igralca) in tvoja zbirka.
+- **Viri cen:** TCGdex (Pokémon: Cardmarket + TCGplayer) in YGOPRODeck (Yu-Gi-Oh!, najcenejša izdaja karte). PriceCharting strežnike GitHub od 22. 12. 2026 zavrača, zato ga dnevnik ne uporablja; cen športnih kartic v dnevniku ni.
+- **Novice:** viri RSS v `FEEDS` (naslov, kratek opis, povezava). **Izidi:** `data/releases.json`, ročno preverjeni datumi; pretečeni se skrijejo sami, nove je treba dodati.
+- **Sprememba:** zadnjih 7 dni proti zadnjim 30; tedensko povprečje in trend morata kazati isto smer, velja manjša sprememba (`change()`).
+- **Preizkus:** `python3 tools/tests/test_digest.py` (brez omrežja).
+- **Razdelki:** novice, izidi, utrip setov, »in« (rast do 40 %), do 15 €, »za pod drobnogled« (vsaj 10 € in padec vsaj 8 %), ceneje v Evropi, »previdno« (skok od 40 %), najnovejši set, junaki (vsaj 3 kartice), Yu-Gi-Oh! in tvoja zbirka.
 - **To ni priporočilo za nakup ali finančni nasvet.** Pri kartah z redkimi prodajami lahko eno dejanje premakne ceno.
