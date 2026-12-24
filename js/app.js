@@ -374,6 +374,61 @@ function priceRowsHtml(st, card) {
     <div class="price-avg"><span>Povprečje</span><span class="p-val">${eur.format(st.avg)}</span></div>${range}${infoRows}</div>`;
 }
 
+/* Več o ceni: povprečja in ponudbe (Cardmarket), ocenjene kartice, pogostost prodaj in leto dni cen (PriceCharting).
+   Podatki so v polju x posameznega vira (tools/refresh_prices.py); česar ni, se ne prikaže. */
+const PER_SL = { day: "na dan", week: "na teden", month: "na mesec", year: "na leto" };
+function salesText([n, per]) {
+  const r = n % 100;
+  return `${n} ${r === 1 ? "prodaja" : r === 2 ? "prodaji" : r === 3 || r === 4 ? "prodaje" : "prodaj"} ${PER_SL[per] || ""}`;
+}
+function trendOf(card) { // ista previdna primerjava kot v dnevniku: teden in trend morata kazati isto smer
+  const cm = priceList(card).find((p) => p.key === "cardmarket" && p.x && p.x.avg7 && p.x.avg30);
+  if (!cm) return null;
+  const a = cm.x.avg7 / cm.x.avg30 - 1, b = cm.value / cm.x.avg30 - 1;
+  return a * b <= 0 ? 0 : Math.abs(a) < Math.abs(b) ? a : b;
+}
+function monthChart(m) {
+  const W = 320, H = 110, T = 20, B = 22, S = 6;
+  const v = m.map((x) => x[1] * USD_EUR), hi = Math.max(...v), lo = Math.min(...v), span = hi - lo || hi || 1;
+  const x = (i) => S + (i * (W - 2 * S)) / (m.length - 1), y = (n) => T + ((hi - n) / span) * (H - T - B);
+  const pts = v.map((n, i) => `${x(i).toFixed(1)},${y(n).toFixed(1)}`).join(" ");
+  const mon = (iso) => { const [yy, mm] = iso.split("-").map(Number); return `${mm}/${yy}`; };
+  const hiI = v.indexOf(hi), anc = hiI === 0 ? "start" : hiI === v.length - 1 ? "end" : "middle";
+  return `<svg viewBox="0 0 ${W} ${H}" class="mchart" role="img" aria-label="Cena po mesecih: od ${eur.format(v[0])} do ${eur.format(v[v.length - 1])}, najvišja ${eur.format(hi)}, najnižja ${eur.format(lo)}">
+    <polygon points="${x(0)},${H - B} ${pts} ${x(v.length - 1)},${H - B}"/><polyline points="${pts}"/>
+    <circle cx="${x(v.length - 1)}" cy="${y(v[v.length - 1])}" r="4.5"/>
+    <text x="${x(hiI)}" y="12" text-anchor="${anc}">${eur.format(hi)}</text>
+    <text x="${S}" y="${H - 6}">${mon(m[0][0])}</text><text x="${W - S}" y="${H - 6}" text-anchor="end">${mon(m[m.length - 1][0])}</text></svg>
+    <p class="pm-note">Najnižja ${eur.format(lo)}, najvišja ${eur.format(hi)}.</p>`;
+}
+function priceMoreHtml(card) {
+  const by = Object.fromEntries(priceList(card).map((p) => [p.key, p]));
+  const cm = by.cardmarket || {}, tp = by.tcgplayer || {}, pc = by.pricecharting || {};
+  const cx = cm.x || {}, tx = tp.x || {}, px = pc.x || {};
+  const tile = (k, v, sub) => `<div class="pm-tile"><span>${k}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const E = (n) => eur.format(n), U = (n) => eur.format(n * USD_EUR);
+  const blocks = [];
+  const t = trendOf(card);
+  if (t !== null) {
+    const w = t >= 0.05 ? ["up", "▲ Cena raste"] : t <= -0.05 ? ["down", "▼ Cena pada"] : ["flat", "● Cena je mirna"];
+    blocks.push(`<p class="pm-trend ${w[0]}">${w[1]}${Math.abs(t) >= 0.05 ? ` <b>${t > 0 ? "+" : "−"}${Math.abs(t * 100).toFixed(0)} %</b>` : ""}<small>zadnjih 7 dni proti zadnjim 30</small></p>`);
+  }
+  const eu = [cx.low && tile("Najnižja ponudba", E(cx.low)), cx.avg1 && tile("Zadnji dan", E(cx.avg1)), cx.avg7 && tile("7 dni", E(cx.avg7)), cx.avg30 && tile("30 dni", E(cx.avg30))].filter(Boolean);
+  if (eu.length) blocks.push(`<h4>Evropa · Cardmarket</h4><div class="pm-grid">${eu.join("")}</div>`);
+  const us = [tx.low && tile("Najnižja ponudba", U(tx.low)), tx.mid && tile("Srednja ponudba", U(tx.mid)), px.vol && tile("Kako pogosto se proda", salesText(px.vol)).replace("pm-tile", "pm-tile wide")].filter(Boolean);
+  if (us.length) blocks.push(`<h4>ZDA</h4><div class="pm-grid">${us.join("")}</div>`);
+  if (px.m && px.m.length > 2) blocks.push(`<h4>Cena po mesecih · PriceCharting</h4>${monthChart(px.m)}`);
+  const g = px.g || {}, order = ["8", "9", "9.5", "10"].filter((k) => g[k]);
+  if (order.length) {
+    const x = (k) => { const r = g[k] / pc.value; return r >= 1.95 ? `${Math.round(r)}× negradirana` : ""; };
+    blocks.push(`<h4>Če bi bila ocenjena</h4><div class="pm-grid">${order.map((k) => tile(k === "10" ? "PSA 10" : `Ocena ${k.replace(".", ",")}`, U(g[k]), x(k))).join("")}</div>
+      <p class="pm-note">Vrednost ocenjenih izvodov te kartice (PriceCharting), brez stroška ocenjevanja. Redke prodaje lahko ceno močno premaknejo.</p>`);
+  }
+  if (!blocks.length) return "";
+  const at = [cm.at, tp.at, pc.at].filter(Boolean).sort()[0];
+  return `<section class="price-more"><h3>Več o ceni</h3>${blocks.join("")}${at ? `<p class="pm-note">Podatki z dne ${fmtDateLong(at)}. Ameriške cene so preračunane po tečaju ECB.</p>` : ""}</section>`;
+}
+
 function showDetail(id) {
   const card = findCard(id);
   if (!card) return;
@@ -419,6 +474,7 @@ function showDetail(id) {
       <p class="detail-valuehint">${escapeHtml(hint)}</p>
       ${d && Math.abs(d.diff) >= 0.005 ? `<p class="detail-delta ${d.diff > 0 ? "up" : "down"}">${d.diff > 0 ? "▲" : "▼"} ${signed(d.diff)} od ${fmtDate(d.from)}</p>` : ""}
       ${st ? priceRowsHtml(st, card) : ""}
+      ${priceMoreHtml(card)}
       <div class="detail-rows">
         ${rows.map(([k, v]) => `<div class="detail-row"><span class="k">${k}</span><span class="v">${escapeHtml(v)}</span></div>`).join("")}
       </div>

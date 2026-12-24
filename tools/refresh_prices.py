@@ -9,7 +9,10 @@ Viri (po poljih  refs  v data/cards.js):
             trgovina je prodajalec (ponudbena cena), zato je samo informativna in ne šteje v povprečje
 Tečaj dolar–evro: ECB (www.ecb.europa.eu). Brez tečaja ostane prejšnji.
 
-Če vir ne odgovori, ostane prejšnja cena tistega vira (ne izgine).
+Če vir ne odgovori, ostane prejšnja cena tistega vira (ne izgine), z datumom  at , kdaj je bila prebrana.
+Če stran zavrne samodejno branje (HTTP 403), je v tem teku ne sprašujemo več; to ni napaka teka.
+Podrobnosti cene so v polju  x : Cardmarket {low,avg1,avg7,avg30}, TCGplayer {low,mid},
+PriceCharting {g:{ocena:USD}, vol:[n,obdobje], m:[[mesec,USD],...]}.
 Uporaba:  python3 tools/refresh_prices.py [--dry] [--only id1,id2]   (--only osveži samo naštete kartice, ostale ostanejo kot so)
 Potrebuje node (za branje cards.js); drugih paketov ne.
 """
@@ -34,12 +37,20 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 _OPENER = urllib.request.build_opener(_NoRedirect)
+REFUSED, REFUSED_MAX = {}, 3   # gostitelj -> število zavrnitev (403); po treh ga pustimo pri miru
+
+
+class Refused(Exception):
+    """Stran je zavrnila samodejno branje."""
 
 
 def get(url, tries=3):
     """Prebere stran. PriceCharting za športne kartice vrne CELO stran skupaj s preusmeritvijo (301) na
     SportsCardsPro (ta zahteva preverjanje brskalnika), zato preusmeritve NE sledimo in vzamemo telo odgovora."""
     last = None
+    host = urllib.parse.urlsplit(url).netloc
+    if REFUSED.get(host, 0) >= REFUSED_MAX:
+        raise Refused(f"{host} zavrača branje, preskočeno")
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
@@ -49,7 +60,12 @@ def get(url, tries=3):
                 body = e.read().decode("utf-8", "ignore")
                 if 300 <= e.code < 400 and len(body) > 5000:
                     return body
+                if e.code == 403:
+                    REFUSED[host] = REFUSED.get(host, 0) + 1
+                    raise Refused(f"{host}: 403") from None
                 raise
+        except Refused:
+            raise
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2 + 3 * i)
@@ -94,6 +110,11 @@ def money(x):
     return v if v > 0 else None
 
 
+def extras(**kw):
+    """Samo znane vrednosti (brez praznih in ničel)."""
+    return {k: v for k, v in kw.items() if v}
+
+
 def from_tcgdex(lang, cid):
     d = json.loads(get(f"https://api.tcgdex.net/v2/{lang}/cards/{cid}"))
     v = (d.get("variants_detailed") or [{}])[0]
@@ -108,12 +129,14 @@ def from_tcgdex(lang, cid):
     if val:
         pid = third.get("cardmarket")
         out.append({"key": "cardmarket", "source": "Cardmarket · trend", "value": val, "cur": "EUR",
-                    "url": f"https://www.cardmarket.com/en/Pokemon/Products?idProduct={pid}" if pid else None})
+                    "url": f"https://www.cardmarket.com/en/Pokemon/Products?idProduct={pid}" if pid else None,
+                    "x": extras(**{k: money(cm.get(k)) for k in ("low", "avg1", "avg7", "avg30")})})
     tp = pr.get("tcgplayer") or top.get("tcgplayer") or {}
     h = next((x for x in tp.values() if isinstance(x, dict) and money(x.get("marketPrice"))), None)
     if h:
         out.append({"key": "tcgplayer", "source": "TCGplayer · market", "value": money(h["marketPrice"]), "cur": "USD",
-                    "url": f"https://www.tcgplayer.com/product/{h.get('productId')}"})
+                    "url": f"https://www.tcgplayer.com/product/{h.get('productId')}",
+                    "x": extras(low=money(h.get("lowPrice")), mid=money(h.get("midPrice")))})
     return out
 
 
@@ -141,6 +164,25 @@ def from_ygo(name, card_level_info):
     return out
 
 
+PC_GRADES = (("7", "complete_price"), ("8", "new_price"), ("9", "graded_price"), ("9.5", "box_only_price"), ("10", "manual_only_price"))
+
+
+def pc_extras(s):
+    g = {}
+    for name, cell in PC_GRADES:
+        m = re.search(r'id="%s"[^>]*>\s*<span class="price js-price"[^>]*>\s*\$?([\d,]+\.\d+)' % cell, s)
+        if m:
+            g[name] = money(m.group(1).replace(",", ""))
+    v = re.search(r'data-show-tab="completed-auctions-used".*?<a href="#">\s*(\d+) sales? per (day|week|month|year)', s, re.S)
+    months = []
+    m = re.search(r"chart_data = (\{.*?\});", s)
+    if m:
+        for ts, val in json.loads(m.group(1)).get("used", []):
+            if val:
+                months.append([datetime.fromtimestamp(ts / 1000, timezone.utc).strftime("%Y-%m"), round(val / 100, 2)])
+    return extras(g=g, vol=[int(v.group(1)), v.group(2)] if v else None, m=months[-13:])
+
+
 def from_pc(path):
     url = "https://www.pricecharting.com/game/" + path
     s = get(url)
@@ -149,7 +191,7 @@ def from_pc(path):
     if not m:
         return []
     return [{"key": "pricecharting", "source": "PriceCharting · negradirana", "value": money(m.group(1).replace(",", "")),
-             "cur": "USD", "url": url}]
+             "cur": "USD", "url": url, "x": pc_extras(s)}]
 
 
 def from_oj(handle):
@@ -168,6 +210,7 @@ def from_oj(handle):
 def refresh_card(c, prev_list):
     refs = c.get("refs") or {}
     fresh, errors = [], []
+    today = datetime.now(timezone.utc).date().isoformat()
     for name, fn in (("tcgdex", lambda: from_tcgdex(*refs["tcgdex"])),
                      ("ygo", lambda: from_ygo(refs["ygo"], refs.get("cardLevelInfo", False))),
                      ("pc", lambda: from_pc(refs["pc"])),
@@ -175,7 +218,9 @@ def refresh_card(c, prev_list):
         if name not in refs:
             continue
         try:
-            fresh += fn()
+            fresh += [{**p, "at": today} for p in fn()]
+        except Refused as e:
+            errors.append(e)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{name}: {e}")
         time.sleep(0.4)
@@ -216,6 +261,8 @@ def main():
             continue
         plist, errs = refresh_card(c, prices_prev.get(c["id"]))
         for e in errs:
+            if isinstance(e, Refused):
+                continue  # ni napaka teka: obdržimo prejšnjo ceno
             problems += 1
             print(f"!! {c['id']}: {e}", file=sys.stderr)
         if plist:
@@ -240,6 +287,8 @@ def main():
         "window.HISTORY = " + json.dumps(hist, ensure_ascii=False, separators=(",", ":")) + ";",
         "",
     ])
+    for h, n in REFUSED.items():
+        print(f"!! {h} zavrača samodejno branje: cene s te strani ostanejo z zadnjega branja", file=sys.stderr)
     print(f"skupaj {total:.2f} €, tečaj {fx['usdEur']} ({fx['source']}), napake: {problems}")
     if not DRY:
         PRICES_JS.write_text(out, encoding="utf-8")
