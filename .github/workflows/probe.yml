@@ -1,0 +1,21 @@
+name: probe
+on:
+  push:
+    branches: [probe-feeds]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in https://www.pokebeach.com/feed https://www.pokebeach.com/feed/ https://ygorganization.com/feed/ https://www.sportscollectorsdaily.com/feed/ https://www.beckett.com/news/feed/ https://www.cardlines.com/feed/ https://www.cllct.com/rss https://icv2.com/rss https://www.thetcgpulse.com/rss.xml https://www.thetcgpulse.com/feed.xml https://www.pokeguardian.com/rss https://pokemonblog.com/feed/ https://www.polygon.com/feed/ https://www.soccercardhq.com/feed/ https://www.gosts.com/feed/ https://www.checklistinsider.com/feed https://www.checklistinsider.com/feed/ https://api.tcgdex.net/v2/en/sets/me02 "https://db.ygoprodeck.com/api/v7/cardinfo.php?name=Dark%20Magician" https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml; do
+            c=$(curl -sL -m 25 -A "Mozilla/5.0 (compatible; cards-digest/1.0)" -o o.txt -w '%{http_code} %{content_type} %{size_download}' "$u"); echo "PROBE $u => $c items=$(grep -c '<item\|<entry' o.txt)"; grep -o '<item>.*' o.txt | head -1 | cut -c1-300; python3 - <<'P'
+          import re
+          s=open('o.txt',encoding='utf-8',errors='ignore').read()
+          for it in re.findall(r'<item[ >].*?</item>',s,re.S)[:3]:
+              g=lambda t:(re.search(r'<%s[^>]*>(.*?)</%s>'%(t,t),it,re.S) or [None,''])[1].strip()[:160].replace('\n',' ')
+              print('   T',g('title'),'|',g('pubDate'),'|',g('description'))
+          P
+          done
