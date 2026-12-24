@@ -81,7 +81,7 @@ Vsaka kartica v `data/cards.js` ima `refs` (kje iskati ceno), cene pa so v `data
 - **Vrednost kartice** = povprečje virov (Cardmarket trend, TCGplayer market, PriceCharting negradirana) × faktor stanja × količina.
 - Vir z `info: true` je viden, v povprečje pa ne šteje (ponudbene cene eBay/Amazon ali cena najcenejše izdaje).
 - **USD → EUR** po dnevnem tečaju ECB (zapisan v `data/prices.js`).
-- **Osvežitev** vsak ponedeljek (workflow *Osveži cene kartic*; lahko tudi ročno v zavihku Actions). Zgodovina vrednosti se doda v `HISTORY`, graf se izriše od druge meritve naprej.
+- **Osvežitev** vsak dan (workflow *Osveži cene kartic*; lahko tudi ročno v zavihku Actions). Zgodovina vrednosti se doda v `HISTORY`, graf se izriše od druge meritve naprej.
 - Brez `refs` velja ročno vpisan `value`. Če v aplikaciji ročno spremeniš vrednost, ta preglasi povprečje.
 - Športne kartice: dovolj je `refs.pc` (pot na PriceCharting, npr. `soccer-cards-2026-panini-adrenalyn-xl-fifa-world-cup-limited-edition/lamine-yamal-premium-gold`).
   PriceCharting za športne kartice vrne celo stran skupaj s preusmeritvijo na SportsCardsPro, zato jo skripta bere brez sledenja preusmeritvi.
