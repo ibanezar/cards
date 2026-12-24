@@ -3192,5 +3192,74 @@ window.CARDS = [
       ]
     },
     "addedAt": "2026-12-21"
+  },
+  {
+    "id": "pikachu-30c-040",
+    "name": "Pikachu",
+    "category": "pokemon",
+    "image": "images/cards/pikachu-30c-040.jpg",
+    "imageSource": "https://assets.tcgdex.net/de/me/30th/040/high.webp",
+    "imageSource": "https://assets.tcgdex.net/de/me/30th/040/high.webp",
+    "set": "30th Celebration",
+    "number": "040/128",
+    "rarity": "Pikachu Rare (30th)",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Wechselblitz, 80 KP. Ilustracija: Shinji Kanda. Pikachu 18/30 iz jubilejne serije ob 30-letnici. Cene veljajo za vse jezike skupaj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "30th-040"
+      ],
+      "pc": "pokemon-30th-celebration/pikachu-40"
+    },
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": "pikachu-30c-047",
+    "name": "Pikachu",
+    "category": "pokemon",
+    "image": "images/cards/pikachu-30c-047.jpg",
+    "imageSource": "https://assets.tcgdex.net/de/me/30th/047/high.webp",
+    "imageSource": "https://assets.tcgdex.net/de/me/30th/047/high.webp",
+    "set": "30th Celebration",
+    "number": "047/128",
+    "rarity": "Pikachu Rare (30th)",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Knuddler, 70 KP. Ilustracija: Atsuko Nishida. Pikachu 25/30 iz jubilejne serije ob 30-letnici. Cene veljajo za vse jezike skupaj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "30th-047"
+      ],
+      "pc": "pokemon-30th-celebration/pikachu-47"
+    },
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": "pikachu-30c-050",
+    "name": "Pikachu",
+    "category": "pokemon",
+    "image": "images/cards/pikachu-30c-050.jpg",
+    "imageSource": "https://assets.tcgdex.net/de/me/30th/050/high.webp",
+    "imageSource": "https://assets.tcgdex.net/de/me/30th/050/high.webp",
+    "set": "30th Celebration",
+    "number": "050/128",
+    "rarity": "Pikachu Rare (30th)",
+    "lang": "DE",
+    "year": 2026,
+    "qty": 1,
+    "notes": "Freudenfunke, 80 KP. Ilustracija: Shimaris Yukichi. Pikachu 28/30 iz jubilejne serije ob 30-letnici. Cene veljajo za vse jezike skupaj.",
+    "refs": {
+      "tcgdex": [
+        "en",
+        "30th-050"
+      ],
+      "pc": "pokemon-30th-celebration/pikachu-50"
+    },
+    "addedAt": "2026-12-24"
   }
 ];
