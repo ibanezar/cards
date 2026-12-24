@@ -1,10 +1,19 @@
 /* Service worker – omogoča delovanje aplikacije brez povezave. */
-const CACHE = "kartice-v10";
+importScripts("js/alerts.js");
+const CACHE = "kartice-v11";
 const ASSETS = [
   "./",
   "index.html",
   "css/styles.css",
+  "js/alerts.js",
+  "js/core.js",
   "js/app.js",
+  "css/tools.css",
+  "js/tools.js",
+  "orodja.html",
+  "js/trade.js",
+  "menjava.html",
+  "data/sets/index.json",
   "data/cards.js",
   "data/prices.js",
   "manifest.webmanifest",
@@ -63,7 +72,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k !== CardAlerts.BOX).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -84,4 +93,29 @@ self.addEventListener("fetch", (e) => {
       })
       .catch(() => caches.match(e.request))
   );
+});
+
+/* Cenovna opozorila v ozadju: brskalnik (nameščena aplikacija v Chromu na Androidu) sam izbere, kdaj to pokliče. */
+async function checkAlerts() {
+  const { fresh, told } = await CardAlerts.check("data/prices.js");
+  for (const f of fresh.slice(0, 5)) {
+    await self.registration.showNotification("Cenovno opozorilo", {
+      body: CardAlerts.text(f), icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "card-" + f.id, data: { url: "orodja.html#opozorila" },
+    });
+  }
+  await CardAlerts.remember(told); // če obvestila ni bilo mogoče pokazati, poskusimo naslednjič znova
+  return fresh.length;
+}
+self.addEventListener("periodicsync", (e) => { if (e.tag === "card-prices") e.waitUntil(checkAlerts()); });
+self.addEventListener("message", (e) => {
+  if (!e.data || e.data.type !== "check-alerts") return;
+  e.waitUntil(checkAlerts().then((n) => ({ ok: true, n }), (err) => ({ ok: false, err: String(err) })).then((r) => e.ports[0] && e.ports[0].postMessage(r)));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data || {}).url || "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then((cs) => {
+    const c = cs.find((x) => x.url.startsWith(self.registration.scope));
+    return c ? c.focus().then((w) => w.navigate(url)).catch(() => self.clients.openWindow(url)) : self.clients.openWindow(url);
+  }));
 });

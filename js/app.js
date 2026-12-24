@@ -1,107 +1,13 @@
 /* ===========================================================
    Moja zbirka kartic — logika aplikacije
+   Shramba, cene in oblike zapisa so v js/core.js.
    - Osnovna zbirka:  window.CARDS   (data/cards.js, ureja Claude)
    - Cene + zgodovina: window.PRICES / PRICEMETA / HISTORY (data/prices.js, ustvari tools/refresh_prices.py)
    - Lokalni dodatki: localStorage (kar dodaš v aplikaciji na telefonu)
    =========================================================== */
 
-const CATEGORIES = {
-  sport: { label: "Šport", emoji: "⚽" },
-  pokemon: { label: "Pokémon", emoji: "⚡" },
-  yugioh: { label: "Yu-Gi-Oh!", emoji: "🐉" },
-  ostalo: { label: "Ostalo", emoji: "✨" },
-};
-
-const LS = {
-  local: "cards_local",         // uporabnikovi vnosi
-  hidden: "cards_hidden",       // skriti/izbrisani osnovni vnosi (id-ji)
-  overrides: "cards_overrides", // urejeni osnovni vnosi (id -> polja)
-  theme: "cards_theme",
-};
-
-const COND_FACTOR = window.COND_FACTOR || { NM: 1, LP: 0.85, MP: 0.7, HP: 0.5, DMG: 0.35 };
-const PRICES = window.PRICES || {};
-const HISTORY = window.HISTORY || [];
-const META = window.PRICEMETA || {};
-const USD_EUR = (META.fx && META.fx.usdEur) || 0.85;
-
-const eur = new Intl.NumberFormat("sl-SI", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
-const usd = new Intl.NumberFormat("sl-SI", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-/* ---------- shramba ---------- */
-function loadJSON(key, fallback) {
-  try {
-    const v = localStorage.getItem(key);
-    return v ? JSON.parse(v) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-function saveJSON(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (e) {
-    alert("Shramba je polna – poskusi izbrisati kakšno kartico ali fotografijo.");
-  }
-}
-
-/* ---------- cene: povprečje čim več virov ----------
-   prices: [{ key, source, value, cur: "EUR"|"USD", url?, info? }]
-   Vrednost kartice = povprečje virov (info:true so samo prikazani) × faktor stanja.
-   Brez virov velja ročno vpisan value.                                              */
-function toEur(p) { return p.cur === "USD" ? p.value * USD_EUR : p.value; }
-function priceList(card) {
-  return (Array.isArray(card.prices) ? card.prices : [])
-    .map((p) => ({ ...p, value: Number(p.value) }))
-    .filter((p) => Number.isFinite(p.value) && p.value >= 0)
-    .map((p) => ({ ...p, eur: toEur(p) }));
-}
-function priceStats(card) {
-  const all = priceList(card);
-  const list = all.filter((p) => !p.info);
-  if (!list.length) return null;
-  const vals = list.map((p) => p.eur);
-  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-  return { list, all, avg, min: Math.min(...vals), max: Math.max(...vals) };
-}
-function baseUnit(card) { // cena na kos, brez stanja
-  const st = priceStats(card);
-  return st ? st.avg : Number(card.value) || 0;
-}
-function factorOf(card) { return COND_FACTOR[card.condition] ?? 1; }
-function unitValue(card) { return baseUnit(card) * factorOf(card); }
-function qtyOf(card) { return Math.max(1, parseInt(card.qty, 10) || 1); }
-function lineValue(card) { return unitValue(card) * qtyOf(card); }
-
-/* ---------- združena zbirka ---------- */
-function getCollection() {
-  const base = (window.CARDS || []).map((c) => ({ ...c, prices: PRICES[c.id] ?? c.prices, _source: "base" }));
-  const hidden = new Set(loadJSON(LS.hidden, []));
-  const overrides = loadJSON(LS.overrides, {});
-  const local = loadJSON(LS.local, []).map((c) => ({ ...c, _source: "local" }));
-  const fromBase = base
-    .filter((c) => !hidden.has(c.id))
-    .map((c) => (overrides[c.id] ? { ...c, ...overrides[c.id] } : c));
-  return [...fromBase, ...local];
-}
-
 /* ---------- stanje prikaza ---------- */
 const state = { filter: "all", search: "", sort: "added", f: { set: "", rarity: "", lang: "" }, visible: [] };
-
-function normalizeCat(cat) { return CATEGORIES[cat] ? cat : "ostalo"; }
-function fmtDate(iso) {
-  if (!iso) return "";
-  const [, m, d] = iso.split("-").map(Number);
-  return `${d}. ${m}.`;
-}
-function fmtDateLong(iso) {
-  if (!iso) return "";
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d}. ${m}. ${y}`;
-}
-function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + eur.format(Math.abs(n)); }
 
 /* ---------- zgodovina ---------- */
 function histPair() {
@@ -133,7 +39,7 @@ function renderHistory() {
   movers.innerHTML = "";
   if (HISTORY.length < 2) {
     chart.innerHTML = "";
-    note.textContent = `Zgodovina se je začela ${fmtDateLong(last.d)} (${eur.format(last.t)}). Graf se izriše po naslednji tedenski osvežitvi cen.`;
+    note.textContent = `Zgodovina se je začela ${fmtDateLong(last.d)} (${eur.format(last.t)}). Graf se izriše po naslednji dnevni osvežitvi cen.`;
     return;
   }
   const W = 600, H = 220, L = 12, R = 12, T = 22, B = 36;
@@ -141,7 +47,8 @@ function renderHistory() {
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (hi - lo < 0.5) { const mid = (hi + lo) / 2; lo = mid - 0.5; hi = mid + 0.5; }
   const pad = (hi - lo) * 0.2; lo -= pad; hi += pad;
-  const x = (i) => L + (i * (W - L - R)) / (HISTORY.length - 1);
+  const day = (h) => Date.parse(h.d + "T00:00:00Z"), d0 = day(HISTORY[0]), dn = day(last);
+  const x = (i) => L + ((day(HISTORY[i]) - d0) / (dn - d0 || 1)) * (W - L - R);
   const y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B);
   const pts = HISTORY.map((h, i) => [x(i), y(h.t)]);
   const line = pts.map((p) => p.join(",")).join(" ");
@@ -151,15 +58,15 @@ function renderHistory() {
     const est = HISTORY[i].est || HISTORY[i + 1].est;
     return `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${p[0]}" y2="${p[1]}" class="ch-seg${est ? " est" : ""}"/>`;
   }).join("");
-  const dots = pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 7 : 5}" class="ch-dot${i === pts.length - 1 ? " last" : ""}${HISTORY[i].est ? " est" : ""}"><title>${fmtDateLong(HISTORY[i].d)}: ${eur.format(HISTORY[i].t)}${HISTORY[i].est ? " (ocena)" : ""}</title></circle>`).join("");
+  const dots = pts.map((p, i) => HISTORY.length > 12 && !HISTORY[i].est && i < pts.length - 1 ? "" : `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 7 : 5}" class="ch-dot${i === pts.length - 1 ? " last" : ""}${HISTORY[i].est ? " est" : ""}"><title>${fmtDateLong(HISTORY[i].d)}: ${eur.format(HISTORY[i].t)}${HISTORY[i].est ? " (ocena)" : ""}</title></circle>`).join("");
   const labels = [0, HISTORY.length - 1].map((i) =>
     `<text x="${x(i)}" y="${H - 10}" text-anchor="${i === 0 ? "start" : "end"}" class="ch-lbl">${fmtDate(HISTORY[i].d)}</text>`).join("");
-  const lastLbl = `<text x="${pts[pts.length - 1][0]}" y="${Math.max(14, pts[pts.length - 1][1] - 14)}" text-anchor="end" class="ch-val">${eur.format(last.t)}</text>`;
+  const lastLbl = `<text x="${pts[pts.length - 1][0]}" y="${Math.max(14, Math.min(...pts.filter((p) => p[0] > W - R - 110).map((p) => p[1])) - 14)}" text-anchor="end" class="ch-val">${eur.format(last.t)}</text>`;
   chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Vrednost zbirke skozi čas">
     <polygon points="${area}" class="ch-area"/>${segs}${dots}${labels}${lastLbl}</svg>`;
   const first = HISTORY[0];
   const nEst = HISTORY.filter((h) => h.est).length;
-  note.textContent = `Od ${fmtDateLong(first.d)}: ${signed(last.t - first.t)} (${HISTORY.length} točk, osvežitev vsak ponedeljek).` +
+  note.textContent = `Od ${fmtDateLong(first.d)}: ${signed(last.t - first.t)} (${HISTORY.length} točk, osvežitev vsak dan).` +
     (nEst ? ` Črtkane točke so OCENA: današnje cene, preračunane z mesečno zgodovino PriceCharting (druga dva vira zgodovine nimata).` : "");
 
   // največje spremembe od prejšnje osvežitve
@@ -220,6 +127,7 @@ function render() {
 
   renderHistory();
   renderTop(owned);
+  renderShortcuts(all, owned);
 
   // Bazen za izbrani zavihek
   const pool = state.filter === "wish" ? wishes
@@ -250,6 +158,25 @@ function render() {
   for (const card of list) grid.appendChild(cardEl(card));
   $("#emptyState").classList.toggle("hidden", list.length > 0);
   $("#emptyState .empty-title").textContent = state.filter === "wish" ? "Seznam želja je prazen" : "Ni kartic v tem pogledu";
+}
+
+/* Bližnjice do orodij z zadnjim stanjem in pasica ob sproženem opozorilu. */
+function renderShortcuts(all, owned) {
+  const st = alertStates(all), fresh = st.filter((x) => x.fresh);
+  const paid = owned.filter((c) => paidOf(c) !== null);
+  const gain = paid.reduce((n, c) => n + gainOf(c), 0);
+  const spare = owned.reduce((n, c) => n + offerOf(c), 0);
+  $("#goSets").textContent = `${new Set(owned.map(setKey)).size} setov`;
+  $("#goAlerts").textContent = fresh.length ? `${fresh.length} sproženih` : st.length ? `${st.length} nastavljenih` : "Nastavi mejo";
+  $("#goGain").textContent = paid.length ? signed(gain) : "Vpiši nakupe";
+  $("#goTrade").textContent = spare ? `${spare} ${cardsWord(spare)}` : "Dodaj dvojnike";
+  const b = $("#alertBanner");
+  b.classList.toggle("hidden", !fresh.length);
+  if (fresh.length) {
+    b.innerHTML = `<b>🔔 ${fresh.slice(0, 3).map((x) => `${escapeHtml(x.card.name)}: ${eur.format(x.price)} (${x.hit === "above" ? "nad" : "pod"} ${eur.format(x.hit === "above" ? x.a.above : x.a.below)})`).join("<br>")}${fresh.length > 3 ? `<br>in še ${fresh.length - 3}` : ""}</b>
+      <span><a class="btn btn-ghost btn-small" href="orodja.html#opozorila">Poglej</a><button type="button" class="btn btn-ghost btn-small" id="ackBtn">V redu</button></span>`;
+    $("#ackBtn").addEventListener("click", () => { ackAlerts(); render(); });
+  }
 }
 
 function renderTop(owned) {
@@ -316,31 +243,10 @@ function cardEl(card) {
   return el;
 }
 
-function imgSrc(card) {
-  if (card.image) return card.image;
-  return placeholder(normalizeCat(card.category));
-}
-// če slika ne naloži, pokaži vzorčno sliko kategorije
-function withImageFallback(img, cat) {
-  img.addEventListener("error", () => {
-    const ph = placeholder(cat);
-    if (!img.src.endsWith(ph)) img.src = ph;
-  }, { once: true });
-}
-function placeholder(cat) {
-  const map = { sport: "images/sample-sport.svg", pokemon: "images/sample-pokemon.svg", yugioh: "images/sample-yugioh.svg", ostalo: "images/sample-ostalo.svg" };
-  return map[cat] || map.ostalo;
-}
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-}
-
 /* ---------- podrobnosti ---------- */
 let detailIds = [];
 let detailId = null;
 const BAR_COLORS = ["#00e5ff", "#ff2e93", "#22ff88", "#ffd60a", "#ff7a1a", "#9b5cff", "#ff3b3b"];
-
-function findCard(id) { return getCollection().find((c) => c.id === id); }
 
 function openDetail(card, ids) {
   detailIds = ids && ids.length ? ids : [card.id];
@@ -429,6 +335,42 @@ function priceMoreHtml(card) {
   return `<section class="price-more"><h3>Več o ceni</h3>${blocks.join("")}${at ? `<p class="pm-note">Podatki z dne ${fmtDateLong(at)}. Ameriške cene so preračunane po tečaju ECB.</p>` : ""}</section>`;
 }
 
+/* Nakupna cena in cenovno opozorilo, urejanje kar v podrobnostih. */
+function gainHtml(card) {
+  const g = gainOf(card);
+  if (g === null) return '<span class="own-hint">Vpiši nakupno ceno in pokaže se dobiček ali izguba.</span>';
+  const p = paidOf(card) * qtyOf(card);
+  return `<span class="own-gain ${g >= 0 ? "up" : "down"}">${g >= 0 ? "Dobiček" : "Izguba"} ${signed(g)}${p ? ` (${g >= 0 ? "+" : "−"}${Math.abs((g / p) * 100).toFixed(0)} %)` : ""}</span>`;
+}
+function ownBoxHtml(card) {
+  const a = loadJSON(LS.alerts, {})[card.id] || {};
+  const inp = (k, v, label) => `<label><span>${label}</span><input type="text" inputmode="decimal" data-own="${k}" value="${moneyInput(v)}" placeholder="€" /></label>`;
+  return `<section class="own-box">
+    ${card.wish ? "" : `<h3>💶 Nakup</h3><div class="own-row">${inp("paid", paidOf(card), "Plačano na kos")}<div id="ownGain">${gainHtml(card)}</div></div>`}
+    <h3>🔔 Cenovno opozorilo</h3>
+    <div class="own-row">${inp("below", a.below, "Pade na ali pod")}${inp("above", a.above, "Zraste na ali nad")}</div>
+    <p class="own-hint" id="ownAlertNote">Prazno polje pomeni brez opozorila. Zdaj je vredna ${eur.format(unitValue(card))}.</p>
+  </section>`;
+}
+function bindOwnBox(root, card) {
+  $$("[data-own]", root).forEach((el) => el.addEventListener("change", () => {
+    const k = el.dataset.own, v = parseMoney(el.value);
+    const bad = el.value.trim() !== "" && v === null;
+    el.classList.toggle("bad", bad);
+    if (bad) return;
+    el.value = moneyInput(v);
+    if (k === "paid") {
+      patchCard(card.id, { paid: v });
+      $("#ownGain").innerHTML = gainHtml(findCard(card.id));
+    } else {
+      setAlert(card.id, { [k]: v });
+      const a = loadJSON(LS.alerts, {})[card.id];
+      $("#ownAlertNote").textContent = a ? "Shranjeno. Vsa opozorila so v Orodja → Opozorila." : "Opozorilo je izklopljeno.";
+    }
+    render();
+  }));
+}
+
 function showDetail(id) {
   const card = findCard(id);
   if (!card) return;
@@ -475,6 +417,7 @@ function showDetail(id) {
       ${d && Math.abs(d.diff) >= 0.005 ? `<p class="detail-delta ${d.diff > 0 ? "up" : "down"}">${d.diff > 0 ? "▲" : "▼"} ${signed(d.diff)} od ${fmtDate(d.from)}</p>` : ""}
       ${st ? priceRowsHtml(st, card) : ""}
       ${priceMoreHtml(card)}
+      ${ownBoxHtml(card)}
       <div class="detail-rows">
         ${rows.map(([k, v]) => `<div class="detail-row"><span class="k">${k}</span><span class="v">${escapeHtml(v)}</span></div>`).join("")}
       </div>
@@ -494,8 +437,9 @@ function showDetail(id) {
     b.classList.toggle("hidden", detailIds.length < 2);
   });
   $("#detailImg").addEventListener("click", () => openLightbox($("#detailImg").src, card.name));
-  $("#detailEdit").addEventListener("click", () => { closeDetail(); openForm(card); });
+  $("#detailEdit").addEventListener("click", () => { closeDetail(); openForm(findCard(card.id) || card); });
   $("#detailShare").addEventListener("click", () => shareCard(card));
+  bindOwnBox(root, card);
 }
 function closeDetail() { $("#detailModal").classList.add("hidden"); }
 
@@ -529,6 +473,7 @@ function openForm(card = null) {
   formBaseValue = bv;
   $("#fieldQty").value = card ? qtyOf(card) : 1;
   $("#fieldCondition").value = COND_FACTOR[card?.condition] !== undefined ? card.condition : "";
+  $("#fieldPaid").value = moneyInput(card ? paidOf(card) : null);
   $("#fieldYear").value = card?.year || "";
   $("#fieldSet").value = card?.set || "";
   $("#fieldNumber").value = card?.number || "";
@@ -583,6 +528,7 @@ function saveCard(e) {
     value: parseFloat($("#fieldValue").value) || 0,
     qty: Math.max(1, parseInt($("#fieldQty").value, 10) || 1),
     condition: $("#fieldCondition").value || undefined,
+    paid: parseMoney($("#fieldPaid").value) ?? undefined,
     year: $("#fieldYear").value ? Number($("#fieldYear").value) : undefined,
     set: $("#fieldSet").value.trim() || undefined,
     number: $("#fieldNumber").value.trim() || undefined,
@@ -652,18 +598,20 @@ function stamp() { return new Date().toISOString().slice(0, 10); }
 
 function exportJson() {
   const data = {
-    app: "zbirka-kartic", version: 1, exportedAt: new Date().toISOString(),
+    app: "zbirka-kartic", version: 2, exportedAt: new Date().toISOString(),
     local: loadJSON(LS.local, []), hidden: loadJSON(LS.hidden, []), overrides: loadJSON(LS.overrides, {}),
+    alerts: loadJSON(LS.alerts, {}), dup: loadJSON(LS.dup, []), trader: loadJSON(LS.trader, {}),
   };
   download(`zbirka-kartic-${stamp()}.json`, JSON.stringify(data, null, 2), "application/json");
 }
 function exportCsv() {
   const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const head = ["Ime", "Kategorija", "Set", "Številka", "Redkost", "Jezik", "Izdaja", "Stanje", "Količina", "Cena na kos (€)", "Skupaj (€)", "Želja", "Viri cen"];
+  const head = ["Ime", "Kategorija", "Set", "Številka", "Redkost", "Jezik", "Izdaja", "Stanje", "Količina", "Cena na kos (€)", "Skupaj (€)", "Plačano na kos (€)", "Dobiček (€)", "Želja", "Viri cen"];
   const rows = getCollection().map((c) => {
     const st = priceStats(c);
     return [c.name, CATEGORIES[normalizeCat(c.category)].label, c.set, c.number, c.rarity, c.lang, c.edition, c.condition || "",
-      qtyOf(c), unitValue(c).toFixed(2).replace(".", ","), lineValue(c).toFixed(2).replace(".", ","), c.wish ? "da" : "",
+      qtyOf(c), unitValue(c).toFixed(2).replace(".", ","), lineValue(c).toFixed(2).replace(".", ","),
+      moneyInput(paidOf(c)), moneyInput(c.wish ? null : gainOf(c)), c.wish ? "da" : "",
       st ? st.list.map((p) => p.source).join(" + ") : "ročno"].map(q).join(";");
   });
   download(`zbirka-kartic-${stamp()}.csv`, "﻿" + [head.map(q).join(";"), ...rows].join("\r\n"), "text/csv;charset=utf-8");
@@ -677,21 +625,17 @@ async function importJson(file) {
     saveJSON(LS.local, data.local);
     saveJSON(LS.hidden, data.hidden || []);
     saveJSON(LS.overrides, data.overrides || {});
+    if (data.version >= 2) { // starejše kopije opozoril še nimajo: obstoječa pusti
+      saveJSON(LS.alerts, data.alerts || {});
+      saveJSON(LS.dup, data.dup || []);
+      saveJSON(LS.trader, data.trader || {});
+    }
+    mirrorAlerts();
     render();
     alert("Uvoz je uspel.");
   } catch (e) {
     alert("Datoteke ni mogoče uvoziti: " + e.message);
   }
-}
-
-/* ---------- tema ---------- */
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  saveJSON(LS.theme, theme);
-}
-function initTheme() {
-  const saved = loadJSON(LS.theme, null);
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
 }
 
 /* ---------- dodaj na domači zaslon ---------- */
@@ -820,6 +764,8 @@ initTheme();
 bind();
 initInstall();
 render();
+mirrorAlerts();
+refreshLive().then((changed) => { if (changed) { render(); mirrorAlerts(); } });
 
 // PWA – deluje brez povezave (samo prek https/localhost)
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

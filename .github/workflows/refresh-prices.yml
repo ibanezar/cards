@@ -2,7 +2,7 @@ name: Osveži cene kartic
 
 on:
   schedule:
-    - cron: "17 5 * * 1"   # vsak ponedeljek zjutraj (UTC)
+    - cron: "17 5 * * *"   # vsak dan zjutraj (UTC); po tem se ravnajo cenovna opozorila
   workflow_dispatch:
 
 permissions:

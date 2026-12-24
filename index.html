@@ -16,6 +16,7 @@
   <meta name="apple-mobile-web-app-title" content="Kartice" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/tools.css" />
 </head>
 <body>
   <div id="app">
@@ -26,7 +27,7 @@
           <h1>Moja zbirka</h1>
         </div>
         <div class="topbar-actions">
-        <button id="installBtn" class="install-btn hidden" type="button" aria-label="Dodaj na domači zaslon">📲 Namesti</button>
+        <button id="installBtn" class="install-btn hidden" type="button" aria-label="Dodaj na domači zaslon">📲<span> Namesti</span></button>
         <a class="icon-btn game-link blog-link" href="blog.html" title="Dnevnik trga" aria-label="Dnevnik trga: kaj je v trendu">📰</a>
         <a class="icon-btn game-link" href="memory.html" title="Igra Memory" aria-label="Igra Memory s Pokémoni">🎮</a>
         <button id="themeToggle" class="icon-btn" title="Temni/svetli način" aria-label="Preklopi način">🌓</button>
@@ -47,6 +48,16 @@
         </div>
         <p class="hero-date" id="priceDate"></p>
       </section>
+
+      <div id="alertBanner" class="alert-banner hidden" role="status"></div>
+
+      <!-- Orodja -->
+      <nav class="shortcuts" aria-label="Orodja">
+        <a href="orodja.html#seti"><i>🧩</i><b>Seti</b><span id="goSets">Napredek</span></a>
+        <a href="orodja.html#opozorila"><i>🔔</i><b>Opozorila</b><span id="goAlerts">Nastavi mejo</span></a>
+        <a href="orodja.html#nakup"><i>💶</i><b>Dobiček</b><span id="goGain">Vpiši nakupe</span></a>
+        <a href="orodja.html#menjava"><i>🔁</i><b>Menjava</b><span id="goTrade">Dodaj dvojnike</span></a>
+      </nav>
 
       <!-- Graf vrednosti skozi čas -->
       <section class="panel hidden" id="historyPanel" aria-label="Vrednost zbirke skozi čas">
@@ -137,8 +148,8 @@
           <button type="button" class="btn btn-ghost btn-small" id="importBtn">⬆ Uvozi kopijo</button>
           <input type="file" id="importFile" accept="application/json,.json" hidden />
         </div>
-        <p class="tools-note">Kartice, ki jih dodaš sama v aplikaciji, so shranjene samo v tem brskalniku — varnostna kopija jih obvaruje.
-          Cene se osvežijo vsak ponedeljek (Cardmarket, TCGplayer, PriceCharting, za japonske kartice je prikazana tudi ponudbena cena trgovine OnlyJody; tečaj ECB). Slike: PriceCharting.</p>
+        <p class="tools-note">Kartice, ki jih dodaš v aplikaciji, so shranjene samo v tem brskalniku — varnostna kopija jih obvaruje.
+          Cene se osvežijo vsak dan (Cardmarket, TCGplayer, PriceCharting, za japonske kartice je prikazana tudi ponudbena cena trgovine OnlyJody; tečaj ECB). Slike: PriceCharting.</p>
       </footer>
     </main>
 
@@ -187,6 +198,10 @@
           <label class="field">
             <span>Količina</span>
             <input type="number" id="fieldQty" min="1" step="1" value="1" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>Plačano na kos (€)</span>
+            <input type="text" id="fieldPaid" inputmode="decimal" placeholder="neobvezno" />
           </label>
           <label class="field">
             <span>Stanje</span>
@@ -275,6 +290,8 @@
 
   <script src="data/cards.js"></script>
   <script src="data/prices.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/core.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

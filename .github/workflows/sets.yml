@@ -1,0 +1,44 @@
+name: Seznami setov
+
+on:
+  schedule:
+    - cron: "37 3 * * 1"   # vsak ponedeljek zjutraj (UTC): cene manjkajočih kartic
+  push:
+    branches: [main]
+    paths: ["data/cards.js"]   # nova kartica iz novega seta: dodamo samo manjkajoče sezname
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cards-data
+  cancel-in-progress: false
+
+jobs:
+  sets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Sestavi sezname
+        run: python3 tools/build_sets.py ${{ github.event_name == 'push' && '--missing' || '' }}
+      - name: Shrani spremembe in sproži objavo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/sets
+          if git diff --cached --quiet; then
+            echo "Ni sprememb."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Seznami setov ($(date -u +%F))"
+          git pull --rebase origin main
+          git push
+          gh workflow run pages.yml --ref main

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd60a" />
+  <meta name="robots" content="noindex" />
+  <title>Kartice za menjavo</title>
+  <meta name="description" content="Seznam kartic za menjavo. Izberi, kaj te zanima, in pošlji odgovor." />
+  <meta property="og:title" content="Kartice za menjavo" />
+  <meta property="og:description" content="Izberi, kaj te zanima, in pošlji odgovor." />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/tools.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img class="brand-logo" src="icons/favicon.svg" alt="" width="42" height="42" />
+          <h1>Menjava</h1>
+        </div>
+      </div>
+    </header>
+    <main class="container tl" id="view"><p class="tl-empty">Nalagam …</p></main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="data/cards.js"></script>
+  <script src="data/prices.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/trade.js"></script>
+</body>
+</html>

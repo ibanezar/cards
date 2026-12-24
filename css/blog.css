@@ -99,3 +99,4 @@
 .blog-sec h3 { color: var(--cyan); }
 :root[data-theme="light"] .blog-sec h3 { color: var(--primary); }
 .mem-back { display: inline-flex; align-items: center; text-decoration: none; }
+.bl-chg.down { color: var(--ink); }

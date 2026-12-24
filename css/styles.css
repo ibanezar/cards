@@ -734,3 +734,13 @@ body {
 .mchart text { font-size: 11px; font-weight: 800; fill: var(--ink); }
 .pm-trend { color: var(--ink) !important; }
 .pm-tile.wide { grid-column: 1 / -1; }
+/* ozki telefoni: naslov se prelomi, pod 350 px ostane samo logotip */
+@media (max-width: 400px) {
+  .topbar-inner { padding-left: 10px; padding-right: 12px; gap: 8px; }
+  .topbar-actions { gap: 7px; flex: 0 0 auto; }
+  .brand { min-width: 0; gap: 8px; }
+  .brand h1 { min-width: 0; font-size: 15px; line-height: 1.05; }
+}
+@media (max-width: 350px) { .brand h1 { font-size: 0; } }
+/* temno besedilo na živo rožnati in rdeči (berljivost) */
+.install-btn, .btn-danger { color: var(--ink); }

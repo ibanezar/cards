@@ -60,7 +60,7 @@ data/prices.js             – CENE, tečaj in ZGODOVINA (ustvari samodejno tool
 images/cards/<id>.jpg      – lokalne slike kartic (prenesene z neta, zmanjšane)
 tools/refresh_prices.py    – osveži cene (tcgdex, YGOPRODeck, PriceCharting) + tečaj ECB
 tools/fetch_images.py      – prenese slike z neta v images/cards/
-.github/workflows/         – pages.yml (objava) in refresh-prices.yml (cene vsak ponedeljek)
+.github/workflows/         – pages.yml (objava) in refresh-prices.yml (cene vsak dan)
 icons/ + manifest + sw.js  – PWA (namestitev, delovanje brez povezave)
 ```
 
@@ -92,6 +92,17 @@ Vsaka kartica v `data/cards.js` ima `refs` (kje iskati ceno), cene pa so v `data
 
 Filtri (set, redkost, jezik), najdražjih 5, seznam želja (❤), listanje med karticami (puščice ali poteg),
 povečava slike (tap), izvoz **JSON** (varnostna kopija lastnih vnosov), **CSV** (tabela) in uvoz kopije.
+
+## Orodja (`orodja.html`)
+
+Skupna koda je v `js/core.js` (shramba, cene, seti, povezava za menjavo), opozorila v `js/alerts.js` (isto kodo uporablja `sw.js`), zavihki v `js/tools.js`.
+Vse, kar vpišeš (nakupne cene, opozorila, količine, želje), je samo v brskalniku in v varnostni kopiji JSON.
+
+- **Seti:** `tools/build_sets.py` zapiše `data/sets/<ključ>.json` za vsak set, iz katerega imaš kartico (workflow *Seznami setov*, ob ponedeljkih in ob spremembi `data/cards.js`). Ključ seta računata `key_of()` v Pythonu in `setKey()` v JS po istih pravilih. Kitajski Collect 151 nima cen, športne serije nimajo seznama.
+- **Opozorila:** meja nad ali pod ceno kartice. V ozadju jih preverja samo aplikacija, nameščena s Chromom na Androidu (Periodic Background Sync; pogostost določi Chrome). Drugje jih pokaže domača stran ob odprtju.
+- **Dobiček:** polje `paid` (cena na kos); skupni nakup se razdeli po trenutni vrednosti.
+- **Menjava:** `offer` je število kosov za menjavo (privzeto vsi razen enega). `menjava.html#…` je stran za prejemnika; ves seznam je v povezavi, na strežnik ne gre nič.
+- **Preizkus:** `node tools/tests/test_app.js`.
 
 ## Dnevnik trga (`blog.html`)
 

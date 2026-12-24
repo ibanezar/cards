@@ -116,7 +116,10 @@ def extras(**kw):
 
 
 def from_tcgdex(lang, cid):
-    d = json.loads(get(f"https://api.tcgdex.net/v2/{lang}/cards/{cid}"))
+    return tcgdex_prices(json.loads(get(f"https://api.tcgdex.net/v2/{lang}/cards/{cid}")))
+
+
+def tcgdex_prices(d):
     v = (d.get("variants_detailed") or [{}])[0]
     third, pr = v.get("thirdParty") or {}, v.get("pricing") or {}
     top = d.get("pricing") or {}  # rezerva: cena na vrhu zapisa, če prva različica nima svoje
@@ -245,6 +248,19 @@ def unit_value(card, plist, fx, cond):
     return base * cond.get(card.get("condition") or "NM", 1)
 
 
+def thin_history(hist, today, daily=14):
+    """Zadnjih  daily  dni vsak dan, starejše ena točka na teden (zadnja v tednu); ocene ostanejo."""
+    out, weeks = [], set()
+    for h in sorted(hist, key=lambda h: h["d"], reverse=True):
+        d = datetime.fromisoformat(h["d"]).date()
+        wk = d.isocalendar()[:2]
+        if h.get("est") or (today - d).days <= daily or wk not in weeks:
+            out.append(h)
+        if not h.get("est"):
+            weeks.add(wk)
+    return out[::-1]
+
+
 def main():
     cards, cond = load_cards()
     prev = load_prev()
@@ -278,7 +294,7 @@ def main():
         total += u * int(c.get("qty") or 1)
     hist = [h for h in prev.get("HISTORY", []) if h["d"] != today]
     hist.append({"d": today, "t": round(total, 2), "n": len(per), "c": per})
-    hist.sort(key=lambda h: h["d"])
+    hist = thin_history(hist, datetime.now(timezone.utc).date())
     meta = {"updated": today, "fx": fx}
     out = "\n".join([
         "/* Ustvari tools/refresh_prices.py. Ne urejaj ročno. */",
