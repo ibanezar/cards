@@ -4,7 +4,7 @@
 Izhod:  data/sets/index.json   [{k, n, off, tot, d, kind, own}]   (k = ključ in ime datoteke)
         data/sets/<k>.json     {k, n, off, tot, d, at, img, cards: [[št., ime, redkost, cena EUR|null, ima sliko 0/1, id], ...]}
 Viri: TCGdex (Pokémon, cena Cardmarket trend), YGOPRODeck (Yu-Gi-Oh!, cena najcenejše izdaje karte).
-Kitajski Collect 151 nima API-ja: številke 1–151 so Pokédex, cen ni. Športne serije nimajo prostega seznama.
+Kitajski Collect 151 nima API-ja: številke 1–151 so Pokédex, cen ni. Gem Pack Vol. 2 je ročen seznam (data/set-cbb2c.csv). Športne serije nimajo prostega seznama.
 
 Uporaba: python3 tools/build_sets.py [--missing]   (--missing: samo seti, ki še nimajo datoteke)
 """
@@ -87,6 +87,13 @@ def build_151c(name, dex):
             "cards": [[f"{i:03d}", dex[i], "", None, 0, f"151c-{i:03d}"] for i in range(1, 152)]}
 
 
+def build_cbb2c(name):
+    """Gem Pack Vol. 2: ročen seznam data/set-cbb2c.csv (cene Cardmarket prek Sparkl, posnetek 31. 12. 2026)."""
+    with open(RP.ROOT / "data" / "set-cbb2c.csv", encoding="utf-8") as f:
+        rows = [[r["st"], r["ime"], r["redkost"], RP.money(r["cardmarket_eur"]), 0, "cbb2c-" + r["st"]] for r in csv.DictReader(f)]
+    return {"n": name, "off": len(rows), "tot": len(rows), "d": "2025-05-16", "img": "", "cards": rows}
+
+
 def main():
     cards, _ = RP.load_cards()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -108,6 +115,8 @@ def main():
                 s = build_ygo(c["set"])
             elif "151C" in (c.get("set") or ""):
                 s = build_151c(c["set"], dex)
+            elif "CBB2C" in (c.get("set") or ""):
+                s = build_cbb2c(c["set"])
             else:
                 continue
         except Exception as e:  # noqa: BLE001

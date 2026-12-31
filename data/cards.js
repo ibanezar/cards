@@ -3261,5 +3261,509 @@ window.CARDS = [
       "pc": "pokemon-30th-celebration/pikachu-50"
     },
     "addedAt": "2026-12-24"
+  },
+  {
+    "id": "eevee-v-cbb2c-0113",
+    "name": "伊布V (Eevee V)",
+    "category": "pokemon",
+    "image": "images/cards/eevee-v-cbb2c-0113.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0113-15-eevee-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0113/15",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/eevee-v-113",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 1.54,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "eevee-vmax-cbb2c-0114",
+    "name": "伊布VMAX (Eevee VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/eevee-vmax-cbb2c-0114.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0114-15-eevee-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0114/15",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/eevee-vmax-114",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 4.96,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "vaporeon-v-cbb2c-0213",
+    "name": "水伊布V (Vaporeon V)",
+    "category": "pokemon",
+    "image": "images/cards/vaporeon-v-cbb2c-0213.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0213-14-vaporeon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0213/14",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/vaporeon-v-213",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 0.76,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "vaporeon-vmax-cbb2c-0214",
+    "name": "水伊布VMAX (Vaporeon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/vaporeon-vmax-cbb2c-0214.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0214-14-vaporeon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0214/14",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/vaporeon-vmax-214",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 2.14,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "jolteon-v-cbb2c-0313",
+    "name": "雷伊布V (Jolteon V)",
+    "category": "pokemon",
+    "image": "images/cards/jolteon-v-cbb2c-0313.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0313-14-jolteon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0313/14",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/jolteon-v-313",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 0.34,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "jolteon-vmax-cbb2c-0314",
+    "name": "雷伊布VMAX (Jolteon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/jolteon-vmax-cbb2c-0314.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0314-14-jolteon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0314/14",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/jolteon-vmax-314",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 2.47,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "flareon-v-cbb2c-0413",
+    "name": "火伊布V (Flareon V)",
+    "category": "pokemon",
+    "image": "images/cards/flareon-v-cbb2c-0413.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0413-14-flareon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0413/14",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/flareon-v-413",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 0.75,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "flareon-vmax-cbb2c-0414",
+    "name": "火伊布VMAX (Flareon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/flareon-vmax-cbb2c-0414.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0414-14-flareon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0414/14",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/flareon-vmax-414",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 3.63,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "espeon-v-cbb2c-0513",
+    "name": "太阳伊布V (Espeon V)",
+    "category": "pokemon",
+    "image": "images/cards/espeon-v-cbb2c-0513.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0513-14-espeon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0513/14",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/espeon-v-513",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 0.68,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "espeon-vmax-cbb2c-0514",
+    "name": "太阳伊布VMAX (Espeon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/espeon-vmax-cbb2c-0514.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0514-14-espeon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0514/14",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/espeon-vmax-514",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 5.5,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "umbreon-v-cbb2c-0613",
+    "name": "月亮伊布V (Umbreon V)",
+    "category": "pokemon",
+    "image": "images/cards/umbreon-v-cbb2c-0613.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0613-15-umbreon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0613/15",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/umbreon-v-613",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 1.12,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "umbreon-vmax-cbb2c-0614",
+    "name": "月亮伊布VMAX (Umbreon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/umbreon-vmax-cbb2c-0614.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0614-15-umbreon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0614/15",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/umbreon-vmax-614",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · povprečje 30 dni (prek TCGGO)",
+          "value": 5.07,
+          "cur": "EUR",
+          "url": "https://tcggo.com/pokemon-cn/gem-pack-vol-2/umbreon-vmax-6"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "leafeon-v-cbb2c-0713",
+    "name": "叶伊布V (Leafeon V)",
+    "category": "pokemon",
+    "image": "images/cards/leafeon-v-cbb2c-0713.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0713-15-leafeon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0713/15",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/leafeon-v-713",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 0.49,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "leafeon-vmax-cbb2c-0714",
+    "name": "叶伊布VMAX (Leafeon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/leafeon-vmax-cbb2c-0714.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0714-15-leafeon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0714/15",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/leafeon-vmax-714",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 3.03,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "glaceon-v-cbb2c-0813",
+    "name": "冰伊布V (Glaceon V)",
+    "category": "pokemon",
+    "image": "images/cards/glaceon-v-cbb2c-0813.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0813-14-glaceon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0813/14",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/glaceon-v-813",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 0.61,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "glaceon-vmax-cbb2c-0814",
+    "name": "冰伊布VMAX (Glaceon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/glaceon-vmax-cbb2c-0814.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0814-14-glaceon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0814/14",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/glaceon-vmax-814",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 2.37,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "sylveon-v-cbb2c-0913",
+    "name": "仙子伊布V (Sylveon V)",
+    "category": "pokemon",
+    "image": "images/cards/sylveon-v-cbb2c-0913.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0913-15-sylveon-v.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0913/15",
+    "rarity": "Rare ★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/sylveon-v-913",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 0.57,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": "sylveon-vmax-cbb2c-0914",
+    "name": "仙子伊布VMAX (Sylveon VMAX)",
+    "category": "pokemon",
+    "image": "images/cards/sylveon-vmax-cbb2c-0914.jpg",
+    "imageSource": "https://cdn.shopify.com/s/files/1/1542/8615/files/gem-vol-2-0914-15-sylveon-vmax.webp",
+    "set": "Gem Pack Vol. 2 (CBB2C)",
+    "number": "0914/15",
+    "rarity": "Triple Rare ★★★",
+    "lang": "ZH",
+    "year": 2025,
+    "qty": 1,
+    "condition": "NM",
+    "notes": "Poenostavljena kitajščina. Iz kompleta 18 kart Eeveelutions V in VMAX; izdaja določena po opisu kompleta (leto 2025, 18 kart), ne po fotografiji karte.",
+    "refs": {
+      "pc": "pokemon-chinese-gem-pack-2/sylveon-vmax-914",
+      "static": [
+        {
+          "key": "cardmarket-sparkl",
+          "source": "Cardmarket · trend (prek Sparkl)",
+          "value": 3.46,
+          "cur": "EUR",
+          "url": "https://sparkl.gg/pokemon/chinese/gem-pack-vol-2/"
+        }
+      ]
+    },
+    "addedAt": "2026-12-31"
   }
 ];
